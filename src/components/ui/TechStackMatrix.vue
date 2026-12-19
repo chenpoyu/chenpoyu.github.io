@@ -84,6 +84,11 @@ defineProps({
   border: 1px solid var(--border-gold);
 }
 
+/* 奇數組數時最後一格橫跨整列，避免出現空白格 */
+.techmatrix__group:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 767px) {
   .techmatrix__groups {
     grid-template-columns: 1fr;

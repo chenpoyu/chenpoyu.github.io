@@ -1,5 +1,5 @@
 <template>
-  <div class="bento" :class="{ 'bento--single': columns < 2 }" :style="{ '--bento-cols': columns }">
+  <div class="bento" :class="{ 'bento--single': columns < 2, 'bento--two': columns === 2 }" :style="{ '--bento-cols': columns }">
     <article v-for="(item, i) in items" :key="i" class="bento__cell">
       <div class="bento__head">
         <q-icon v-if="item.icon" :name="item.icon" size="24px" class="bento__icon" />
@@ -99,6 +99,11 @@ defineProps({
   color: var(--text-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius);
+}
+
+/* 兩欄且最後一格落單時橫跨整列 */
+.bento--two .bento__cell:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 @media (max-width: 1023px) {

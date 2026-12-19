@@ -356,3 +356,7 @@ a {
     .container { width: calc(100% - 32px); }
     .section { padding-block: var(--space-8); }
 }
+
+section[id] {
+    scroll-margin-top: 80px;
+}
