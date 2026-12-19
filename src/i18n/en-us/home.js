@@ -263,6 +263,18 @@ export default {
     subtitle: '13 years of technical career, from engineer to technical manager',
     timeline: [
       {
+        year: 'Aug 2026 - Present',
+        title: 'R&D Manager',
+        company: 'Keywin',
+        description: 'Lead R&D management, technical architecture planning, and product development for the company\'s IoT, AI, and enterprise application products. Oversee R&D resources, project delivery, and technical decisions, driving engineering standardization, automation, and productization while balancing system quality, information security, operational stability, and long-term maintenance cost.',
+        achievements: [
+          'R&D Management & Project Delivery: Coordinate cross-product R&D teams, resource allocation, requirement priorities, and project schedules; established work-item tracking and delivery acceptance mechanisms to improve R&D management transparency.',
+          'Product Architecture & Technical Decisions: Lead architecture design for IoT, AI, Edge Computing, and cloud platforms, legacy system modernization, and shared-module planning to improve product scalability and maintainability.',
+          'R&D Process & Engineering Governance: Drive CI/CD, DevSecOps, MLOps, AI-assisted development, and engineering standards, establishing standardized development, testing, deployment, and quality-control processes.',
+          'Technical Operations & Cross-team Collaboration: Own cloud infrastructure, information security, production stability, and critical technical incidents; partner with business and project teams on requirement assessment, technical feasibility analysis, and cost planning.'
+        ]
+      },
+      {
         year: 'Aug 2022 - Mar 2026',
         title: 'Technical Manager (Director of Software Project Division)',
         company: 'Weyi Technology Co., Ltd.',

@@ -241,7 +241,9 @@
                 <h5>{{ $t('profile.experience_achievements_label') }}</h5>
                 <ul>
                   <li v-for="(achievement, aidx) in exp.achievements" :key="aidx">
-                    {{ $t(achievement) }}
+                    <template v-for="part in [splitAchievement(t(achievement))]" :key="part.body">
+                      <strong v-if="part.head">{{ part.head }}</strong>{{ part.body }}
+                    </template>
                   </li>
                 </ul>
               </div>
@@ -540,56 +542,7 @@ const skillLevelsAndYears = [
   { level: 90, years: 7 }    // 20: CI/CD
 ]
 
-const experience = [
-  {
-    title: 'experience.timeline.0.title',
-    year: 'experience.timeline.0.year',
-    company: 'experience.timeline.0.company',
-    description: 'experience.timeline.0.description',
-    icon: 'engineering',
-    achievements: [
-      'experience.timeline.0.achievements.0',
-      'experience.timeline.0.achievements.1',
-      'experience.timeline.0.achievements.2'
-    ]
-  },
-  {
-    title: 'experience.timeline.1.title',
-    year: 'experience.timeline.1.year',
-    company: 'experience.timeline.1.company',
-    description: 'experience.timeline.1.description',
-    icon: 'workspace_premium',
-    achievements: [
-      'experience.timeline.1.achievements.0',
-      'experience.timeline.1.achievements.1',
-      'experience.timeline.1.achievements.2'
-    ]
-  },
-  {
-    title: 'experience.timeline.2.title',
-    year: 'experience.timeline.2.year',
-    company: 'experience.timeline.2.company',
-    description: 'experience.timeline.2.description',
-    icon: 'groups',
-    achievements: [
-      'experience.timeline.2.achievements.0',
-      'experience.timeline.2.achievements.1',
-      'experience.timeline.2.achievements.2'
-    ]
-  },
-  {
-    title: 'experience.timeline.3.title',
-    year: 'experience.timeline.3.year',
-    company: 'experience.timeline.3.company',
-    description: 'experience.timeline.3.description',
-    icon: 'code',
-    achievements: [
-      'experience.timeline.3.achievements.0',
-      'experience.timeline.3.achievements.1',
-      'experience.timeline.3.achievements.2'
-    ]
-  }
-]
+const experienceIcons = ['rocket_launch', 'engineering', 'workspace_premium', 'groups', 'code']
 
 export default {
   name: 'Index',
@@ -598,7 +551,7 @@ export default {
   },
   setup() {
     const $q = useQuasar()
-    const { tm } = useI18n()
+    const { tm, t } = useI18n()
     const skillTab = ref(0)
     const profilePageRef = ref(null)
     let revealObserver = null
@@ -613,6 +566,25 @@ export default {
     onBeforeUnmount(() => {
       revealObserver?.disconnect()
     })
+
+    // 由 i18n 資料動態產生，新增經歷時不需再改程式
+    const experience = computed(() => {
+      const list = tm('experience.timeline') || []
+      return list.map((item, idx) => ({
+        title: `experience.timeline.${idx}.title`,
+        year: `experience.timeline.${idx}.year`,
+        company: `experience.timeline.${idx}.company`,
+        description: `experience.timeline.${idx}.description`,
+        icon: experienceIcons[idx] || 'code',
+        achievements: (item.achievements || []).map((_, aidx) => `experience.timeline.${idx}.achievements.${aidx}`)
+      }))
+    })
+
+    // 「小標：內容」格式時，將小標加粗；無冒號則整句照常顯示
+    const splitAchievement = (text) => {
+      const m = /^([^：:]{2,40})([：:])(.*)$/s.exec(text)
+      return m ? { head: m[1] + m[2], body: m[3] } : { head: '', body: text }
+    }
 
     const skillCategoriesWithItems = computed(() => {
       const skillItems = tm('skills.items')
@@ -670,6 +642,8 @@ export default {
       projects,
       skillCategories: skillCategoriesWithItems,
       experience,
+      splitAchievement,
+      t,
       skillTab,
       profileStats,
       valuePillars
