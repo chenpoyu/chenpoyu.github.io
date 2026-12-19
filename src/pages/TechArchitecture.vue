@@ -69,29 +69,28 @@
           <p class="section-subtitle">{{ $t('techarch.casesIntro.subtitle') }}</p>
         </div>
 
-        <div class="filters" role="tablist" :aria-label="$t('techarch.filters.label')">
+        <div class="filters" role="group" :aria-label="$t('techarch.filters.label')">
           <button
             v-for="key in filterKeys"
             :key="key"
             type="button"
-            role="tab"
             class="pill pill--btn"
             :class="{ 'is-active': activeFilter === key }"
-            :aria-selected="activeFilter === key"
+            :aria-pressed="activeFilter === key"
             @click="activeFilter = key"
           >{{ $t(`techarch.filters.${key}`) }}</button>
         </div>
 
         <p v-if="!filteredCases.length" class="filters__empty">{{ $t('techarch.filters.empty') }}</p>
 
-        <article v-for="(item, index) in filteredCases" :key="item.key" class="case">
+        <article v-for="item in filteredCases" :key="item.key" class="case">
           <header class="case__head">
             <div>
               <span class="case__kicker">{{ item.kicker }}</span>
               <h3 class="case__title">{{ item.title }}</h3>
               <p class="case__summary">{{ item.summary }}</p>
             </div>
-            <div class="case__index">{{ String(index + 1).padStart(2, '0') }}</div>
+            <div class="case__index">{{ String(caseOrder.indexOf(item.key) + 1).padStart(2, '0') }}</div>
           </header>
 
           <div class="diagram">
@@ -253,7 +252,7 @@ export default defineComponent({
   components: { BentoGrid },
 
   setup() {
-    const { tm, locale } = useI18n()
+    const { tm } = useI18n()
     const renderedDiagrams = ref({})
     const activeFilter = ref('all')
     const dialogOpen = ref(false)
@@ -302,7 +301,7 @@ export default defineComponent({
       mermaid.initialize({
         startOnLoad: false,
         theme: 'base',
-        securityLevel: 'loose',
+        securityLevel: 'strict',
         deterministicIds: false,
         themeVariables: {
           background: '#0F1412',
@@ -341,13 +340,25 @@ export default defineComponent({
         }
       })
 
-      const results = await Promise.all(
-        caseOrder.map(async (key) => {
-          const result = await mermaid.render(`case-diagram-${key}`, caseDiagrams[key])
-          return [key, result.svg]
-        })
-      )
-      renderedDiagrams.value = Object.fromEntries(results)
+      try {
+        // 先載入等寬字體，避免節點依 fallback 字體量測後被裁切
+        await document.fonts.load('400 16px "JetBrains Mono"')
+        await document.fonts.ready
+      } catch (e) {
+        // 字體載入失敗不阻擋渲染
+      }
+
+      try {
+        const results = await Promise.all(
+          caseOrder.map(async (key) => {
+            const result = await mermaid.render(`case-diagram-${key}`, caseDiagrams[key])
+            return [key, result.svg]
+          })
+        )
+        renderedDiagrams.value = Object.fromEntries(results)
+      } catch (error) {
+        console.error('Failed to render architecture diagrams', error)
+      }
     }
 
     onMounted(() => {
@@ -356,7 +367,8 @@ export default defineComponent({
 
     const openDiagram = (item) => {
       dialogTitle.value = item.diagramTitle
-      dialogSvg.value = renderedDiagrams.value[item.key] || ''
+      // 換成獨立 id，避免與頁面上的同一張圖產生重複 id
+      dialogSvg.value = (renderedDiagrams.value[item.key] || '').split(`case-diagram-${item.key}`).join(`case-diagram-${item.key}-full`)
       dialogOpen.value = true
     }
 
@@ -365,7 +377,7 @@ export default defineComponent({
     }
 
     return {
-      locale,
+      caseOrder,
       heroBadges,
       heroPanelPoints,
       heroTitleLines,
