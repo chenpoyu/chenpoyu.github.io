@@ -386,3 +386,13 @@ en-us：
 5. 架構圖在淺色模式下仍為深色底，主題切換不重畫。
 6. Profile 頁已無任何 `q-linear-progress`。
 7. 工作經歷第一筆為「2026/8 - 至今 研發經理（R&D Manager）｜奇雲國際股份有限公司」，且所有 achievements 完整顯示。
+
+---
+
+## 7. 實作時與規格的差異（已確認採用）
+
+- **NodePipeline**：節點超過 4 個時改為 3 欄（例如 AI 工作流頁有 5 個步驟，排成 3+2），換行處不畫箭頭；手機維持單欄垂直連線。節點可帶 `meta`（工具、產出）。
+- **`.btn-primary` 文字色**使用 `var(--on-brand)`（深色模式為深字、淺色模式為白字），不使用固定 `#0C0E0D`，以確保漸層底的對比。
+- **淺色模式色值**為達 4.5:1 對比：漸層終點 `#8C6B2A`、文字用金色 `#7F5F22`、`--text-tertiary` 深色 `#8A938E` / 淺色 `#5C6862`。
+- **作品狀態徽章**使用既有 i18n key `aiWorkflowPage.status.*`。
+- **顧問預約卡**：同頁有 `#contact-form` 時以 `poyu:prefill-contact` 事件預填；否則導向 `/work?scope=...#contact-form`，預約卡會依 query 還原已選範圍。
