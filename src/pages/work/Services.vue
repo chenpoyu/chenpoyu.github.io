@@ -92,6 +92,9 @@
     </section>
 
     <section id="contact" class="section">
+      <div class="container">
+        <AdvisoryBookingCard data-reveal="up" class="cta__booking" />
+      </div>
       <div class="container cta">
         <div class="cta__copy" data-reveal="up">
           <h2 class="section-title">{{ $t('servicesPage.cta.title') }}</h2>
@@ -118,6 +121,7 @@ import { useI18n } from 'vue-i18n'
 import ContactForm from 'components/ContactForm.vue'
 import BentoGrid from 'components/ui/BentoGrid.vue'
 import VerticalStepper from 'components/ui/VerticalStepper.vue'
+import AdvisoryBookingCard from 'components/ui/AdvisoryBookingCard.vue'
 import { createRevealObserver } from 'src/utils/revealOnScroll'
 
 export default defineComponent({
@@ -125,7 +129,8 @@ export default defineComponent({
   components: {
     ContactForm,
     BentoGrid,
-    VerticalStepper
+    VerticalStepper,
+    AdvisoryBookingCard
   },
   setup() {
     const { tm, locale } = useI18n()
@@ -391,6 +396,8 @@ export default defineComponent({
   border: 1px solid var(--border-gold);
   border-radius: var(--radius-pill);
 }
+
+.cta__booking { margin-bottom: var(--space-8); }
 
 .cta {
   display: grid;

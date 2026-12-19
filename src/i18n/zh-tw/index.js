@@ -35,6 +35,20 @@ export default {
     production: '實戰擴展',
   },
 
+  advisory: {
+    title: '預約顧問諮詢',
+    description: '選擇你想討論的方向，送出後我會以 Email 回覆，並與你確認合適的諮詢時段。',
+    scopesLabel: '諮詢範圍（可複選）',
+    cta: '預約顧問諮詢',
+    prefixLabel: '諮詢範圍：',
+    scopes: {
+      architecture: '系統架構診斷',
+      aiWorkflow: 'AI 工作流落地',
+      teamManagement: '團隊技術管理',
+      highConcurrency: '高併發系統重構',
+    },
+  },
+
   menu: {
     home: '首頁',
     profile: '關於我',

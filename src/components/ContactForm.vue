@@ -1,5 +1,5 @@
 <template>
-  <div class="contact-form-wrapper">
+  <div id="contact-form" class="contact-form-wrapper">
     <q-card flat bordered class="contact-form-card">
       <q-card-section>
         <div class="text-h5 q-mb-md text-center form-title">
@@ -138,7 +138,8 @@
 </template>
 
 <script>
-import { defineComponent, ref, computed } from 'vue'
+import { defineComponent, ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useQuasar } from 'quasar'
 
@@ -156,6 +157,7 @@ export default defineComponent({
   setup(props) {
     const { t } = useI18n()
     const $q = useQuasar()
+    const route = useRoute()
     const formRef = ref(null)
 
     const formData = ref({
@@ -177,6 +179,35 @@ export default defineComponent({
       { label: t('contact_form.subjects.team_management'), value: 'team_management' },
       { label: t('contact_form.subjects.other'), value: 'other' }
     ])
+
+    // 顧問預約卡 / ?scope= 預填：把諮詢範圍寫入主旨與訊息
+    const applyScopes = (scopes) => {
+      if (!scopes || !scopes.length) return
+      formData.value.subject = formData.value.subject || 'consulting'
+      const prefix = t('advisory.prefixLabel')
+      const line = `${prefix}${scopes.join('、')}`
+      // 重複預約時取代舊的「諮詢範圍」行，而不是一直疊加
+      const rest = (formData.value.message || '')
+        .split('\n')
+        .filter((l) => !l.startsWith(prefix))
+        .join('\n')
+        .trim()
+      formData.value.message = rest ? `${line}\n${rest}` : line
+    }
+
+    const onPrefill = (event) => applyScopes(event.detail && event.detail.scopes)
+
+    onMounted(() => {
+      window.addEventListener('poyu:prefill-contact', onPrefill)
+      const scope = route.query && route.query.scope
+      if (typeof scope === 'string' && scope) {
+        applyScopes(scope.split('|').filter(Boolean))
+      }
+    })
+
+    onBeforeUnmount(() => {
+      window.removeEventListener('poyu:prefill-contact', onPrefill)
+    })
 
     const onSubmit = async () => {
       isSubmitting.value = true

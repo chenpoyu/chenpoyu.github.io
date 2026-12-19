@@ -1,19 +1,35 @@
 <template>
-  <ol class="pipeline" :style="{ '--pipe-cols': Math.min(nodes.length, 4) }">
-    <li v-for="(node, i) in nodes" :key="i" class="pipeline__node">
+  <ol class="pipeline" :style="{ '--pipe-cols': cols }">
+    <li
+      v-for="(node, i) in nodes"
+      :key="i"
+      class="pipeline__node"
+      :class="{ 'pipeline__node--row-end': (i + 1) % cols === 0 }"
+    >
       <span class="pipeline__index">{{ String(i + 1).padStart(2, '0') }}</span>
       <h3 class="pipeline__title">{{ node.title }}</h3>
       <p v-if="node.summary" class="pipeline__summary">{{ node.summary }}</p>
+      <dl v-if="node.meta && node.meta.length" class="pipeline__meta">
+        <div v-for="m in node.meta" :key="m.label" class="pipeline__meta-row">
+          <dt>{{ m.label }}</dt>
+          <dd>{{ m.value }}</dd>
+        </div>
+      </dl>
       <span v-if="i < nodes.length - 1" class="pipeline__arrow" aria-hidden="true" />
     </li>
   </ol>
 </template>
 
 <script setup>
-defineProps({
-  // [{ title, summary? }]（文字已翻譯）
+import { computed } from 'vue'
+
+const props = defineProps({
+  // [{ title, summary?, meta?: [{ label, value }] }]（文字已翻譯）
   nodes: { type: Array, required: true }
 })
+
+// 最多 4 欄；超過 4 個節點時改 3 欄，換行處不畫箭頭
+const cols = computed(() => (props.nodes.length <= 4 ? props.nodes.length : 3))
 </script>
 
 <style scoped>
@@ -60,6 +76,30 @@ defineProps({
   color: var(--text-secondary);
 }
 
+.pipeline__meta {
+  margin: var(--space-2) 0 0;
+}
+
+.pipeline__meta-row {
+  margin-top: var(--space-1);
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pipeline__meta dt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+}
+
+.pipeline__meta dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
 /* 連線 + 箭頭 */
 .pipeline__arrow {
   position: absolute;
@@ -80,6 +120,12 @@ defineProps({
   border-top: 1px solid var(--brand-gold);
   border-right: 1px solid var(--brand-gold);
   transform: rotate(45deg);
+}
+
+@media (min-width: 768px) {
+  .pipeline__node--row-end .pipeline__arrow {
+    display: none;
+  }
 }
 
 @media (max-width: 767px) {

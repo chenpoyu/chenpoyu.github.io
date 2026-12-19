@@ -35,6 +35,20 @@ export default {
     production: 'Production',
   },
 
+  advisory: {
+    title: 'Book an Advisory Consultation',
+    description: 'Pick the areas you want to discuss. After you submit, I will reply by email and confirm a suitable time with you.',
+    scopesLabel: 'Consultation scope (multi-select)',
+    cta: 'Book a consultation',
+    prefixLabel: 'Consultation scope: ',
+    scopes: {
+      architecture: 'System Architecture Review',
+      aiWorkflow: 'AI Workflow Adoption',
+      teamManagement: 'Engineering Team Management',
+      highConcurrency: 'High-Concurrency Refactoring',
+    },
+  },
+
   menu: {
     home: 'Home',
     profile: 'About',
