@@ -174,22 +174,21 @@
 </template>
 
 <script>
-import { ref, watch, computed, onMounted, onBeforeUnmount } from 'vue'
-import { useQuasar } from 'quasar'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useParamsStore } from 'stores/params'
+import { useTheme } from 'src/composables/useTheme'
 
 export default {
   name: 'AppHeader',
   setup() {
-    const $q = useQuasar()
     const router = useRouter()
     const paramsStore = useParamsStore()
     const { locale } = useI18n()
 
     const leftDrawerOpen = ref(false)
-    const isDark = ref($q.dark.isActive)
+    const { isDark, setTheme: applyTheme, toggleTheme: flipTheme } = useTheme()
     const isScrolled = ref(false)
     const scrollProgress = ref(0)
 
@@ -227,10 +226,6 @@ export default {
       }
     })
 
-    watch(isDark, (val) => {
-      $q.dark.set(val)
-    })
-
     const updateScrolledState = () => {
       const clampedScroll = Math.min(window.scrollY, 160)
       scrollProgress.value = clampedScroll / 160
@@ -247,11 +242,11 @@ export default {
     })
 
     const setTheme = (value) => {
-      isDark.value = value
+      applyTheme(value ? 'dark' : 'light')
     }
 
     const toggleTheme = () => {
-      isDark.value = !isDark.value
+      flipTheme()
     }
 
     const setLocale = (value) => {

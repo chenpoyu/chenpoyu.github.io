@@ -30,10 +30,12 @@ module.exports = configure(function (/* ctx */) {
     boot: [
       'axios',
       'i18n',
+      'theme',
     ],
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#css
     css: [
+      'theme-tokens.css',
       'app.scss'
     ],
 

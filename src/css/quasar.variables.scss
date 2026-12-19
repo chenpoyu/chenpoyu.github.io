@@ -12,54 +12,35 @@
 // to match your app's branding.
 // Tip: Use the "Theme Builder" on Quasar's documentation website.
 
-$primary   : #101c2b;
-$secondary : #27313d;
-$accent    : #a38a63;
+$primary   : #10B981;
+$secondary : #1A201D;
+$accent    : #D4AF37;
 
-$dark      : #0a1016;
+$dark      : #0C0E0D;
 
-$positive  : #5f7468;
-$negative  : #a14545;
-$info      : #5d748c;
-$warning   : #a38a63;
-
-$background-color: #e9eaea;
-$font-color-primary: #797879;
-$table-backgound-color: #ffffff;
-
+$positive  : #10B981;
+$negative  : #E5484D;
+$info      : #5d9bd1;
+$warning   : #D4AF37;
 
 body.body--light {
-    --q-color-primary   : #101c2b;
-    --q-color-secondary : #27313d;
-    --q-color-accent    : #a38a63;
-
-    --q-color-dark      : #0a1016;
-
-    --q-color-positive  : #5f7468;
-    --q-color-negative  : #a14545;
-    --q-color-info      : #5d748c;
-    --q-color-warning   : #a38a63;
-
-    --background-color: #e9eaea;
-    --font-color-primary: #797879;
-    --table-backgound-color: #ffffff;
+    --q-color-primary   : #047857;
+    --q-color-secondary : #F1EFEA;
+    --q-color-accent    : #B48A3E;
+    --q-color-dark      : #0C0E0D;
+    --q-color-positive  : #047857;
+    --q-color-negative  : #C0392B;
+    --q-color-info      : #2F6F9F;
+    --q-color-warning   : #B48A3E;
 }
 
-// .body--dark
-// body.body--dark -> override
 body.body--dark {
-    --q-color-primary   : #162435;
-    --q-color-secondary : #313c49;
-    --q-color-accent    : #b09973;
-
-    --q-color-dark      : #0a1016;
-
-    --q-color-positive  : #678072;
-    --q-color-negative  : #b75a5a;
-    --q-color-info      : #68819b;
-    --q-color-warning   : #b09973;
-
-    --background-color: #000000;
-    --font-color-primary: #797879;
-    --table-backgound-color: #2e2c2c;
+    --q-color-primary   : #10B981;
+    --q-color-secondary : #1A201D;
+    --q-color-accent    : #D4AF37;
+    --q-color-dark      : #0C0E0D;
+    --q-color-positive  : #10B981;
+    --q-color-negative  : #E5484D;
+    --q-color-info      : #5d9bd1;
+    --q-color-warning   : #D4AF37;
 }
