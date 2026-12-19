@@ -94,7 +94,7 @@
   --brand-gold: #B48A3E;
   --brand-gold-soft: rgba(180, 138, 62, 0.12);
 
-  --gradient-prosperity: linear-gradient(135deg, #047857 0%, #B48A3E 100%);
+  --gradient-prosperity: linear-gradient(135deg, #047857 0%, #8C6B2A 100%); /* 淺色模式終點由 #B48A3E 加深：按鈕白字對比 */
   --glow-hero: radial-gradient(circle at 75% 40%, rgba(180, 138, 62, 0.15) 0%, rgba(4, 120, 87, 0.08) 45%, transparent 70%);
 }
 ```

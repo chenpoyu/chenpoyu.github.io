@@ -414,9 +414,11 @@ export default {
 
 /* 平板：收掉語言切換旁多餘元素，縮小連結間距避免擠壓 */
 @media (max-width: 1023px) {
-  .hdr__brand-zh { display: none; }
+  .hdr__bar { gap: var(--space-2); }
+  .hdr__brand-copy--desktop { display: none; }
   .hdr__link { padding: 8px; }
   .hdr__link--active::after { right: 8px; left: 8px; }
+  .hdr__right { gap: var(--space-1); }
 }
 
 /* 中等寬度：先收掉狀態徽章與聯絡連結避免擠壓 */

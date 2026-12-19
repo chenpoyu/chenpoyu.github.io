@@ -292,7 +292,7 @@ export default defineComponent({
   }
 
   :deep(.q-field__control) {
-    background: var(--bg-canvas);
+    background: var(--bg-surface-elevated);
     border-radius: var(--radius);
   }
 
@@ -309,7 +309,7 @@ export default defineComponent({
   }
 
   :deep(.q-field__label) {
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
   }
 
   :deep(.q-field__native),

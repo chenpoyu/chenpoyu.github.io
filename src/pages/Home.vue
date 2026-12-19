@@ -13,11 +13,11 @@
         <div class="hero__portrait">
           <img src="~/assets/poyu.jpg" alt="Poyu Chen" class="hero__img" />
           <div class="hero__glass">
-            <div class="hero__glass-item">
+            <div class="hero__glass-item" aria-hidden="true">
               <span class="hero__glass-value">13+</span>
               <span class="hero__glass-label">{{ $t('stats.years') }}</span>
             </div>
-            <div class="hero__glass-item">
+            <div class="hero__glass-item" aria-hidden="true">
               <span class="hero__glass-value">40+</span>
               <span class="hero__glass-label">{{ $t('stats.team') }}</span>
             </div>
@@ -90,7 +90,7 @@
         </div>
         <BentoGrid :items="pathwayItems" data-reveal="up">
           <template #cell="{ item }">
-            <router-link :to="item.to" class="pathway-link">{{ item.button }} →</router-link>
+            <router-link :to="item.to" class="pathway-link">{{ item.button }} <span aria-hidden="true">→</span></router-link>
           </template>
         </BentoGrid>
       </div>
@@ -144,15 +144,11 @@ export default defineComponent({
 
     const titleLineMap = {
       'zh-tw': {
-        heroTitle: ['Poyu Chen', '陳柏妤'],
-        heroSubtitle: ['把複雜產品、跨系統整合與團隊交付，', '整理成能持續成長的技術系統'],
         domainsTitle: ['我最能發揮價值的', '三種場景'],
         servicesTitle: ['我提供的合作方式'],
         pathwaysTitle: ['從三個角度快速判斷，', '我能如何幫上忙']
       },
       'en-us': {
-        heroTitle: ['Poyu Chen'],
-        heroSubtitle: ['Turning complex products, cross-system delivery, and technical uncertainty into clear, scalable execution'],
         domainsTitle: ['Three environments where', 'I create the most leverage'],
         servicesTitle: ['How I usually engage'],
         pathwaysTitle: ['Three quick ways to understand', 'how I can help']
@@ -322,6 +318,7 @@ export default defineComponent({
 }
 
 .hero__title-en {
+  width: fit-content;
   background: var(--gradient-prosperity);
   -webkit-background-clip: text;
   background-clip: text;
@@ -342,7 +339,7 @@ export default defineComponent({
   color: var(--text-secondary);
 }
 
-.hero__note { color: var(--text-tertiary); }
+.hero__note { color: var(--text-secondary); }
 
 .hero__actions {
   display: flex;
@@ -427,7 +424,7 @@ export default defineComponent({
 .editorial__note {
   margin-top: var(--space-3);
   max-width: 520px;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
 }
 
 .pathway-link {
@@ -458,17 +455,18 @@ export default defineComponent({
 /* ---------- Tablet ---------- */
 @media (max-width: 1023px) {
   .hero__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) 280px;
     grid-template-areas:
-      'head'
-      'portrait'
-      'body'
-      'actions'
-      'stats';
+      'head portrait'
+      'body portrait'
+      'actions actions'
+      'stats stats';
+    column-gap: var(--space-4);
   }
 
-  .hero__portrait { min-height: 0; max-width: 480px; }
-  .hero__img { min-height: 0; max-height: 420px; }
+  .hero__portrait { min-height: 0; }
+  .hero__img { min-height: 0; height: 360px; }
+  .hero__glass { right: var(--space-1); bottom: var(--space-1); gap: var(--space-2); padding: var(--space-1) var(--space-2); }
   .editorial,
   .contact__grid { grid-template-columns: 1fr; gap: var(--space-4); }
 }
