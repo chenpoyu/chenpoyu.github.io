@@ -5,7 +5,8 @@
         <button
           class="hdr__menu-btn"
           type="button"
-          aria-label="Menu"
+          :aria-label="$t('header.menu')"
+          :aria-expanded="leftDrawerOpen"
           @click="leftDrawerOpen = !leftDrawerOpen"
         >
           <q-icon name="menu" size="24px" />
@@ -42,12 +43,14 @@
             type="button"
             class="hdr__lang-opt"
             :class="{ 'hdr__lang-opt--active': locale === 'zh-tw' }"
+            :aria-pressed="locale === 'zh-tw'"
             @click="setLocale('zh-tw')"
           >中</button>
           <button
             type="button"
             class="hdr__lang-opt"
             :class="{ 'hdr__lang-opt--active': locale === 'en-us' }"
+            :aria-pressed="locale === 'en-us'"
             @click="setLocale('en-us')"
           >EN</button>
         </div>
@@ -158,7 +161,10 @@ export default {
       window.removeEventListener('scroll', onScroll)
     })
 
-    const isActive = (menu) => !menu.to.startsWith('http') && route.path === menu.to
+    const isActive = (menu) => {
+      if (menu.to.startsWith('http')) return false
+      return menu.to === '/' ? route.path === '/' : route.path.startsWith(menu.to)
+    }
 
     const setLocale = (value) => {
       locale.value = value
@@ -214,7 +220,7 @@ export default {
 }
 
 .hdr--scrolled {
-  background: var(--bg-glass);
+  background: color-mix(in srgb, var(--bg-canvas) 94%, transparent);
 }
 
 .hdr__bar {
@@ -406,6 +412,13 @@ export default {
   .hdr__status-dot { animation: none; }
 }
 
+/* 平板：收掉語言切換旁多餘元素，縮小連結間距避免擠壓 */
+@media (max-width: 1023px) {
+  .hdr__brand-zh { display: none; }
+  .hdr__link { padding: 8px; }
+  .hdr__link--active::after { right: 8px; left: 8px; }
+}
+
 /* 中等寬度：先收掉狀態徽章與聯絡連結避免擠壓 */
 @media (max-width: 1199px) {
   .hdr__right > .hdr__status,
@@ -514,7 +527,7 @@ export default {
   color: var(--brand-emerald);
   background: var(--brand-emerald-soft);
   border: 1px solid var(--border-accent);
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
 }
 
 .hdr-drawer .hdr__status-dot {
@@ -523,5 +536,6 @@ export default {
   background: var(--brand-emerald);
   border-radius: 50%;
   box-shadow: 0 0 8px var(--brand-emerald);
+  animation: hdr-pulse 2s ease-in-out infinite;
 }
 </style>

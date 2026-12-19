@@ -7,7 +7,9 @@
       <span v-if="url" class="bframe__url">{{ url }}</span>
     </div>
     <div class="bframe__body">
-      <slot />
+      <slot>
+        <div class="bframe__placeholder"><q-icon name="web" size="48px" /></div>
+      </slot>
     </div>
   </div>
 </template>
@@ -70,5 +72,27 @@ defineProps({
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.bframe__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--brand-emerald);
+  background: var(--gradient-prosperity);
+}
+
+.bframe__placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-surface);
+  opacity: 0.88;
+}
+
+.bframe__placeholder .q-icon {
+  position: relative;
 }
 </style>

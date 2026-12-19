@@ -25,6 +25,7 @@ export default {
     light: 'Light',
     dark: 'Dark',
     language: 'Switch language',
+    menu: 'Open menu',
     status: 'Open to Advisory',
     contact: 'Contact',
   },

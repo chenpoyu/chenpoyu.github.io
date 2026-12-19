@@ -25,6 +25,7 @@ export default {
     light: '淺色',
     dark: '深色',
     language: '切換語言',
+    menu: '開啟選單',
     status: '開放技術顧問合作',
     contact: '聯絡',
   },

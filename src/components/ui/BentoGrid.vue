@@ -1,5 +1,5 @@
 <template>
-  <div class="bento" :style="{ '--bento-cols': columns }">
+  <div class="bento" :class="{ 'bento--single': columns < 2 }" :style="{ '--bento-cols': columns }">
     <article v-for="(item, i) in items" :key="i" class="bento__cell">
       <div class="bento__head">
         <q-icon v-if="item.icon" :name="item.icon" size="24px" class="bento__icon" />
@@ -103,7 +103,13 @@ defineProps({
 
 @media (max-width: 1023px) {
   .bento {
-    grid-template-columns: repeat(min(var(--bento-cols, 3), 2), 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1023px) {
+  .bento--single {
+    grid-template-columns: 1fr;
   }
 }
 

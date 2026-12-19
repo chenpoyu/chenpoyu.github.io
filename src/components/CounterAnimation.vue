@@ -1,5 +1,5 @@
 <template>
-  <span class="counter-animation">{{ displayValue }}</span>
+  <span ref="el" class="counter-animation">{{ displayValue }}</span>
 </template>
 
 <script>
@@ -22,6 +22,7 @@ export default {
     }
   },
   setup(props) {
+    const el = ref(null)
     const displayValue = ref('0')
     const hasAnimated = ref(false)
 
@@ -85,9 +86,9 @@ export default {
 
       // 在 nextTick 後觀察父元素
       setTimeout(() => {
-        const element = document.querySelector('.counter-animation')
-        if (element && element.parentElement) {
-          observer.observe(element.parentElement)
+        const target = el.value && el.value.parentElement
+        if (target) {
+          observer.observe(target)
         }
       }, 100)
     }
@@ -103,6 +104,7 @@ export default {
     })
 
     return {
+      el,
       displayValue
     }
   }

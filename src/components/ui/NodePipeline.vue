@@ -1,5 +1,5 @@
 <template>
-  <ol class="pipeline" :style="{ '--pipe-cols': nodes.length }">
+  <ol class="pipeline" :style="{ '--pipe-cols': Math.min(nodes.length, 4) }">
     <li v-for="(node, i) in nodes" :key="i" class="pipeline__node">
       <span class="pipeline__index">{{ String(i + 1).padStart(2, '0') }}</span>
       <h3 class="pipeline__title">{{ node.title }}</h3>

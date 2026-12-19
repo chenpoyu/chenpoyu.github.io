@@ -12,7 +12,7 @@
         <p v-if="step.description" class="vstepper__desc">{{ step.description }}</p>
         <ul v-if="step.bullets && step.bullets.length" class="vstepper__bullets">
           <li v-for="(b, bi) in step.bullets" :key="bi">
-            <strong v-if="b.head">{{ b.head }}</strong>{{ b.body !== undefined ? b.body : b }}
+            <strong v-if="b.head">{{ b.head }}</strong>{{ b.body ?? (typeof b === 'string' ? b : '') }}
           </li>
         </ul>
       </div>
@@ -134,6 +134,12 @@ const nodeColor = (i) => {
 
   .vstepper__title {
     font-size: 18px;
+  }
+}
+
+@supports not (color: color-mix(in srgb, red, red)) {
+  .vstepper__node {
+    border-color: var(--brand-emerald);
   }
 }
 </style>
