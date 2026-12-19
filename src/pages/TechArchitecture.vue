@@ -405,7 +405,6 @@ export default defineComponent({
 <style lang="scss" scoped>
 .page-head {
   padding-block: var(--space-12) var(--space-6);
-  background: var(--glow-hero);
 }
 
 .head__grid {

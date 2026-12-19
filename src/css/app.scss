@@ -360,3 +360,20 @@ a {
 section[id] {
     scroll-margin-top: 80px;
 }
+
+/* 內頁標題區的光暈：疊在底層並向下淡出，避免出現硬邊 */
+.page-head {
+    position: relative;
+    isolation: isolate;
+}
+
+.page-head::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--glow-hero);
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    pointer-events: none;
+}
