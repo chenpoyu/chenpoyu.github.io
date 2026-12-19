@@ -3,7 +3,7 @@
 
 // 舊變數 → 新 token 相容層：尚未重構的區塊會自動換色
 :root {
-    --brand-navy: var(--bg-canvas);
+    --brand-navy: var(--text-primary);
     --brand-charcoal: var(--bg-surface);
     --brand-ivory: var(--text-primary);
     --display-font: var(--font-display);
@@ -16,7 +16,7 @@
     --surface-muted: var(--bg-surface-elevated);
     --surface-hover: var(--brand-emerald-soft);
     --surface-border: var(--border-subtle);
-    --surface-contrast: var(--bg-canvas);
+    --surface-contrast: var(--text-primary);
     --input-bg: var(--bg-surface);
     --input-border: var(--border-subtle);
     --text-strong: var(--text-primary);
@@ -30,27 +30,6 @@
     --table-backgound-color: var(--bg-surface);
     --selection-color: var(--brand-emerald-soft);
 
-    // Header 舊變數（Phase 2 重寫 Header 後移除）
-    --header-panel-bg: var(--bg-glass);
-    --header-panel-bg-scrolled: var(--bg-glass);
-    --header-panel-border: var(--border-subtle);
-    --header-highlight: transparent;
-    --header-line-glow: var(--gradient-prosperity);
-    --header-control-bg: var(--bg-surface-elevated);
-    --header-control-hover: var(--brand-emerald-soft);
-    --header-control-active: var(--brand-emerald-soft);
-    --header-mark-bg: var(--gradient-prosperity);
-    --header-mark-border: var(--border-accent);
-    --header-mark-text: var(--on-brand);
-    --header-accent: var(--brand-emerald);
-    --header-text-primary: var(--text-primary);
-    --header-text-secondary: var(--text-secondary);
-    --header-text-meta: var(--brand-gold);
-    --header-menu-bg: var(--bg-surface);
-    --header-drawer-bg: var(--bg-surface);
-    --header-backdrop-bg: var(--bg-glass);
-    --header-backdrop-border: var(--border-subtle);
-    --header-backdrop-shadow: none;
 }
 
 body.body--light { color-scheme: light; }
@@ -120,7 +99,6 @@ body.body--dark {
 }
 
 .q-field--outlined:hover .q-field__control:before {
-    border-color: var(--header-accent);
 }
 
 .q-field__native,
@@ -304,9 +282,8 @@ a {
 /* ---------- 設計系統共用 class（SPEC §3.8） ---------- */
 .container {
     width: 100%;
-    max-width: 1200px;
+    width: min(1200px, calc(100% - 48px));
     margin-inline: auto;
-    padding-inline: var(--space-3);
 }
 
 .section {
@@ -379,6 +356,6 @@ a {
 }
 
 @media (max-width: 767px) {
-    .container { padding-inline: var(--space-2); }
+    .container { width: calc(100% - 32px); }
     .section { padding-block: var(--space-8); }
 }

@@ -123,8 +123,8 @@ Quasar SCSS 變數（`src/css/quasar.variables.scss`）：`$primary: #10B981`、
 
 - 圓角：卡片、按鈕、容器 **8px**（`--radius: 8px`）；膠囊徽章 **9999px**（`--radius-pill`）。移除 ≥16px 的圓角。
 - 陰影：移除厚重 `box-shadow`，改用 `1px solid var(--border-subtle)`。僅浮層（毛玻璃數據卡、下拉選單）可用一層極淡陰影。
-- 間距：padding / margin / gap 只用 8 的倍數：`8 / 16 / 24 / 32 / 48 / 64 / 96px`。新增 `--space-1`…`--space-8` token（8,16,24,32,48,64,96…）。
-- 版心：`max-width: 1200px; margin: 0 auto; padding-inline: 24px`（手機 16px）。新增全域 class `.container`。
+- 間距：padding / margin / gap 只用 8 的倍數：`8 / 16 / 24 / 32 / 48 / 64 / 96px`。新增 token（名稱以倍數表示）：`--space-1`=8、`--space-2`=16、`--space-3`=24、`--space-4`=32、`--space-6`=48、`--space-8`=64、`--space-12`=96。
+- 版心：`width: min(1200px, calc(100% - 48px)); margin-inline: auto`（手機 `calc(100% - 32px)`）。新增全域 class `.container`。
 
 ### 1.5 建築網格底紋
 

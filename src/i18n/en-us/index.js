@@ -25,6 +25,13 @@ export default {
     light: 'Light',
     dark: 'Dark',
     language: 'Switch language',
+    status: 'Open to Advisory',
+    contact: 'Contact',
+  },
+
+  techMatrix: {
+    core: 'Core',
+    production: 'Production',
   },
 
   menu: {

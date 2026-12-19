@@ -25,6 +25,13 @@ export default {
     light: '淺色',
     dark: '深色',
     language: '切換語言',
+    status: '開放技術顧問合作',
+    contact: '聯絡',
+  },
+
+  techMatrix: {
+    core: '核心主力',
+    production: '實戰擴展',
   },
 
   menu: {
