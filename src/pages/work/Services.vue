@@ -7,7 +7,7 @@
         <p class="section-subtitle">{{ $t('servicesPage.hero.subtitle') }}</p>
         <p class="page-head__note">{{ $t('servicesPage.hero.note') }}</p>
 
-        <div class="page-head__pills" aria-label="Service sections">
+        <div class="page-head__pills" role="group" :aria-label="$t('servicesPage.hero.eyebrow')">
           <button
             v-for="(service, index) in services"
             :key="service.title"
@@ -30,7 +30,7 @@
       <div class="container">
         <BentoGrid :items="overviewItems" data-reveal="up">
           <template #cell="{ index }">
-            <button type="button" class="cell-link" @click="jumpToService(index)">→</button>
+            <button type="button" class="cell-link" :aria-label="services[index].title" @click="jumpToService(index)">→</button>
           </template>
         </BentoGrid>
       </div>
@@ -60,7 +60,7 @@
         </div>
 
         <h3 class="service__label">{{ service.offeringsTitle }}</h3>
-        <BentoGrid :items="offeringItems(service)" data-reveal="up" />
+        <BentoGrid :items="offeringItems(service)" :columns="service.offerings.length === 4 ? 2 : 3" data-reveal="up" />
 
         <div class="service__cols">
           <div>
@@ -85,7 +85,6 @@
     <section id="process" class="section">
       <div class="container">
         <div class="section-head" data-reveal="up">
-          <p class="section-eyebrow">{{ $t('servicesPage.process.title') }}</p>
           <h2 class="section-title">{{ $t('servicesPage.process.title') }}</h2>
         </div>
         <VerticalStepper :steps="stepperSteps" data-reveal="up" />
@@ -178,7 +177,6 @@ export default defineComponent({
         title: service?.title || '',
         description: service?.description || '',
         icon: service?.icon || 'widgets',
-        color: service?.color || 'primary',
         offeringsTitle: service?.offeringsTitle || '',
         benefitsTitle: service?.benefitsTitle || '',
         casesTitle: service?.casesTitle || '',
@@ -229,7 +227,7 @@ export default defineComponent({
     )
 
     const offeringItems = (service) =>
-      (Array.isArray(service.offerings) ? service.offerings.slice(0, 3) : []).map((o) => ({
+      (Array.isArray(service.offerings) ? service.offerings : []).map((o) => ({
         icon: o.icon,
         title: o.name,
         description: o.description
@@ -272,8 +270,6 @@ export default defineComponent({
       servicesPageRef,
       activeServiceIndex,
       services,
-      processSteps,
-      positioningItems,
       overviewItems,
       positioningCells,
       stepperSteps,
@@ -288,6 +284,7 @@ export default defineComponent({
 <style lang="scss" scoped>
 .page-head {
   padding-block: var(--space-12) var(--space-6);
+  background: var(--glow-hero);
 }
 
 .page-head__title {
@@ -299,7 +296,7 @@ export default defineComponent({
 .page-head__note {
   max-width: 640px;
   margin: var(--space-2) 0 0;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
 }
 
 .page-head__pills {
@@ -342,10 +339,6 @@ export default defineComponent({
   background: transparent;
   border: 0;
   cursor: pointer;
-}
-
-.service {
-  scroll-margin-top: 80px;
 }
 
 .service__label {

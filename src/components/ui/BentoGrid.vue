@@ -110,6 +110,11 @@ defineProps({
   .bento {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  /* 兩欄時最後一格落單則橫跨整列，避免空白格 */
+  .bento:not(.bento--single) .bento__cell:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 1023px) {
