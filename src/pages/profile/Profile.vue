@@ -241,9 +241,7 @@
                 <h5>{{ $t('profile.experience_achievements_label') }}</h5>
                 <ul>
                   <li v-for="(achievement, aidx) in exp.achievements" :key="aidx">
-                    <template v-for="part in [splitAchievement(t(achievement))]" :key="part.body">
-                      <strong v-if="part.head">{{ part.head }}</strong>{{ part.body }}
-                    </template>
+                    <strong v-if="achievement.head">{{ achievement.head }}</strong>{{ achievement.body }}
                   </li>
                 </ul>
               </div>
@@ -567,24 +565,31 @@ export default {
       revealObserver?.disconnect()
     })
 
+    // 「小標：內容」格式時拆出小標加粗（全形或半形冒號）
+    const ACHIEVEMENT_HEAD = /^([^：:，,。.]{2,60}[：:])\s*(.*)$/s
+    const splitAchievement = (text) => {
+      const m = ACHIEVEMENT_HEAD.exec(text)
+      return m ? { head: m[1], body: m[2] } : null
+    }
+
     // 由 i18n 資料動態產生，新增經歷時不需再改程式
     const experience = computed(() => {
       const list = tm('experience.timeline') || []
-      return list.map((item, idx) => ({
-        title: `experience.timeline.${idx}.title`,
-        year: `experience.timeline.${idx}.year`,
-        company: `experience.timeline.${idx}.company`,
-        description: `experience.timeline.${idx}.description`,
-        icon: experienceIcons[idx] || 'code',
-        achievements: (item.achievements || []).map((_, aidx) => `experience.timeline.${idx}.achievements.${aidx}`)
-      }))
+      return list.map((item, idx) => {
+        const texts = (item.achievements || []).map((_, aidx) => t(`experience.timeline.${idx}.achievements.${aidx}`))
+        const parts = texts.map(splitAchievement)
+        // 同一筆經歷只有「每一條」都有小標時才加粗，避免舊經歷中偶有冒號的句子被單獨加粗
+        const useHeads = parts.length > 0 && parts.every(Boolean)
+        return {
+          title: `experience.timeline.${idx}.title`,
+          year: `experience.timeline.${idx}.year`,
+          company: `experience.timeline.${idx}.company`,
+          description: `experience.timeline.${idx}.description`,
+          icon: experienceIcons[idx] || 'code',
+          achievements: texts.map((text, i) => (useHeads ? parts[i] : { head: '', body: text }))
+        }
+      })
     })
-
-    // 「小標：內容」格式時，將小標加粗；無冒號則整句照常顯示
-    const splitAchievement = (text) => {
-      const m = /^([^：:]{2,40})([：:])(.*)$/s.exec(text)
-      return m ? { head: m[1] + m[2], body: m[3] } : { head: '', body: text }
-    }
 
     const skillCategoriesWithItems = computed(() => {
       const skillItems = tm('skills.items')
@@ -642,8 +647,6 @@ export default {
       projects,
       skillCategories: skillCategoriesWithItems,
       experience,
-      splitAchievement,
-      t,
       skillTab,
       profileStats,
       valuePillars
