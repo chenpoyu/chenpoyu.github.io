@@ -24,17 +24,27 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 const { t } = useI18n()
 const router = useRouter()
+const route = useRoute()
 
 const SCOPE_KEYS = ['architecture', 'aiWorkflow', 'teamManagement', 'highConcurrency']
 const selected = ref([])
 
 const scopes = computed(() => SCOPE_KEYS.map((key) => ({ key, label: t(`advisory.scopes.${key}`) })))
+
+// 從其他頁帶 ?scope= 進來時，還原已選範圍
+onMounted(() => {
+  const scope = route.query && route.query.scope
+  if (typeof scope === 'string' && scope) {
+    const labels = scope.split('|')
+    selected.value = scopes.value.filter((s) => labels.includes(s.label)).map((s) => s.key)
+  }
+})
 
 const toggle = (key) => {
   selected.value = selected.value.includes(key)
@@ -50,7 +60,7 @@ const book = () => {
     window.dispatchEvent(new CustomEvent('poyu:prefill-contact', { detail: { scopes: labels } }))
     form.scrollIntoView({ behavior: 'smooth', block: 'center' })
   } else {
-    router.push({ path: '/work', hash: '#contact', query: labels.length ? { scope: labels.join('|') } : {} })
+    router.push({ path: '/work', hash: '#contact-form', query: labels.length ? { scope: labels.join('|') } : {} })
   }
 }
 </script>

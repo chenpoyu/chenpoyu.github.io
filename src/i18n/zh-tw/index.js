@@ -35,6 +35,11 @@ export default {
     production: '實戰擴展',
   },
 
+  error404: {
+    title: '找不到這個頁面',
+    home: '回到首頁',
+  },
+
   advisory: {
     title: '預約顧問諮詢',
     description: '選擇你想討論的方向，送出後我會以 Email 回覆，並與你確認合適的諮詢時段。',

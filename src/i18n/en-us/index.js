@@ -35,6 +35,11 @@ export default {
     production: 'Production',
   },
 
+  error404: {
+    title: 'Nothing here — this page does not exist.',
+    home: 'Back to home',
+  },
+
   advisory: {
     title: 'Book an Advisory Consultation',
     description: 'Pick the areas you want to discuss. After you submit, I will reply by email and confirm a suitable time with you.',

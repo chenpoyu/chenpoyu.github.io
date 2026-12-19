@@ -432,15 +432,6 @@ export default {
       return iconMap[key] || 'auto_awesome'
     },
 
-    getStatusColor(status) {
-      const colorMap = {
-        live: 'positive',
-        coming: 'warning',
-        wip: 'info'
-      }
-      return colorMap[status] || 'grey'
-    },
-
     openProject(url) {
       if (url) {
         window.open(url, '_blank', 'noopener,noreferrer')

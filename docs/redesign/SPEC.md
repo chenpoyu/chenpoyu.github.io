@@ -58,7 +58,7 @@
 
   --text-primary: #F4F5F4;
   --text-secondary: #A3ABA6;
-  --text-tertiary: #6C7570;
+  --text-tertiary: #8A938E; /* 原 #6C7570，調亮以達 4.5:1 */
 
   --brand-emerald: #10B981;
   --brand-emerald-soft: rgba(16, 185, 129, 0.14);
@@ -87,11 +87,11 @@
 
   --text-primary: #141C18;
   --text-secondary: #4A5550;
-  --text-tertiary: #78847E;
+  --text-tertiary: #5C6862; /* 原 #78847E，調深以達 4.5:1 */
 
   --brand-emerald: #047857;
   --brand-emerald-soft: rgba(4, 120, 87, 0.10);
-  --brand-gold: #B48A3E;
+  --brand-gold: #7F5F22; /* 原 #B48A3E，加深以達文字對比 4.5:1 */
   --brand-gold-soft: rgba(180, 138, 62, 0.12);
 
   --gradient-prosperity: linear-gradient(135deg, #047857 0%, #8C6B2A 100%); /* 淺色模式終點由 #B48A3E 加深：按鈕白字對比 */

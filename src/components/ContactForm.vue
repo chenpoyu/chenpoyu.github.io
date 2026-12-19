@@ -138,7 +138,7 @@
 </template>
 
 <script>
-import { defineComponent, ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { defineComponent, ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useQuasar } from 'quasar'
@@ -185,11 +185,13 @@ export default defineComponent({
       if (!scopes || !scopes.length) return
       formData.value.subject = formData.value.subject || 'consulting'
       const prefix = t('advisory.prefixLabel')
+      // 切換語言後再次預約，兩種語系的舊行都要清掉
+      const prefixes = ['zh-tw', 'en-us'].map((loc) => t('advisory.prefixLabel', {}, { locale: loc }))
       const line = `${prefix}${scopes.join('、')}`
       // 重複預約時取代舊的「諮詢範圍」行，而不是一直疊加
       const rest = (formData.value.message || '')
         .split('\n')
-        .filter((l) => !l.startsWith(prefix))
+        .filter((l) => !prefixes.some((p) => l.startsWith(p)))
         .join('\n')
         .trim()
       formData.value.message = rest ? `${line}\n${rest}` : line
@@ -200,6 +202,12 @@ export default defineComponent({
     onMounted(() => {
       window.addEventListener('poyu:prefill-contact', onPrefill)
       const scope = route.query && route.query.scope
+      if (typeof scope === 'string' && scope) {
+        applyScopes(scope.split('|').filter(Boolean))
+      }
+    })
+
+    watch(() => route.query && route.query.scope, (scope) => {
       if (typeof scope === 'string' && scope) {
         applyScopes(scope.split('|').filter(Boolean))
       }
