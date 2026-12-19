@@ -264,41 +264,52 @@ export default defineComponent({
 
 <style lang="scss" scoped>
 .contact-form-wrapper {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 20px;
+  width: 100%;
 }
 
 .contact-form-card {
-  color: var(--text-strong);
-  background: var(--surface-strong);
-  border-color: var(--surface-border);
-  border-radius: 16px;
-  box-shadow: 0 14px 32px var(--shadow-soft);
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  box-shadow: none;
 
   .q-card__section {
-    padding: 32px;
+    padding: var(--space-4);
   }
 
   .form-title {
-    color: var(--text-strong);
-    font-weight: 600;
+    color: var(--text-primary);
+    font-weight: 700;
 
     .title-icon {
-      color: var(--brand-gold);
+      color: var(--brand-emerald);
     }
   }
 
   .form-subtitle {
-    color: var(--text-muted);
+    color: var(--text-secondary);
   }
 
   :deep(.q-field__control) {
-    background: var(--input-bg);
+    background: var(--bg-canvas);
+    border-radius: var(--radius);
+  }
+
+  :deep(.q-field--outlined .q-field__control:before) {
+    border-color: var(--border-subtle);
+    border-radius: var(--radius);
+  }
+
+  :deep(.q-field--outlined.q-field--focused .q-field__control:after) {
+    border-color: var(--brand-emerald);
+    border-width: 1px;
+    box-shadow: 0 0 0 3px var(--brand-emerald-soft);
+    border-radius: var(--radius);
   }
 
   :deep(.q-field__label) {
-    color: var(--text-soft);
+    color: var(--text-tertiary);
   }
 
   :deep(.q-field__native),
@@ -306,24 +317,26 @@ export default defineComponent({
   :deep(.q-field__prepend .q-icon),
   :deep(.q-field__append .q-icon),
   :deep(.q-select__dropdown-icon) {
-    color: var(--text-strong) !important;
+    color: var(--text-primary) !important;
   }
 
   :deep(.q-field__bottom),
   :deep(.q-field__messages),
   :deep(.q-field__counter) {
-    color: var(--text-muted);
+    color: var(--text-secondary);
+  }
+
+  :deep(.q-btn.bg-primary),
+  :deep(.q-btn[type='submit']) {
+    color: var(--on-brand) !important;
+    background: var(--gradient-prosperity) !important;
+    border-radius: var(--radius);
   }
 }
 
-// Mobile responsive
-@media (max-width: 600px) {
-  .contact-form-wrapper {
-    padding: 10px;
-  }
-
+@media (max-width: 767px) {
   .contact-form-card .q-card__section {
-    padding: 20px;
+    padding: var(--space-2);
   }
 }
 </style>

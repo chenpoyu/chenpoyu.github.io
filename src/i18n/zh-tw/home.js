@@ -1,5 +1,7 @@
 export default {
   hero: {
+    titleZh: '陳柏妤',
+    titleEn: 'Poyu Chen',
     eyebrow: '技術顧問 / 架構策略 / 關鍵交付',
     title: 'Poyu Chen 陳柏妤',
     subtitle: '把複雜產品、跨系統整合與團隊交付，整理成能持續成長的技術系統',

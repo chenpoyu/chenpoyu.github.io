@@ -1,5 +1,7 @@
 export default {
   hero: {
+    titleZh: '陳柏妤',
+    titleEn: 'Poyu Chen',
     eyebrow: 'Technical Advisory / Architecture Strategy / Critical Delivery',
     title: 'Poyu Chen',
     subtitle: 'Turning complex products, cross-system delivery, and technical uncertainty into clear, scalable execution',

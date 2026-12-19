@@ -1,229 +1,117 @@
 <template>
-  <q-page ref="homePageRef" class="home-page" :class="{ 'home-page--dark': $q.dark.isActive }">
-    <section class="home-hero">
-      <div class="container hero-layout">
-        <div class="hero-copy" data-reveal="left">
-          <p class="hero-eyebrow">{{ $t('hero.eyebrow') }}</p>
-          <h1 class="hero-title">{{ $t('hero.title') }}</h1>
-          <h2 class="hero-subtitle">{{ $t('hero.subtitle') }}</h2>
-          <p class="hero-description">{{ $t('hero.description') }}</p>
-          <p class="hero-note">{{ $t('hero.note') }}</p>
+  <q-page ref="homePageRef" class="home-page">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__head">
+          <p class="section-eyebrow">{{ $t('hero.eyebrow') }}</p>
+          <h1 class="hero__title">
+            <span class="hero__title-zh">{{ $t('hero.titleZh') }}</span>
+            <span class="hero__title-en">{{ $t('hero.titleEn') }}</span>
+          </h1>
+        </div>
 
-          <div class="hero-actions">
-            <q-btn
-              unelevated
-              color="accent"
-              size="lg"
-              no-caps
-              :label="$t('hero.cta_primary')"
-              @click="scrollToContact"
-            />
-            <q-btn
-              outline
-              color="white"
-              size="lg"
-              no-caps
-              :label="$t('hero.cta_secondary')"
-              to="/profile"
-            />
+        <div class="hero__portrait">
+          <img src="~/assets/poyu.jpg" alt="Poyu Chen" class="hero__img" />
+          <div class="hero__glass">
+            <div class="hero__glass-item">
+              <span class="hero__glass-value">13+</span>
+              <span class="hero__glass-label">{{ $t('stats.years') }}</span>
+            </div>
+            <div class="hero__glass-item">
+              <span class="hero__glass-value">40+</span>
+              <span class="hero__glass-label">{{ $t('stats.team') }}</span>
+            </div>
           </div>
         </div>
 
-        <div class="hero-stage" data-reveal="zoom" style="--reveal-delay: 120ms">
-          <div class="hero-portrait-shell">
-            <div class="hero-portrait-frame">
-              <img
-                src="~/assets/poyu.jpg"
-                alt="Poyu Chen"
-                class="hero-portrait"
-              />
-            </div>
-          </div>
+        <div class="hero__body">
+          <h2 class="hero__subtitle">{{ $t('hero.subtitle') }}</h2>
+          <p class="hero__text">{{ $t('hero.description') }}</p>
+          <p class="hero__note">{{ $t('hero.note') }}</p>
+        </div>
 
-          <article class="hero-salon-card" data-reveal="right" style="--reveal-delay: 220ms">
-            <span class="hero-salon-label">{{ $t('curation.badge') }}</span>
-            <h3>{{ $t('curation.title') }}</h3>
-            <p>{{ $t('curation.subtitle') }}</p>
-          </article>
+        <div class="hero__stats">
+          <StatsMatrix :items="statItems" />
+        </div>
 
-          <div class="hero-signals" data-reveal style="--reveal-delay: 280ms">
-            <article
-              v-for="(signal, index) in heroSignals"
-              :key="signal.label"
-              class="hero-signal"
-              :style="{ '--reveal-delay': `${index * 70}ms` }"
-            >
-              <span class="hero-signal-value">{{ signal.value }}</span>
-              <span class="hero-signal-label">{{ $t(signal.label) }}</span>
-            </article>
-          </div>
+        <div class="hero__actions">
+          <button type="button" class="btn-primary" @click="scrollToContact">{{ $t('hero.cta_primary') }}</button>
+          <router-link to="/profile" class="btn-ghost">{{ $t('hero.cta_secondary') }}</router-link>
         </div>
       </div>
     </section>
 
-    <section class="editorial-section">
-      <div class="container editorial-layout">
-        <div class="editorial-intro" data-reveal="left">
+    <section class="section">
+      <div class="container editorial">
+        <div class="editorial__intro" data-reveal="up">
           <p class="section-eyebrow">{{ $t('curation.badge') }}</p>
           <h2 class="section-title">{{ $t('curation.title') }}</h2>
           <p class="section-subtitle">{{ $t('curation.subtitle') }}</p>
-          <p class="editorial-note">{{ $t('curation.note') }}</p>
+          <p class="editorial__note">{{ $t('curation.note') }}</p>
         </div>
-
-        <div class="editorial-grid">
-          <q-card
-            v-for="(frame, index) in curationFrames"
-            :key="frame.title"
-            flat
-            class="editorial-card"
-            data-reveal="up"
-            :style="{ '--reveal-delay': `${120 + index * 90}ms` }"
-          >
-            <q-card-section>
-              <div class="editorial-card-top">
-                <span class="editorial-card-icon-shell">
-                  <q-icon :name="frame.icon" size="20px" :color="frame.color" />
-                </span>
-              </div>
-              <h3 class="editorial-card-title">{{ $t(frame.title) }}</h3>
-              <p class="editorial-card-text">{{ $t(frame.description) }}</p>
-            </q-card-section>
-          </q-card>
-        </div>
+        <BentoGrid :items="curationItems" :columns="1" data-reveal="up" />
       </div>
     </section>
 
-    <section class="domains-section">
+    <section class="section">
       <div class="container">
-        <div class="section-head section-head--domains centered" data-reveal="up">
+        <div class="section-head" data-reveal="up">
           <p class="section-eyebrow">{{ $t('domains.badge') }}</p>
           <h2 class="section-title">
             <span v-for="line in getTitleLines('domainsTitle', 'domains.title')" :key="line" class="title-line">{{ line }}</span>
           </h2>
           <p class="section-subtitle">{{ $t('domains.subtitle') }}</p>
         </div>
-
-        <div class="domains-grid">
-          <article
-            v-for="(domain, index) in domains"
-            :key="domain.title"
-            class="domain-card"
-            data-reveal="up"
-            :style="{ '--reveal-delay': `${100 + index * 90}ms` }"
-          >
-            <div class="domain-card-top">
-              <q-icon :name="domain.icon" size="30px" :color="domain.color" />
-              <span class="domain-card-index">{{ domain.index }}</span>
-            </div>
-            <h3 class="domain-card-title">{{ $t(domain.title) }}</h3>
-            <p class="domain-card-text">{{ $t(domain.description) }}</p>
-          </article>
-        </div>
+        <BentoGrid :items="domainItems" data-reveal="up" />
       </div>
     </section>
 
-    <section class="services-section">
+    <section class="section">
       <div class="container">
-        <div class="section-head section-head--services centered section-head--light" data-reveal="up">
+        <div class="section-head" data-reveal="up">
           <p class="section-eyebrow">{{ $t('services.badge') }}</p>
           <h2 class="section-title">
             <span v-for="line in getTitleLines('servicesTitle', 'services.title')" :key="line" class="title-line">{{ line }}</span>
           </h2>
           <p class="section-subtitle">{{ $t('services.subtitle') }}</p>
         </div>
-
-        <div class="services-grid">
-          <q-card
-            v-for="(service, index) in services"
-            :key="service.title"
-            flat
-            class="service-card"
-            data-reveal="up"
-            :style="{ '--reveal-delay': `${100 + index * 90}ms` }"
-          >
-            <q-card-section>
-              <div class="service-icon-shell">
-                <q-icon :name="service.icon" size="34px" :color="service.color" />
-              </div>
-              <h3 class="service-title">{{ $t(service.title) }}</h3>
-              <p class="service-description">{{ $t(service.description) }}</p>
-              <ul class="service-features">
-                <li v-for="feature in service.features" :key="feature">
-                  <q-icon name="north_east" size="16px" color="accent" />
-                  <span>{{ $t(feature) }}</span>
-                </li>
-              </ul>
-            </q-card-section>
-          </q-card>
-        </div>
+        <BentoGrid :items="serviceItems" data-reveal="up" />
       </div>
     </section>
 
-    <section class="pathways-section">
+    <section class="section">
       <div class="container">
-        <div class="section-head section-head--pathways centered" data-reveal="up">
+        <div class="section-head" data-reveal="up">
           <p class="section-eyebrow">{{ $t('pathways.badge') }}</p>
           <h2 class="section-title">
             <span v-for="line in getTitleLines('pathwaysTitle', 'pathways.title')" :key="line" class="title-line">{{ line }}</span>
           </h2>
           <p class="section-subtitle">{{ $t('pathways.subtitle') }}</p>
         </div>
-
-        <div class="pathways-grid">
-          <article
-            v-for="(pathway, index) in pathways"
-            :key="pathway.title"
-            class="pathway-card"
-            data-reveal="up"
-            :style="{ '--reveal-delay': `${100 + index * 90}ms` }"
-          >
-            <div class="pathway-card-head">
-              <q-icon :name="pathway.icon" size="28px" color="primary" />
-              <span class="pathway-card-tag">{{ $t(pathway.tag) }}</span>
-            </div>
-            <h3 class="pathway-card-title">{{ $t(pathway.title) }}</h3>
-            <p class="pathway-card-text">{{ $t(pathway.description) }}</p>
-            <q-btn
-              flat
-              no-caps
-              color="primary"
-              :label="$t(pathway.button)"
-              :to="pathway.to"
-              class="pathway-card-action"
-            />
-          </article>
-        </div>
+        <BentoGrid :items="pathwayItems" data-reveal="up">
+          <template #cell="{ item }">
+            <router-link :to="item.to" class="pathway-link">{{ item.button }} →</router-link>
+          </template>
+        </BentoGrid>
       </div>
     </section>
 
-    <section id="contact" class="contact-section">
-      <div class="container contact-layout">
-        <div class="contact-copy" data-reveal="left">
-          <p class="section-eyebrow section-eyebrow--light">{{ $t('contact.title') }}</p>
-          <h2 class="contact-title">{{ $t('contact.subtitle') }}</h2>
-          <p class="contact-text">{{ $t('contact_form.subtitle') }}</p>
-
-          <div class="contact-actions">
-            <q-btn
-              unelevated
-              color="accent"
-              no-caps
-              icon="email"
-              :label="$t('contact.email')"
-              @click="sendEmail"
-            />
-            <q-btn
-              outline
-              color="white"
-              no-caps
-              icon="fab fa-github"
-              :label="$t('contact.github')"
-              @click="openGitHub"
-            />
+    <section id="contact" class="section contact">
+      <div class="container contact__grid">
+        <div class="contact__copy" data-reveal="up">
+          <p class="section-eyebrow">{{ $t('contact.title') }}</p>
+          <h2 class="section-title">{{ $t('contact.subtitle') }}</h2>
+          <p class="section-subtitle">{{ $t('contact_form.subtitle') }}</p>
+          <div class="contact__actions">
+            <button type="button" class="btn-primary" @click="sendEmail">
+              <q-icon name="email" size="20px" />{{ $t('contact.email') }}
+            </button>
+            <button type="button" class="btn-ghost" @click="openGitHub">
+              <q-icon name="fab fa-github" size="20px" />{{ $t('contact.github') }}
+            </button>
           </div>
         </div>
-
-        <div class="contact-form-shell" data-reveal="up" style="--reveal-delay: 120ms">
+        <div class="contact__form" data-reveal="up">
           <ContactForm formspree-id="xnjbapdg" />
         </div>
       </div>
@@ -234,19 +122,21 @@
 <script>
 import { computed, defineComponent, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useQuasar } from 'quasar'
 import { personSchema, professionalServiceSchema, websiteSchema } from 'src/utils/structuredData'
 import ContactForm from 'components/ContactForm.vue'
+import StatsMatrix from 'components/ui/StatsMatrix.vue'
+import BentoGrid from 'components/ui/BentoGrid.vue'
 import { createRevealObserver } from 'src/utils/revealOnScroll'
 
 export default defineComponent({
   name: 'HomePage',
   components: {
-    ContactForm
+    ContactForm,
+    StatsMatrix,
+    BentoGrid
   },
 
   setup() {
-    const $q = useQuasar()
     const { locale, t } = useI18n()
     const structuredDataScripts = []
     const homePageRef = ref(null)
@@ -301,122 +191,52 @@ export default defineComponent({
       })
     })
 
-    const heroSignals = [
-      { value: '13+', label: 'stats.years' },
-      { value: '40+', label: 'stats.team' },
-      { value: '100+', label: 'stats.projects' }
-    ]
+    const statItems = computed(() => [
+      { value: 13, suffix: '+', label: t('stats.years') },
+      { value: 100, suffix: '+', label: t('stats.projects') },
+      { value: 40, suffix: '+', label: t('stats.team') },
+      { value: 20, suffix: '+', label: t('stats.technologies') }
+    ])
 
-    const curationFrames = [
-      {
-        icon: 'diamond',
-        color: 'accent',
-        title: 'curation.items.positioning.title',
-        description: 'curation.items.positioning.description'
-      },
-      {
-        icon: 'account_tree',
-        color: 'primary',
-        title: 'curation.items.systems.title',
-        description: 'curation.items.systems.description'
-      },
-      {
-        icon: 'workspace_premium',
-        color: 'positive',
-        title: 'curation.items.leadership.title',
-        description: 'curation.items.leadership.description'
-      }
-    ]
+    const curationItems = computed(() => [
+      { icon: 'diamond', title: t('curation.items.positioning.title'), description: t('curation.items.positioning.description') },
+      { icon: 'account_tree', title: t('curation.items.systems.title'), description: t('curation.items.systems.description') },
+      { icon: 'workspace_premium', title: t('curation.items.leadership.title'), description: t('curation.items.leadership.description') }
+    ])
 
-    const domains = [
-      {
-        index: '01',
-        icon: 'sensors',
-        color: 'accent',
-        title: 'domains.items.iot.title',
-        description: 'domains.items.iot.description'
-      },
-      {
-        index: '02',
-        icon: 'shopping_bag',
-        color: 'primary',
-        title: 'domains.items.commerce.title',
-        description: 'domains.items.commerce.description'
-      },
-      {
-        index: '03',
-        icon: 'manage_accounts',
-        color: 'positive',
-        title: 'domains.items.integration.title',
-        description: 'domains.items.integration.description'
-      }
-    ]
+    const domainItems = computed(() => [
+      { icon: 'sensors', title: t('domains.items.iot.title'), description: t('domains.items.iot.description') },
+      { icon: 'shopping_bag', title: t('domains.items.commerce.title'), description: t('domains.items.commerce.description') },
+      { icon: 'manage_accounts', title: t('domains.items.integration.title'), description: t('domains.items.integration.description') }
+    ])
 
-    const services = [
-      {
-        icon: 'architecture',
-        color: 'accent',
-        title: 'services.items.architecture.title',
-        description: 'services.items.architecture.description',
-        features: [
-          'services.items.architecture.features.0',
-          'services.items.architecture.features.1',
-          'services.items.architecture.features.2',
-          'services.items.architecture.features.3'
-        ]
-      },
-      {
-        icon: 'code',
-        color: 'info',
-        title: 'services.items.consulting.title',
-        description: 'services.items.consulting.description',
-        features: [
-          'services.items.consulting.features.0',
-          'services.items.consulting.features.1',
-          'services.items.consulting.features.2',
-          'services.items.consulting.features.3'
-        ]
-      },
-      {
-        icon: 'groups_3',
-        color: 'positive',
-        title: 'services.items.team_building.title',
-        description: 'services.items.team_building.description',
-        features: [
-          'services.items.team_building.features.0',
-          'services.items.team_building.features.1',
-          'services.items.team_building.features.2',
-          'services.items.team_building.features.3'
-        ]
-      }
-    ]
+    const serviceItems = computed(() =>
+      [
+        ['architecture', 'architecture'],
+        ['code', 'consulting'],
+        ['groups_3', 'team_building']
+      ].map(([icon, key]) => ({
+        icon,
+        title: t(`services.items.${key}.title`),
+        description: t(`services.items.${key}.description`),
+        bullets: [0, 1, 2, 3].map((i) => t(`services.items.${key}.features.${i}`))
+      }))
+    )
 
-    const pathways = [
-      {
-        icon: 'person_outline',
-        tag: 'pathways.items.about.tag',
-        title: 'pathways.items.about.title',
-        description: 'pathways.items.about.description',
-        button: 'pathways.items.about.button',
-        to: '/profile'
-      },
-      {
-        icon: 'work_outline',
-        tag: 'pathways.items.services.tag',
-        title: 'pathways.items.services.title',
-        description: 'pathways.items.services.description',
-        button: 'pathways.items.services.button',
-        to: '/work'
-      },
-      {
-        icon: 'auto_awesome',
-        tag: 'pathways.items.workflow.tag',
-        title: 'pathways.items.workflow.title',
-        description: 'pathways.items.workflow.description',
-        button: 'pathways.items.workflow.button',
-        to: '/ai-workflow'
-      }
-    ]
+    const pathwayItems = computed(() =>
+      [
+        ['person_outline', 'about', '/profile'],
+        ['work_outline', 'services', '/work'],
+        ['auto_awesome', 'workflow', '/ai-workflow']
+      ].map(([icon, key, to]) => ({
+        icon,
+        to,
+        title: t(`pathways.items.${key}.title`),
+        description: t(`pathways.items.${key}.description`),
+        meta: [t(`pathways.items.${key}.tag`)],
+        button: t(`pathways.items.${key}.button`)
+      }))
+    )
 
     const scrollToContact = () => {
       const element = document.getElementById('contact')
@@ -434,14 +254,13 @@ export default defineComponent({
     }
 
     return {
-      $q,
       getTitleLines,
       homePageRef,
-      heroSignals,
-      curationFrames,
-      domains,
-      services,
-      pathways,
+      statItems,
+      curationItems,
+      domainItems,
+      serviceItems,
+      pathwayItems,
       scrollToContact,
       sendEmail,
       openGitHub
@@ -449,948 +268,251 @@ export default defineComponent({
   }
 })
 </script>
-
 <style lang="scss" scoped>
 .home-page {
-  --home-page-bg: transparent;
-  --home-page-glow:
-    radial-gradient(circle at 14% 0%, rgba(163, 138, 99, 0.08), transparent 22%),
-    radial-gradient(circle at 86% 14%, rgba(54, 70, 90, 0.08), transparent 18%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0));
-  --home-section-title: var(--brand-navy);
-  --home-section-copy: rgba(23, 33, 43, 0.74);
-  --home-section-copy-strong: rgba(23, 33, 43, 0.82);
-  --home-section-meta: rgba(66, 80, 97, 0.48);
-  --home-section-eyebrow: rgba(163, 138, 99, 0.88);
-  --home-surface-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(243, 246, 249, 0.92) 100%);
-  --home-surface-border: rgba(33, 49, 66, 0.08);
-  --home-surface-shadow: 0 24px 55px rgba(16, 28, 43, 0.08);
-  --home-action-color: var(--brand-navy);
-  --home-action-color-hover: #34465b;
   position: relative;
-  isolation: isolate;
-  background: var(--home-page-bg);
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background: var(--home-page-glow);
-    pointer-events: none;
-  }
-
-  > * {
-    position: relative;
-    z-index: 1;
-  }
 }
 
-.home-page--dark {
-  --home-page-bg: transparent;
-  --home-page-glow:
-    radial-gradient(circle at 16% 0%, rgba(163, 138, 99, 0.1), transparent 24%),
-    radial-gradient(circle at 88% 18%, rgba(104, 129, 155, 0.08), transparent 20%);
-  --home-section-title: #f5efe6;
-  --home-section-copy: rgba(243, 237, 228, 0.78);
-  --home-section-copy-strong: rgba(243, 237, 228, 0.88);
-  --home-section-meta: rgba(176, 153, 115, 0.58);
-  --home-section-eyebrow: rgba(176, 153, 115, 0.86);
-  --home-surface-bg: linear-gradient(180deg, rgba(12, 18, 27, 0.82) 0%, rgba(15, 24, 36, 0.92) 100%);
-  --home-surface-border: rgba(176, 153, 115, 0.12);
-  --home-surface-shadow: 0 20px 46px rgba(0, 0, 0, 0.24);
-  --home-action-color: #c8d2de;
-  --home-action-color-hover: #eef3f8;
-}
-
-.container {
-  width: min(1180px, calc(100% - 32px));
-  margin: 0 auto;
-}
-
-.home-hero {
+/* ---------- Hero ---------- */
+.hero {
   position: relative;
+  padding-block: var(--space-12) var(--space-8);
   overflow: hidden;
-  padding: 6rem 0 5rem;
-  background:
-    radial-gradient(circle at 18% 18%, rgba(163, 138, 99, 0.14), transparent 22%),
-    radial-gradient(circle at top right, rgba(91, 108, 130, 0.14), transparent 24%),
-    linear-gradient(135deg, rgba(12, 18, 28, 0.99) 0%, rgba(20, 30, 44, 0.97) 46%, rgba(13, 20, 31, 0.99) 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    border-radius: 999px;
-    opacity: 0.55;
-  }
-
-  &::before {
-    top: -100px;
-    right: 8%;
-    width: 260px;
-    height: 260px;
-    background: rgba(163, 138, 99, 0.14);
-    filter: blur(8px);
-    animation: drift 12s ease-in-out infinite;
-  }
-
-  &::after {
-    bottom: -120px;
-    left: 5%;
-    width: 320px;
-    height: 320px;
-    background: rgba(97, 114, 136, 0.12);
-    filter: blur(10px);
-    animation: drift 16s ease-in-out infinite reverse;
-  }
-
 }
 
-.hero-layout {
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--glow-hero);
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+  pointer-events: none;
+}
+
+.hero__grid {
   position: relative;
-  z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
-  gap: 2.5rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas:
+    'head portrait'
+    'body portrait'
+    'actions portrait'
+    'stats stats';
+  column-gap: var(--space-8);
+  row-gap: var(--space-3);
+  align-items: start;
 }
 
-.hero-copy {
-  color: white;
+.hero__head { grid-area: head; }
+.hero__body { grid-area: body; }
+.hero__actions { grid-area: actions; }
+.hero__stats { grid-area: stats; margin-top: var(--space-6); }
+
+.hero__title {
+  margin: var(--space-2) 0 0;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.1;
 }
 
-.title-line,
-.subtitle-line {
+.hero__title-zh,
+.hero__title-en {
   display: block;
+  white-space: nowrap;
 }
 
-.hero-eyebrow,
-.section-eyebrow {
-  margin: 0 0 0.8rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--home-section-eyebrow);
+.hero__title-en {
+  background: var(--gradient-prosperity);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.section-eyebrow--light {
-  color: rgba(201, 168, 96, 0.92);
+.hero__subtitle {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(20px, 2.4vw, 28px);
+  line-height: 1.4;
+  color: var(--text-primary);
 }
 
-.hero-title,
-.section-title,
-.contact-title,
-.editorial-card-title,
-.domain-card-title,
-.pathway-card-title,
-.service-title,
-.hero-salon-card h3 {
-  font-family: var(--display-font);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.hero-title {
-  margin: 0;
-  font-size: clamp(3.5rem, 8vw, 6.2rem);
-  line-height: 0.95;
-  color: #f8f5ef;
-}
-
-.hero-subtitle {
-  margin: 1.25rem 0 0;
-  font-size: clamp(1.15rem, 2vw, 1.55rem);
-  font-weight: 600;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.hero-description,
-.hero-note,
-.section-subtitle,
-.editorial-note,
-.contact-text,
-.editorial-card-text,
-.domain-card-text,
-.pathway-card-text,
-.service-description {
-  line-height: 1.9;
-}
-
-.hero-description {
-  max-width: 620px;
-  margin: 1.25rem 0 0;
-  font-size: 1.02rem;
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.hero-note {
+.hero__text,
+.hero__note {
   max-width: 560px;
-  margin: 1rem 0 0;
-  font-size: 0.98rem;
-  color: rgba(255, 255, 255, 0.64);
+  margin: 0 0 var(--space-2);
+  color: var(--text-secondary);
 }
 
-.hero-actions,
-.contact-actions {
+.hero__note { color: var(--text-tertiary); }
+
+.hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 2rem;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
 }
 
-.hero-stage {
+.hero__portrait {
   position: relative;
-  isolation: isolate;
-  min-height: clamp(520px, 52vw, 640px);
-  padding: 1.5rem 0 2rem;
+  grid-area: portrait;
+  align-self: stretch;
+  min-height: 480px;
 }
 
-.hero-portrait-shell {
-  position: absolute;
-  inset: 48px 56px 92px 44px;
-  border-radius: 34px;
-  padding: 18px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%);
-  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(12px);
-}
-
-.hero-portrait-frame {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 28px;
-  border: 1px solid rgba(201, 168, 96, 0.4);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(201, 168, 96, 0.12) 100%);
-}
-
-.hero-portrait {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 42% 14%;
+.hero__img {
   display: block;
-  transform: scale(1.01);
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  max-height: 560px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: var(--radius);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 42%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 42%, #000 55%, transparent 100%);
 }
 
-.hero-salon-card,
-.hero-signal {
+.hero__glass {
   position: absolute;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.18);
+  right: var(--space-2);
+  bottom: var(--space-3);
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
-.hero-salon-card {
-  top: 1.25rem;
-  right: -0.75rem;
-  z-index: 2;
-  width: min(232px, 36%);
-  padding: 1.3rem 1.35rem;
-  color: white;
-
-  h3 {
-    margin: 0.85rem 0 0;
-    font-size: 1.45rem;
-    line-height: 1.3;
-  }
-
-  p {
-    margin: 0.7rem 0 0;
-    line-height: 1.8;
-    color: rgba(255, 255, 255, 0.76);
-  }
-}
-
-.hero-salon-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(176, 153, 115, 0.88);
-}
-
-.hero-signal {
+.hero__glass-item {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding: 1rem 1.15rem;
-  color: white;
-  z-index: 2;
 }
 
-.hero-signals {
-  display: contents;
-}
-
-.hero-signal:nth-child(1) {
-  left: 0;
-  bottom: 125px;
-}
-
-.hero-signal:nth-child(2) {
-  right: 18px;
-  bottom: 54px;
-}
-
-.hero-signal:nth-child(3) {
-  left: 120px;
-  bottom: 0;
-}
-
-.hero-signal-value {
-  font-size: 1.55rem;
-  font-weight: 800;
-  color: #f8f5ef;
-}
-
-.hero-signal-label {
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.editorial-section,
-.domains-section,
-.pathways-section,
-.services-section,
-.contact-section {
-  position: relative;
-  padding: 5rem 0;
-  overflow: clip;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0));
-    pointer-events: none;
-  }
-
-  > .container {
-    position: relative;
-    z-index: 1;
-  }
-}
-
-.editorial-section {
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(239, 243, 246, 0.74) 100%);
-}
-
-.domains-section {
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  background: linear-gradient(180deg, rgba(238, 242, 246, 0.88) 0%, rgba(255, 255, 255, 0.06) 100%);
-}
-
-.pathways-section {
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  background: linear-gradient(180deg, rgba(163, 138, 99, 0.04) 0%, rgba(235, 240, 244, 0.64) 100%);
-}
-
-.editorial-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-  gap: 2.5rem;
-  align-items: start;
-}
-
-.section-title {
-  margin: 0;
-  font-size: clamp(2rem, 4.4vw, 3.25rem);
-  line-height: 1.08;
-  letter-spacing: 0.015em;
-  color: var(--home-section-title);
-}
-
-.section-subtitle {
-  margin: 1rem 0 0;
-  max-width: 34rem;
-  font-size: 0.98rem;
-  color: var(--home-section-copy);
-}
-
-.editorial-note {
-  margin-top: 1.25rem;
-  max-width: 32rem;
-  font-size: 0.98rem;
-  color: var(--home-section-copy);
-}
-
-.editorial-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
-}
-
-.editorial-card,
-.domain-card,
-.pathway-card,
-.service-card {
-  border: 1px solid var(--home-surface-border);
-  background: var(--home-surface-bg);
-  backdrop-filter: blur(10px);
-  box-shadow: var(--home-surface-shadow);
-  transition: transform 0.42s ease, box-shadow 0.42s ease, border-color 0.42s ease;
-
-  &:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 28px 60px rgba(16, 28, 43, 0.12);
-    border-color: rgba(163, 138, 99, 0.18);
-  }
-}
-
-.editorial-card {
-  border-radius: 26px;
-
-  :deep(.q-card__section) {
-    display: flex;
-    flex-direction: column;
-    min-height: 100%;
-    padding: 1.4rem 1.4rem 1.5rem;
-  }
-}
-
-.editorial-card-top {
-  display: flex;
-  align-items: center;
-  min-height: 2.25rem;
-}
-
-.editorial-card-icon-shell {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  flex: 0 0 2.25rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.52);
-  box-shadow: inset 0 0 0 1px rgba(30, 44, 60, 0.06);
-
-  :deep(.q-icon) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.25rem;
-    height: 1.25rem;
-    line-height: 1;
-  }
-}
-
-.editorial-card-title,
-.domain-card-title,
-.pathway-card-title,
-.service-title {
-  margin: 0.95rem 0 0;
-  font-size: 1.22rem;
-  line-height: 1.42;
-  color: var(--home-section-title);
-  text-wrap: balance;
-}
-
-.editorial-card-text,
-.domain-card-text,
-.pathway-card-text,
-.service-description {
-  margin: 0.75rem 0 0;
-  font-size: 0.96rem;
-  color: var(--home-section-copy);
-}
-
-.section-head.centered {
-  max-width: 900px;
-  margin: 0 auto 2.5rem;
-  text-align: center;
-
-  .section-title {
-    max-width: none;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .section-subtitle {
-    max-width: 46rem;
-    margin-left: auto;
-    margin-right: auto;
-  }
-}
-
-.section-head--domains {
-  .section-title {
-    max-width: 12ch;
-  }
-}
-
-.section-head--services {
-  .section-title {
-    max-width: 7ch;
-  }
-
-  .section-subtitle {
-    max-width: 52rem;
-  }
-}
-
-.section-head--pathways {
-  .section-title {
-    max-width: 15ch;
-  }
-
-  .section-subtitle {
-    max-width: 50rem;
-  }
-}
-
-.domains-grid,
-.pathways-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.domain-card,
-.pathway-card {
-  border-radius: 28px;
-  padding: 1.5rem;
-}
-
-.domain-card-top,
-.pathway-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.domain-card-index,
-.pathway-card-tag {
-  font-size: 0.76rem;
+.hero__glass-value {
+  font-family: var(--font-mono);
+  font-size: 28px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--home-section-meta);
+  line-height: 1.1;
+  color: var(--brand-emerald);
 }
 
-.services-section {
-  background:
-    radial-gradient(circle at top, rgba(163, 138, 99, 0.14), transparent 24%),
-    linear-gradient(135deg, rgba(13, 20, 31, 0.99) 0%, rgba(18, 28, 41, 1) 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-
-  &::before {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 24%);
-  }
+.hero__glass-label {
+  font-size: 12px;
+  color: var(--text-secondary);
 }
 
-.section-head--light {
-  .section-title,
-  .section-subtitle {
-    color: white;
-  }
-
-  .section-subtitle {
-    color: rgba(255, 255, 255, 0.72);
-  }
+/* ---------- Sections ---------- */
+.section-head {
+  margin-bottom: var(--space-6);
 }
 
-.services-grid {
+.section-head .section-title,
+.editorial__intro .section-title {
+  margin: var(--space-1) 0 var(--space-2);
+}
+
+.title-line {
+  display: block;
+}
+
+.editorial {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.2rem;
-}
-
-.service-card {
-  height: 100%;
-  border-radius: 30px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(19, 30, 43, 0.36) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  color: white;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.2);
-}
-
-.service-icon-shell {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.service-title {
-  color: #f7f4ef;
-}
-
-.service-description {
-  color: rgba(255, 255, 255, 0.74);
-}
-
-.service-features {
-  margin: 1.25rem 0 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    display: flex;
-    gap: 0.75rem;
-    align-items: flex-start;
-    padding: 0.55rem 0;
-    color: rgba(255, 255, 255, 0.8);
-    line-height: 1.7;
-  }
-}
-
-.pathway-card-action {
-  margin-top: 1rem;
-  padding-left: 0;
-  color: var(--home-action-color);
-
-  :deep(.q-btn__content) {
-    color: inherit;
-  }
-
-  &:hover {
-    color: var(--home-action-color-hover);
-  }
-}
-
-.contact-section {
-  padding-bottom: 6rem;
-  background:
-    radial-gradient(circle at bottom right, rgba(163, 138, 99, 0.14), transparent 25%),
-    linear-gradient(135deg, rgba(14, 20, 31, 0.98) 0%, rgba(20, 29, 41, 0.99) 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-
-  &::before {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 22%);
-  }
-}
-
-.contact-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-8);
   align-items: start;
 }
 
-.contact-copy {
-  color: white;
-  padding-top: 1rem;
+.editorial__note {
+  margin-top: var(--space-3);
+  max-width: 520px;
+  color: var(--text-tertiary);
 }
 
-.contact-title {
-  margin: 0.5rem 0 0;
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.18;
-  color: #f8f5ef;
+.pathway-link {
+  display: inline-block;
+  margin-top: var(--space-2);
+  font-weight: 600;
+  color: var(--brand-emerald);
 }
 
-.contact-text {
-  margin-top: 1rem;
-  color: rgba(255, 255, 255, 0.7);
+.pathway-link:hover { text-decoration: underline; }
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-8);
+  align-items: start;
 }
 
-.contact-form-shell {
-  padding: 1.25rem;
-  border-radius: 32px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(16px);
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }
 
-@keyframes drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
+.contact .section-title { margin: var(--space-1) 0 var(--space-2); }
 
-  50% {
-    transform: translate3d(0, 18px, 0);
-  }
-}
-
-.home-page--dark {
-  .editorial-card :deep(.text-primary),
-  .domain-card :deep(.text-primary),
-  .pathway-card :deep(.text-primary) {
-    color: #8fd3ff !important;
-  }
-
-  .editorial-card :deep(.text-accent),
-  .domain-card :deep(.text-accent),
-  .pathway-card :deep(.text-accent) {
-    color: #d4b373 !important;
-  }
-
-  .editorial-card :deep(.text-positive),
-  .domain-card :deep(.text-positive),
-  .pathway-card :deep(.text-positive) {
-    color: #84d7b0 !important;
-  }
-}
-
-.home-page--dark {
-  .editorial-section,
-  .domains-section,
-  .pathways-section,
-  .services-section,
-  .contact-section {
-    border-top-color: rgba(255, 255, 255, 0.06);
-  }
-
-  .editorial-section {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.01) 0%, rgba(11, 22, 36, 0.16) 100%);
-  }
-
-  .domains-section {
-    background: linear-gradient(180deg, rgba(11, 22, 36, 0.18) 0%, rgba(255, 255, 255, 0.01) 100%);
-  }
-
-  .pathways-section {
-    background: linear-gradient(180deg, rgba(176, 153, 115, 0.04) 0%, rgba(11, 22, 36, 0.14) 100%);
-  }
-
-  .editorial-card,
-  .domain-card,
-  .pathway-card,
-  .service-card {
-    &:hover {
-      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.26);
-      border-color: rgba(176, 153, 115, 0.18);
-    }
-  }
-}
-
-@media (max-width: 1180px) {
-  .hero-layout,
-  .editorial-layout,
-  .contact-layout {
+/* ---------- Tablet ---------- */
+@media (max-width: 1023px) {
+  .hero__grid {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      'head'
+      'portrait'
+      'body'
+      'actions'
+      'stats';
   }
 
-  .editorial-grid,
-  .domains-grid,
-  .services-grid,
-  .pathways-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .hero-stage {
-    max-width: 640px;
-    width: 100%;
-    margin: 0 auto;
-  }
-
-  .hero-portrait-shell {
-    inset: 64px 56px 92px 44px;
-  }
-
-  .section-subtitle,
-  .editorial-note {
-    max-width: none;
-  }
+  .hero__portrait { min-height: 0; max-width: 480px; }
+  .hero__img { min-height: 0; max-height: 420px; }
+  .editorial,
+  .contact__grid { grid-template-columns: 1fr; gap: var(--space-4); }
 }
 
-@media (max-width: 768px) {
-  .home-hero,
-  .editorial-section,
-  .domains-section,
-  .services-section,
-  .pathways-section,
-  .contact-section {
-    padding: 3.5rem 0;
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .hero { padding-block: var(--space-4) var(--space-4); }
+
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) 88px;
+    grid-template-areas:
+      'head portrait'
+      'body body'
+      'stats stats'
+      'actions actions';
+    column-gap: var(--space-2);
+    row-gap: var(--space-2);
+    align-items: center;
   }
 
-  .home-hero {
-    padding-top: 5rem;
+  .hero__title { font-size: clamp(32px, 9vw, 40px); margin-top: var(--space-1); }
+
+  .hero__portrait {
+    width: 88px;
+    height: 88px;
+    min-height: 0;
+    align-self: center;
   }
 
-  .hero-stage {
-    display: grid;
-    gap: 1rem;
-    min-height: auto;
-    padding: 0.5rem 0 0;
+  .hero__img {
+    width: 88px;
+    height: 88px;
+    min-height: 0;
+    max-height: none;
+    border-radius: 50%;
+    border: 1px solid var(--border-accent);
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
-  .hero-stage,
-  .hero-portrait-shell,
-  .hero-signals,
-  .hero-signal {
-    position: static !important;
-    inset: auto !important;
-    left: auto !important;
-    right: auto !important;
-    top: auto !important;
-    bottom: auto !important;
-  }
-
-  .hero-portrait-shell {
-    position: relative;
-    inset: auto;
-    width: min(100%, 420px);
-    aspect-ratio: 4 / 5;
-    margin: 0 auto;
-  }
-
-  .hero-salon-card {
-    display: none;
-  }
-
-  .hero-signals {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
-    width: min(100%, 420px);
-    margin: 0 auto;
-  }
-
-  .hero-signal {
-    min-width: 0;
-    padding: 0.9rem 0.85rem;
-    border-radius: 20px;
-    z-index: auto;
-  }
-
-  .editorial-grid,
-  .domains-grid,
-  .services-grid,
-  .pathways-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-copy,
-  .contact-copy {
-    text-align: left;
-  }
-
-  .section-head.centered {
-    margin-bottom: 2rem;
-
-    .section-title {
-      max-width: none;
-    }
-
-    .section-subtitle {
-      max-width: 34rem;
-    }
-  }
-
-  .section-head--services {
-    .section-title {
-      max-width: 7ch;
-    }
-  }
-
-  .section-head--pathways {
-    .section-title {
-      max-width: 13ch;
-    }
-  }
-
-  .hero-actions,
-  .contact-actions {
-    justify-content: flex-start;
-  }
-}
-
-@media (max-width: 560px) {
-  .container {
-    width: min(100% - 24px, 100% - 24px);
-  }
-
-  .home-hero {
-    padding-top: 4.75rem;
-  }
-
-  .hero-title {
-    font-size: clamp(2.9rem, 18vw, 4.3rem);
-  }
-
-  .section-title {
-    font-size: clamp(1.75rem, 10vw, 2.5rem);
-    line-height: 1.14;
-  }
-
-  .hero-signals {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .hero-salon-card,
-  .hero-portrait-shell,
-  .hero-signals {
-    width: 100%;
-  }
-
-  .hero-signal:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .hero-signal-value {
-    font-size: 1.35rem;
-  }
-
-  .hero-signal-label {
-    font-size: 0.8rem;
-  }
-
-  .hero-subtitle {
-    font-size: 1.05rem;
-  }
-
-  .hero-description,
-  .hero-note {
-    font-size: 0.95rem;
-  }
-
-  .hero-actions,
-  .contact-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .hero-actions :deep(.q-btn),
-  .contact-actions :deep(.q-btn) {
-    width: 100%;
-  }
-
-  .section-head.centered {
-    .section-title {
-      max-width: 100%;
-    }
-
-    .section-subtitle {
-      max-width: 100%;
-      font-size: 0.94rem;
-      line-height: 1.8;
-    }
-  }
-
-  .section-head--services,
-  .section-head--pathways,
-  .section-head--domains {
-    .title-line + .title-line {
-      margin-top: 0.08em;
-    }
-  }
-
-  .editorial-card,
-  .domain-card,
-  .pathway-card,
-  .service-card {
-    border-radius: 24px;
-  }
-
-  .domain-card,
-  .pathway-card {
-    padding: 1.25rem;
-  }
+  .hero__glass { display: none; }
+  .hero__stats { margin-top: 0; }
+  .hero__actions { flex-direction: column; margin-top: 0; }
+  .hero__actions .btn-primary,
+  .hero__actions .btn-ghost { width: 100%; }
 }
 </style>
