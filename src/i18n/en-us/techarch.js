@@ -1,5 +1,18 @@
 export default {
   techarch: {
+    filters: {
+        label: 'Domain filter',
+        all: 'All',
+        iot: 'Connected Vehicle / IoT',
+        sso: 'Identity & SSO',
+        commerce: 'Commerce & Retail',
+        logistics: 'Logistics & High Concurrency',
+        empty: 'No cases in this domain yet.',
+    },
+    diagram: {
+        fullscreen: 'Fullscreen',
+        close: 'Close',
+    },
     hero: {
       eyebrow: 'Architecture Cases',
       title: 'The systems that cannot afford to break usually need the clearest intervention',

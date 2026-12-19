@@ -1,5 +1,18 @@
 export default {
   techarch: {
+    filters: {
+        label: '領域篩選',
+        all: '全部 (All)',
+        iot: '車聯網 / IoT',
+        sso: 'Identity & SSO',
+        commerce: '電商與零售',
+        logistics: '物流與高併發',
+        empty: '此領域目前沒有對應的案例。',
+    },
+    diagram: {
+        fullscreen: '全螢幕檢視',
+        close: '關閉',
+    },
     hero: {
       eyebrow: 'Architecture Cases',
       title: '不能出錯的核心系統，往往就是需要介入的地方',
