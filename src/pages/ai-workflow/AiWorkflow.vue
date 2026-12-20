@@ -11,10 +11,6 @@
             <button type="button" class="btn-primary" @click="scrollToSection('workflow')">{{ $t('aiWorkflowPage.hero.primaryCta') }}</button>
             <button type="button" class="btn-ghost" @click="scrollToSection('portfolio')">{{ $t('aiWorkflowPage.hero.secondaryCta') }}</button>
           </div>
-          <blockquote class="manifesto">
-            <p class="manifesto__label">{{ $t('aiWorkflowPage.hero.signatureLabel') }}</p>
-            <p class="manifesto__text">{{ $t('aiWorkflowPage.hero.signatureText') }}</p>
-          </blockquote>
         </div>
 
         <aside class="aside">
@@ -24,7 +20,7 @@
             <p class="aside__body">{{ $t('aiWorkflowPage.hero.panelBody') }}</p>
           </div>
           <ul class="signals">
-            <li v-for="(item, index) in highlights" :key="index" class="signals__item">
+            <li v-for="(item, index) in roles" :key="index" class="signals__item">
               <span class="signals__value">{{ item.value }}</span>
               <div>
                 <p class="signals__label">{{ item.label }}</p>
@@ -39,35 +35,46 @@
     <section class="section">
       <div class="container">
         <div class="section-head" data-reveal="up">
-          <p class="section-eyebrow">{{ $t('aiWorkflowPage.story.eyebrow') }}</p>
-          <h2 class="section-title">{{ $t('aiWorkflowPage.story.title') }}</h2>
-          <p class="section-subtitle">{{ $t('aiWorkflowPage.story.subtitle') }}</p>
-          <blockquote class="quote">
-            <p>{{ $t('aiWorkflowPage.story.quote') }}</p>
-          </blockquote>
+          <p class="section-eyebrow">{{ $t('aiWorkflowPage.states.eyebrow') }}</p>
+          <h2 class="section-title">{{ $t('aiWorkflowPage.states.title') }}</h2>
+          <p class="section-subtitle">{{ $t('aiWorkflowPage.states.subtitle') }}</p>
         </div>
-        <BentoGrid :items="storyCells" :columns="storyCells.length % 3 === 0 ? 3 : 2" data-reveal="up" />
+        <BentoGrid :items="stateCells" :columns="2" data-reveal="up" />
+      </div>
+    </section>
+
+    <section id="workflow" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <p class="section-eyebrow">{{ $t('aiWorkflowPage.pipeline.eyebrow') }}</p>
+          <h2 class="section-title">{{ $t('aiWorkflowPage.pipeline.title') }}</h2>
+          <p class="section-subtitle">{{ $t('aiWorkflowPage.pipeline.subtitle') }}</p>
+        </div>
+        <NodePipeline :nodes="pipelineNodes" data-reveal="up" />
+        <div class="coda" data-reveal="up">
+          <p class="coda__label">{{ $t('aiWorkflowPage.pipeline.codaLabel') }}</p>
+          <p class="coda__text">{{ $t('aiWorkflowPage.pipeline.codaText') }}</p>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
         <div class="section-head" data-reveal="up">
-          <p class="section-eyebrow">{{ $t('aiWorkflowPage.practice.eyebrow') }}</p>
-          <h2 class="section-title">{{ $t('aiWorkflowPage.practice.title') }}</h2>
-          <p class="section-subtitle">{{ $t('aiWorkflowPage.practice.subtitle') }}</p>
+          <p class="section-eyebrow">{{ $t('aiWorkflowPage.tracks.eyebrow') }}</p>
+          <h2 class="section-title">{{ $t('aiWorkflowPage.tracks.title') }}</h2>
+          <p class="section-subtitle">{{ $t('aiWorkflowPage.tracks.subtitle') }}</p>
         </div>
 
         <div class="tracks">
-          <article v-for="track in practiceTracks" :key="track.title" class="track" data-reveal="up">
+          <article v-for="track in tracks" :key="track.title" class="track" data-reveal="up">
             <p class="section-eyebrow">{{ track.eyebrow }}</p>
             <h3 class="track__title">{{ track.title }}</h3>
-            <p class="track__subtitle">{{ track.subtitle }}</p>
-            <VerticalStepper
-              :steps="track.phases.map((ph) => ({ title: ph.name, subtitle: ph.model, description: ph.detail }))"
-            />
+            <ul class="track__list">
+              <li v-for="(bullet, bi) in track.bullets" :key="bi">{{ bullet }}</li>
+            </ul>
             <div class="track__closing">
-              <p class="track__closing-label">{{ $t('aiWorkflowPage.practice.closingLabel') }}</p>
+              <p class="track__closing-label">{{ $t('aiWorkflowPage.tracks.closingLabel') }}</p>
               <p class="track__closing-text">{{ track.closing }}</p>
             </div>
           </article>
@@ -75,33 +82,84 @@
       </div>
     </section>
 
-    <section id="workflow" class="section">
+    <section class="section">
       <div class="container">
         <div class="section-head" data-reveal="up">
-          <p class="section-eyebrow">{{ $t('aiWorkflowPage.workflow.eyebrow') }}</p>
-          <h2 class="section-title">{{ $t('aiWorkflowPage.workflow.title') }}</h2>
-          <p class="section-subtitle">{{ $t('aiWorkflowPage.workflow.subtitle') }}</p>
+          <p class="section-eyebrow">{{ $t('aiWorkflowPage.lessons.eyebrow') }}</p>
+          <h2 class="section-title">{{ $t('aiWorkflowPage.lessons.title') }}</h2>
+          <p class="section-subtitle">{{ $t('aiWorkflowPage.lessons.subtitle') }}</p>
         </div>
-        <div class="coda" data-reveal="up">
-          <p class="coda__label">{{ $t('aiWorkflowPage.workflow.codaLabel') }}</p>
-          <p class="coda__text">{{ $t('aiWorkflowPage.workflow.codaText') }}</p>
+        <BentoGrid :items="lessonCells" :columns="2" data-reveal="up">
+          <template #cell="{ item }">
+            <div class="lesson__fix">
+              <p class="lesson__fix-label">{{ $t('aiWorkflowPage.lessons.fixLabel') }}</p>
+              <p class="lesson__fix-text">{{ item.fix }}</p>
+            </div>
+          </template>
+        </BentoGrid>
+      </div>
+    </section>
+
+    <section id="cases" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <p class="section-eyebrow">{{ $t('aiWorkflowPage.cases.eyebrow') }}</p>
+          <h2 class="section-title">{{ $t('aiWorkflowPage.cases.title') }}</h2>
+          <p class="section-subtitle">{{ $t('aiWorkflowPage.cases.subtitle') }}</p>
         </div>
-        <NodePipeline :nodes="pipelineNodes" data-reveal="up" />
+
+        <div class="cases">
+          <article v-for="item in cases" :key="item.title" class="case" data-reveal="up">
+            <div class="case__head">
+              <p class="case__eyebrow">{{ item.eyebrow }}</p>
+              <span class="case__status">{{ item.status }}</span>
+            </div>
+            <h3 class="case__title">{{ item.title }}</h3>
+            <dl class="case__stats">
+              <div v-for="stat in item.stats" :key="stat.label" class="case__stat">
+                <dt class="case__stat-value">{{ stat.value }}</dt>
+                <dd class="case__stat-label">{{ stat.label }}</dd>
+              </div>
+            </dl>
+            <ul class="case__list">
+              <li v-for="(bullet, bi) in item.bullets" :key="bi">{{ bullet }}</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
         <div class="section-head" data-reveal="up">
-          <p class="section-eyebrow">{{ $t('aiWorkflowPage.principles.eyebrow') }}</p>
-          <h2 class="section-title">{{ $t('aiWorkflowPage.principles.title') }}</h2>
-          <p class="section-subtitle">{{ $t('aiWorkflowPage.principles.subtitle') }}</p>
-          <div class="coda">
-            <p class="coda__label">{{ $t('aiWorkflowPage.principles.featureLabel') }}</p>
-            <p class="coda__text">{{ $t('aiWorkflowPage.principles.featureText') }}</p>
+          <p class="section-eyebrow">{{ $t('aiWorkflowPage.adoption.eyebrow') }}</p>
+          <h2 class="section-title">{{ $t('aiWorkflowPage.adoption.title') }}</h2>
+          <p class="section-subtitle">{{ $t('aiWorkflowPage.adoption.subtitle') }}</p>
+        </div>
+
+        <p class="block-label" data-reveal="up">{{ $t('aiWorkflowPage.adoption.typesLabel') }}</p>
+        <div class="types" data-reveal="up">
+          <div v-for="type in adoptionTypes" :key="type.title" class="type" :class="{ 'type--highlight': type.highlight }">
+            <h3 class="type__title">{{ type.title }}</h3>
+            <p class="type__desc">{{ type.description }}</p>
           </div>
         </div>
-        <BentoGrid :items="principleCells" :columns="principleCells.length % 3 === 0 ? 3 : 2" data-reveal="up" />
+
+        <div class="adoption__grid">
+          <div data-reveal="up">
+            <p class="block-label">{{ $t('aiWorkflowPage.adoption.stepsLabel') }}</p>
+            <VerticalStepper :steps="adoptionSteps" />
+          </div>
+          <div class="standards" data-reveal="up">
+            <p class="block-label">{{ $t('aiWorkflowPage.adoption.standardsLabel') }}</p>
+            <ul class="standards__list">
+              <li v-for="(item, si) in adoptionStandards" :key="si">
+                <q-icon name="check_circle" size="20px" aria-hidden="true" />
+                <span>{{ item }}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -113,58 +171,79 @@
           <p class="section-subtitle">{{ $t('aiWorkflowPage.portfolio.subtitle') }}</p>
         </div>
 
-        <section v-for="section in portfolioSections" :key="section.key" class="group">
-          <div class="group__head">
-            <h3 class="group__title">{{ section.title }}</h3>
-            <p class="group__subtitle">{{ section.subtitle }}</p>
-          </div>
-
-          <div class="projects">
-            <article v-for="(item, index) in section.items" :key="`${section.key}-${index}`" class="project">
-              <BrowserFrame :url="item.url ? item.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : ''">
-                <img
-                  v-if="item.image && !failedImages[`${section.key}-${index}`]"
-                  :src="item.image"
-                  :alt="item.title"
-                  loading="lazy"
-                  @error="onImageError(`${section.key}-${index}`)"
-                />
-                <div v-else class="project__placeholder">
-                  <q-icon :name="getSectionIcon(section.key)" size="48px" />
-                </div>
-                <span class="project__status" :class="`project__status--${item.status}`">{{ $t(`aiWorkflowPage.status.${item.status}`) }}</span>
-              </BrowserFrame>
-
-              <h4 class="project__title">{{ item.title }}</h4>
-              <p class="project__desc">{{ item.description }}</p>
-
-              <dl class="project__facts">
-                <dt>{{ $t('aiWorkflowPage.labels.aiRole') }}</dt>
-                <dd>{{ item.aiRole }}</dd>
-                <dt>{{ $t('aiWorkflowPage.labels.impact') }}</dt>
-                <dd>{{ item.impact }}</dd>
-              </dl>
-
-              <div class="project__tags">
-                <span v-for="tag in item.tags" :key="tag" class="project__tag">{{ tag }}</span>
+        <div class="projects">
+          <article v-for="item in portfolioItems" :key="item.id" class="project" data-reveal="up">
+            <BrowserFrame :url="frameUrl(item.url)">
+              <img
+                v-if="item.image && !failedImages[item.id]"
+                :src="item.image"
+                :alt="item.title"
+                loading="lazy"
+                @error="onImageError(item.id)"
+              />
+              <div v-else class="project__placeholder">
+                <q-icon :name="getSectionIcon(item.group)" size="48px" />
               </div>
+              <span class="project__status project__status--live">{{ $t('aiWorkflowPage.status.live') }}</span>
+            </BrowserFrame>
 
-              <div class="project__actions">
-                <template v-if="item.status === 'live' && item.url">
-                  <button type="button" class="btn-ghost project__btn" @click="openProject(item.url)">
-                    <q-icon name="open_in_new" size="18px" />{{ $t('aiWorkflowPage.cta.visit') }}
-                  </button>
-                  <button v-if="item.sourceUrl" type="button" class="btn-ghost project__btn" @click="openProject(item.sourceUrl)">
-                    <q-icon name="code" size="18px" />{{ $t('aiWorkflowPage.cta.source') }}
-                  </button>
-                </template>
-                <button v-else type="button" class="btn-ghost project__btn" disabled>
-                  <q-icon name="schedule" size="18px" />{{ $t('aiWorkflowPage.cta.comingSoon') }}
-                </button>
-              </div>
-            </article>
+            <p class="project__group">{{ item.groupTitle }}</p>
+            <h3 class="project__title">{{ item.title }}</h3>
+            <p class="project__desc">{{ item.description }}</p>
+
+            <dl class="project__facts">
+              <dt>{{ $t('aiWorkflowPage.labels.aiRole') }}</dt>
+              <dd>{{ item.aiRole }}</dd>
+              <dt>{{ $t('aiWorkflowPage.labels.impact') }}</dt>
+              <dd>{{ item.impact }}</dd>
+            </dl>
+
+            <div class="project__tags">
+              <span v-for="tag in item.tags" :key="tag" class="project__tag">{{ tag }}</span>
+            </div>
+
+            <div class="project__actions">
+              <router-link v-if="item.url === '/'" :to="$lp('/')" class="btn-ghost project__btn">
+                <q-icon name="home" size="18px" />{{ $t('aiWorkflowPage.cta.visit') }}
+              </router-link>
+              <button v-else type="button" class="btn-ghost project__btn" @click="openProject(item.url)">
+                <q-icon name="open_in_new" size="18px" />{{ $t('aiWorkflowPage.cta.visit') }}
+              </button>
+              <button v-if="item.sourceUrl" type="button" class="btn-ghost project__btn" @click="openProject(item.sourceUrl)">
+                <q-icon name="code" size="18px" />{{ $t('aiWorkflowPage.cta.source') }}
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="tools" data-reveal="up">
+          <div class="tools__head">
+            <div>
+              <p class="section-eyebrow">{{ $t('aiWorkflowPage.tools.eyebrow') }}</p>
+              <h2 class="tools__title">{{ $t('aiWorkflowPage.tools.title') }}</h2>
+            </div>
+            <span class="tools__date">{{ $t('aiWorkflowPage.tools.asOf') }}</span>
           </div>
-        </section>
+          <table class="tools__table">
+            <thead>
+              <tr>
+                <th scope="col">{{ $t('aiWorkflowPage.tools.roleLabel') }}</th>
+                <th scope="col">{{ $t('aiWorkflowPage.tools.toolLabel') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="row in toolRows" :key="row.role">
+                <td>{{ row.role }}</td>
+                <td class="tools__name">{{ row.tools }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="tools__note">{{ $t('aiWorkflowPage.tools.note') }}</p>
+        </div>
       </div>
     </section>
 
@@ -200,95 +279,103 @@ export default {
   },
 
   computed: {
-    highlights() {
-      return this.normalizeArray(this.$tm('aiWorkflowPage.highlights')).map((item) => ({
+    roles() {
+      return this.normalizeArray(this.$tm('aiWorkflowPage.roles')).map((item) => ({
         value: this.toText(item.value),
         label: this.toText(item.label),
         caption: this.toText(item.caption)
       }))
     },
 
-    storyChapters() {
-      return this.normalizeArray(this.$tm('aiWorkflowPage.story.chapters')).map((chapter) => ({
-        title: this.toText(chapter.title),
-        description: this.toText(chapter.description),
-        bullets: this.normalizeArray(chapter.bullets).map((bullet) => String(bullet))
+    stateCells() {
+      return this.normalizeArray(this.$tm('aiWorkflowPage.states.items')).map((item) => ({
+        title: this.toText(item.title),
+        description: this.toText(item.description)
       }))
-    },
-
-    workflowSteps() {
-      return this.normalizeArray(this.$tm('aiWorkflowPage.workflow.steps')).map((step) => ({
-        title: this.toText(step.title),
-        summary: this.toText(step.summary),
-        tools: this.toText(step.tools),
-        outcome: this.toText(step.outcome)
-      }))
-    },
-
-    practiceTracks() {
-      return this.normalizeArray(this.$tm('aiWorkflowPage.practice.tracks')).map((track) => ({
-        eyebrow: this.toText(track.eyebrow),
-        title: this.toText(track.title),
-        subtitle: this.toText(track.subtitle),
-        closing: this.toText(track.closing),
-        phases: this.normalizeArray(track.phases).map((phase) => ({
-          name: this.toText(phase.name),
-          model: this.toText(phase.model),
-          detail: this.toText(phase.detail)
-        }))
-      }))
-    },
-
-    principles() {
-      return this.normalizeArray(this.$tm('aiWorkflowPage.principles.items')).map((principle) => ({
-        title: this.toText(principle.title),
-        description: this.toText(principle.description)
-      }))
-    },
-
-    portfolioSections() {
-      return Object.entries(this.normalizeObject(this.$tm('aiWorkflowPage.portfolio.groups')))
-        .map(([key, group]) => ({
-          key,
-          title: this.toText(group.title),
-          subtitle: this.toText(group.subtitle),
-          items: this.normalizeArray(group.items).map((item) => ({
-            title: this.toText(item.title),
-            description: this.toText(item.description),
-            aiRole: this.toText(item.aiRole),
-            impact: this.toText(item.impact),
-            tags: this.normalizeArray(item.tags).map((tag) => String(tag)),
-            image: this.toText(item.image),
-            url: this.toText(item.url),
-            status: this.toText(item.status) || 'wip',
-            sourceUrl: this.toText(item.sourceUrl)
-          }))
-        }))
-    },
-
-    portfolioItems() {
-      return this.portfolioSections.flatMap((section) => section.items)
-    },
-
-    storyCells() {
-      return this.storyChapters.map((c) => ({ title: c.title, description: c.description, bullets: c.bullets }))
     },
 
     pipelineNodes() {
-      return this.workflowSteps.map((step) => ({
-        title: step.title,
-        summary: step.summary,
-        meta: [
-          { label: this.$t('aiWorkflowPage.labels.tools'), value: step.tools },
-          { label: this.$t('aiWorkflowPage.labels.outcome'), value: step.outcome }
-        ]
+      const gate = `${this.$t('aiWorkflowPage.pipeline.gateLabel')}・${this.$t('aiWorkflowPage.pipeline.gateText')}`
+      return this.normalizeArray(this.$tm('aiWorkflowPage.pipeline.steps')).map((step) => ({
+        title: this.toText(step.title),
+        summary: this.toText(step.summary),
+        gate: step.gate === true ? gate : ''
       }))
     },
 
-    principleCells() {
-      return this.principles.map((p) => ({ title: p.title, description: p.description }))
+    tracks() {
+      return this.normalizeArray(this.$tm('aiWorkflowPage.tracks.items')).map((track) => ({
+        eyebrow: this.toText(track.eyebrow),
+        title: this.toText(track.title),
+        bullets: this.normalizeArray(track.bullets).map((bullet) => this.toText(bullet)),
+        closing: this.toText(track.closing)
+      }))
     },
 
+    lessonCells() {
+      return this.normalizeArray(this.$tm('aiWorkflowPage.lessons.items')).map((item) => ({
+        title: this.toText(item.problem),
+        fix: this.toText(item.fix)
+      }))
+    },
+
+    cases() {
+      return this.normalizeArray(this.$tm('aiWorkflowPage.cases.items')).map((item) => ({
+        eyebrow: this.toText(item.eyebrow),
+        title: this.toText(item.title),
+        status: this.toText(item.status),
+        bullets: this.normalizeArray(item.bullets).map((bullet) => this.toText(bullet)),
+        stats: this.normalizeArray(item.stats).map((stat) => ({
+          value: this.toText(stat.value),
+          label: this.toText(stat.label)
+        }))
+      }))
+    },
+
+    adoptionTypes() {
+      return this.normalizeArray(this.$tm('aiWorkflowPage.adoption.types')).map((item) => ({
+        title: this.toText(item.title),
+        description: this.toText(item.description),
+        highlight: item.highlight === true
+      }))
+    },
+
+    adoptionSteps() {
+      return this.normalizeArray(this.$tm('aiWorkflowPage.adoption.steps')).map((item) => ({
+        title: this.toText(item.title),
+        description: this.toText(item.description)
+      }))
+    },
+
+    adoptionStandards() {
+      return this.normalizeArray(this.$tm('aiWorkflowPage.adoption.standards')).map((item) => this.toText(item))
+    },
+
+    toolRows() {
+      return this.normalizeArray(this.$tm('aiWorkflowPage.tools.rows')).map((row) => ({
+        role: this.toText(row.role),
+        tools: this.toText(row.tools)
+      }))
+    },
+
+    // 分類只當作卡片上的小標，作品放在同一個格線裡
+    portfolioItems() {
+      return Object.entries(this.normalizeObject(this.$tm('aiWorkflowPage.portfolio.groups'))).flatMap(([key, group]) =>
+        this.normalizeArray(group.items).map((item, index) => ({
+          id: `${key}-${index}`,
+          group: key,
+          groupTitle: this.toText(group.title),
+          title: this.toText(item.title),
+          description: this.toText(item.description),
+          aiRole: this.toText(item.aiRole),
+          impact: this.toText(item.impact),
+          tags: this.normalizeArray(item.tags).map((tag) => String(tag)),
+          image: this.toText(item.image),
+          url: this.toText(item.url),
+          sourceUrl: this.toText(item.sourceUrl)
+        }))
+      )
+    }
   },
 
   mounted() {
@@ -387,7 +474,7 @@ export default {
             '@type': 'ListItem',
             position: index + 1,
             name: item.title,
-            url: item.url || pageUrl
+            url: item.url === '/' ? absoluteUrl('/', this.getCurrentLocale()) : item.url || pageUrl
           }))
         },
         breadcrumb: {
@@ -434,6 +521,12 @@ export default {
       return iconMap[key] || 'auto_awesome'
     },
 
+    frameUrl(url) {
+      if (!url) return ''
+      if (url === '/') return 'chenpoyu.github.io'
+      return url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+    },
+
     openProject(url) {
       if (url) {
         window.open(url, '_blank', 'noopener,noreferrer')
@@ -469,6 +562,7 @@ export default {
   margin: var(--space-1) 0 var(--space-2);
   font-size: clamp(32px, 5vw, 56px);
   line-height: 1.15;
+  text-wrap: balance;
 }
 
 .head__subtitle {
@@ -491,17 +585,6 @@ export default {
   margin-top: var(--space-4);
 }
 
-.manifesto {
-  max-width: 640px;
-  margin: var(--space-4) 0 0;
-  padding-left: var(--space-3);
-  border-left: 2px solid var(--brand-gold);
-}
-
-.manifesto p { margin: 0; }
-.manifesto__label { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); }
-.manifesto__text { margin-top: 4px; color: var(--text-primary); }
-
 .aside__panel {
   padding: var(--space-4);
   background: var(--bg-surface);
@@ -509,7 +592,7 @@ export default {
   border-radius: var(--radius);
 }
 
-.aside__title { margin: var(--space-1) 0; font-size: 22px; }
+.aside__title { margin: var(--space-1) 0; font-size: 22px; line-height: 1.35; }
 .aside__body { margin: 0; color: var(--text-secondary); }
 
 .signals {
@@ -548,18 +631,9 @@ export default {
 .section-head { margin-bottom: var(--space-6); }
 .section-head .section-title { margin: var(--space-1) 0; }
 
-.quote {
-  max-width: 720px;
-  margin: var(--space-3) 0 0;
-  padding-left: var(--space-3);
-  border-left: 2px solid var(--brand-emerald);
-}
-
-.quote p { margin: 0; font-size: 18px; color: var(--text-primary); }
-
 .coda {
   max-width: 720px;
-  margin: var(--space-3) 0;
+  margin: var(--space-4) 0 0;
   padding: var(--space-2) var(--space-3);
   background: var(--brand-emerald-soft);
   border: 1px solid var(--border-accent);
@@ -584,7 +658,6 @@ export default {
 }
 
 .track__title { margin: var(--space-1) 0; font-size: 24px; }
-.track__subtitle { margin: 0 0 var(--space-4); color: var(--text-secondary); }
 
 .track__closing {
   margin-top: var(--space-4);
@@ -596,12 +669,195 @@ export default {
 .track__closing-label { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-gold); }
 .track__closing-text { margin-top: 4px; color: var(--text-secondary); }
 
+.track__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-3);
+  color: var(--text-secondary);
+}
+
+/* ---------- Lessons ---------- */
+.lesson__fix {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.lesson__fix p { margin: 0; }
+.lesson__fix-label { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-emerald); }
+.lesson__fix-text { margin-top: 4px; color: var(--text-secondary); }
+
+/* ---------- Cases ---------- */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.case {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+}
+
+.case__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.case__eyebrow { margin: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--brand-gold); }
+
+.case__status {
+  padding: 2px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--brand-emerald);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-pill);
+}
+
+.case__title { margin: var(--space-2) 0; font-size: 22px; }
+
+.case__stats {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) 0;
+  border-block: 1px solid var(--border-subtle);
+}
+
+.case__stat { margin: 0; }
+.case__stat-value { font-family: var(--font-mono); font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--brand-emerald); }
+.case__stat-label { margin: 2px 0 0; font-size: 14px; color: var(--text-secondary); }
+
+.case__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: var(--space-3);
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+/* ---------- Adoption ---------- */
+.block-label {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-gold);
+}
+
+.types {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.type {
+  padding: var(--space-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+}
+
+.type--highlight {
+  background: var(--brand-emerald-soft);
+  border-color: var(--border-accent);
+}
+
+.type__title { margin: 0 0 var(--space-1); font-size: 18px; }
+.type__desc { margin: 0; color: var(--text-secondary); }
+
+.adoption__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.standards {
+  padding: var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+}
+
+.standards__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.standards__list li {
+  display: flex;
+  gap: var(--space-1);
+  align-items: flex-start;
+  color: var(--text-secondary);
+}
+
+.standards__list .q-icon { flex: none; margin-top: 2px; color: var(--brand-emerald); }
+
+/* ---------- Tools ---------- */
+.tools {
+  padding: var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+}
+
+.tools__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.tools__title { margin: var(--space-1) 0 0; font-size: 24px; }
+.tools__date { font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); }
+
+.tools__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.tools__table th,
+.tools__table td {
+  padding: var(--space-1) var(--space-2);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tools__table th {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.tools__table td { color: var(--text-secondary); }
+.tools__table .tools__name { font-weight: 600; color: var(--text-primary); }
+.tools__note { margin: var(--space-2) 0 0; font-size: 14px; color: var(--text-secondary); }
+
 /* ---------- Portfolio ---------- */
-.group { margin-bottom: var(--space-8); }
-.group:last-child { margin-bottom: 0; }
-.group__head { margin-bottom: var(--space-3); }
-.group__title { margin: 0; font-size: 24px; }
-.group__subtitle { margin: 4px 0 0; color: var(--text-secondary); }
 
 .projects {
   display: grid;
@@ -644,7 +900,8 @@ export default {
   border-color: var(--border-accent);
 }
 
-.project__title { margin: var(--space-2) 0 var(--space-1); font-size: 20px; }
+.project__group { margin: var(--space-2) 0 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--brand-gold); }
+.project__title { margin: 4px 0 var(--space-1); font-size: 20px; }
 .project__desc { margin: 0; color: var(--text-secondary); }
 
 .project__facts {
@@ -689,18 +946,25 @@ export default {
 }
 
 .project__btn { height: 40px; padding: 0 var(--space-2); font-size: 14px; }
-.project__btn[disabled] { opacity: 0.5; cursor: not-allowed; }
 
 @media (max-width: 1023px) {
   .head__grid,
-  .tracks { grid-template-columns: 1fr; gap: var(--space-4); }
+  .tracks,
+  .cases,
+  .adoption__grid { grid-template-columns: 1fr; gap: var(--space-4); }
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 767px) {
   .page-head { padding-block: var(--space-6) var(--space-3); }
-  .projects { grid-template-columns: minmax(0, 1fr); }
-  .track { padding: var(--space-3); }
+  .projects,
+  .types { grid-template-columns: minmax(0, 1fr); }
+  .track,
+  .case,
+  .standards,
+  .tools { padding: var(--space-3); }
+  .tools__table th,
+  .tools__table td { padding-inline: var(--space-1); }
   .head__actions .btn-primary,
   .head__actions .btn-ghost { width: 100%; }
 }

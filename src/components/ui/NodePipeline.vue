@@ -4,11 +4,15 @@
       v-for="(node, i) in nodes"
       :key="i"
       class="pipeline__node"
-      :class="{ 'pipeline__node--row-end': (i + 1) % cols === 0 }"
+      :class="{ 'pipeline__node--row-end': (i + 1) % cols === 0, 'pipeline__node--gate': node.gate }"
     >
       <span class="pipeline__index">{{ String(i + 1).padStart(2, '0') }}</span>
       <h3 class="pipeline__title">{{ node.title }}</h3>
       <p v-if="node.summary" class="pipeline__summary">{{ node.summary }}</p>
+      <p v-if="node.gate" class="pipeline__gate">
+        <q-icon name="verified_user" size="16px" aria-hidden="true" />
+        <span>{{ node.gate }}</span>
+      </p>
       <dl v-if="node.meta && node.meta.length" class="pipeline__meta">
         <div v-for="m in node.meta" :key="m.label" class="pipeline__meta-row">
           <dt>{{ m.label }}</dt>
@@ -24,15 +28,37 @@
 import { computed } from 'vue'
 
 const props = defineProps({
-  // [{ title, summary?, meta?: [{ label, value }] }]（文字已翻譯）
+  // [{ title, summary?, gate?: string（人工關卡說明）, meta?: [{ label, value }] }]（文字已翻譯）
   nodes: { type: Array, required: true }
 })
 
-// 最多 4 欄；超過 4 個節點時改 3 欄，換行處不畫箭頭
-const cols = computed(() => (props.nodes.length <= 4 ? props.nodes.length : 3))
+// 最多 4 欄；超過 4 個節點時挑讓最後一列不孤單的欄數（5、6 → 3 欄，7、8 → 4 欄），換行處不畫箭頭
+const cols = computed(() => {
+  const n = props.nodes.length
+  if (n <= 4) return n
+  return n % 4 === 0 || n % 4 === 3 ? 4 : 3
+})
 </script>
 
 <style scoped>
+.pipeline__gate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: var(--space-2) 0 0;
+  padding: 2px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-gold);
+  background: var(--brand-gold-soft);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-pill);
+}
+
+.pipeline__node.pipeline__node--gate {
+  border-color: var(--border-gold);
+}
+
 .pipeline {
   display: grid;
   grid-template-columns: repeat(var(--pipe-cols, 4), 1fr);

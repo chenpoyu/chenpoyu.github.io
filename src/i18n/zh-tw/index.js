@@ -48,7 +48,7 @@ export default {
     prefixLabel: '諮詢範圍：',
     scopes: {
       architecture: '系統架構診斷',
-      aiWorkflow: 'AI 工作流落地',
+      aiWorkflow: 'AI 工程流程導入',
       teamManagement: '團隊技術管理',
       highConcurrency: '高併發系統重構',
     },

@@ -91,16 +91,16 @@ export const PAGES = [
     image: OG_PORTFOLIO,
     priority: '0.8',
     'zh-tw': {
-      title: 'AI 開發工作流｜AI 協作與上線作品｜陳柏妤',
+      title: 'AI 開發工作流｜多模型分工・交叉審查・人工關卡｜陳柏妤',
       description:
-        '說明我如何把 AI 導入真實開發流程，從需求拆解、原型生成、程式修正到上線驗證，並以教育網站、互動遊戲與品牌網站作為實戰案例。',
-      keywords: 'AI 工作流,AI 開發,Vibe Coding,Claude Code,作品案例,互動遊戲,教育網站,品牌官網'
+        '我如何把 AI 放進工程流程：設計、實作、審查由不同 AI 分工，關鍵階段由人確認，並用測試與部署證據把關。附企業導入方式與上線作品。',
+      keywords: 'AI 開發工作流,AI 工程流程導入,Claude Code,Codex,交叉審查,Human Gate,AI 導入顧問,上線作品'
     },
     'en-us': {
-      title: 'AI Development Workflow | AI Collaboration & Shipped Projects | Poyu Chen',
+      title: 'AI Development Workflow | Multi-Model Roles, Cross-Review & Human Gates | Poyu Chen',
       description:
-        'How I bring AI into a real delivery process, from requirement breakdown and prototyping to code review and production, with shipped education, game and brand sites as case studies.',
-      keywords: 'AI workflow,AI-assisted development,vibe coding,Claude Code,portfolio,shipped projects'
+        'How I bring AI into the engineering process: separate AIs design, build and review, people approve the key stages, and tests and deployment evidence decide what ships. Includes team adoption and shipped projects.',
+      keywords: 'AI development workflow,AI engineering adoption,Claude Code,Codex,cross-review,human gate,AI consulting,shipped projects'
     }
   }
 ]

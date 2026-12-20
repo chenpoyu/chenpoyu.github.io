@@ -48,7 +48,7 @@ export default {
     prefixLabel: 'Consultation scope: ',
     scopes: {
       architecture: 'System Architecture Review',
-      aiWorkflow: 'AI Workflow Adoption',
+      aiWorkflow: 'AI Engineering Workflow Adoption',
       teamManagement: 'Engineering Team Management',
       highConcurrency: 'High-Concurrency Refactoring',
     },
