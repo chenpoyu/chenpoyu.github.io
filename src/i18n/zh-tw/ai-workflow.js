@@ -215,8 +215,8 @@ export default {
               description:
                 '針對幼兒設計的 9 款互動學習遊戲，包含顏色配對、動物翻翻樂、數字氣球與成就系統。',
               tags: ['React 19', 'Vite', 'Canvas', 'Web Audio API', 'Web Speech API'],
-              image: 'https://chenpoyu.github.io/games-kids-playground/og-image.png',
-              url: 'https://chenpoyu.github.io/games-kids-playground/',
+              image: 'https://poyu-chen.pyvot.uk/games-kids-playground/og-image.png',
+              url: 'https://poyu-chen.pyvot.uk/games-kids-playground/',
               status: 'live',
             },
             {
@@ -224,8 +224,8 @@ export default {
               description:
                 '專為 70 歲以上長輩打造的認知訓練平台，涵蓋 16 款益智遊戲、語音朗讀與無障礙細節。',
               tags: ['React 19', 'Vite', 'SCSS', 'Web Speech API', 'Web Audio API', 'WCAG 2.1 AA'],
-              image: 'https://chenpoyu.github.io/games-sliver-vibe/og-banner.svg',
-              url: 'https://chenpoyu.github.io/games-sliver-vibe/',
+              image: 'https://poyu-chen.pyvot.uk/games-sliver-vibe/og-banner.svg',
+              url: 'https://poyu-chen.pyvot.uk/games-sliver-vibe/',
               status: 'live',
             },
           ],
@@ -238,8 +238,8 @@ export default {
               description:
                 '融合五行命理與廟會風格的互動抽獎系統，包含四輪抽獎流程、卡牌翻轉與火焰粒子背景。',
               tags: ['React 19', 'Vite', 'Framer Motion', 'SASS'],
-              image: 'https://chenpoyu.github.io/games-lottery/og-image.png',
-              url: 'https://chenpoyu.github.io/games-lottery/',
+              image: 'https://poyu-chen.pyvot.uk/games-lottery/og-image.png',
+              url: 'https://poyu-chen.pyvot.uk/games-lottery/',
               status: 'live',
             },
             {
@@ -247,8 +247,8 @@ export default {
               description:
                 '經典坦克遊戲的網頁重製版，支援桌機鍵盤與手機觸控，具備 AI 敵軍、關卡與 8-bit 音效。',
               tags: ['React 19', 'Vite', 'Canvas', 'Web Audio API', 'RWD'],
-              image: 'https://chenpoyu.github.io/games-tank-battle/og-image.png',
-              url: 'https://chenpoyu.github.io/games-tank-battle/',
+              image: 'https://poyu-chen.pyvot.uk/games-tank-battle/og-image.png',
+              url: 'https://poyu-chen.pyvot.uk/games-tank-battle/',
               status: 'live',
             },
           ],
@@ -263,7 +263,7 @@ export default {
               aiRole:
                 '先寫 SPEC 與 PLAN，由 Coding Agent 分 7 個階段實作，每階段由另一個模型獨立審查，再用 80 組自動化檢查把關。',
               tags: ['Vue 3', 'Quasar', 'i18n', 'SEO', 'Playwright'],
-              image: 'https://chenpoyu.github.io/images/og-site.png',
+              image: 'https://poyu-chen.pyvot.uk/images/og-site.png',
               url: '/',
               status: 'live',
             },

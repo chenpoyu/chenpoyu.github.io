@@ -1,7 +1,7 @@
 // 產生某一頁的 <head> SEO 標籤清單。瀏覽器（head.js）與 Node（scripts/prerender.js）共用。
-import { LOCALES, NOT_FOUND, absoluteUrl } from './pages.js'
+import { LOCALES, NOT_FOUND, SITE_URL, absoluteUrl } from './pages.js'
 
-const OG_DEFAULT = 'https://chenpoyu.github.io/images/og-site.png'
+const OG_DEFAULT = `${SITE_URL}/images/og-site.png`
 
 /**
  * @param {object|null} page  PAGES 裡的一筆；null 代表 404

@@ -42,7 +42,7 @@ export const useParamsStore = defineStore('params', {
         title: 'menu.blog',
         caption: '',
         icon: 'article',
-        to: 'https://chenpoyu.github.io/my-blog/',
+        to: 'https://poyu-chen.pyvot.uk/my-blog/',
         open: '_self'
       }
     ]

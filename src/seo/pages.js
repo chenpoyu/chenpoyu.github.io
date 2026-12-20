@@ -1,7 +1,7 @@
 // 每頁的 SEO 資料：執行時（router 更新 <head>）與打包後（scripts/prerender.js 產生靜態 HTML）共用。
 // 這個檔案也會在 Node 裡直接執行，所以不能使用 Quasar 的路徑別名或瀏覽器 API。
 
-export const SITE_URL = 'https://chenpoyu.github.io'
+export const SITE_URL = 'https://poyu-chen.pyvot.uk'
 export const DEFAULT_LOCALE = 'zh-tw'
 
 export const LOCALES = {

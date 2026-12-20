@@ -227,8 +227,8 @@ export default {
               description:
                 'A suite of 9 interactive learning games for young children, including color matching, animal cards, number balloons, and achievement mechanics.',
               tags: ['React 19', 'Vite', 'Canvas', 'Web Audio API', 'Web Speech API'],
-              image: 'https://chenpoyu.github.io/games-kids-playground/og-image.png',
-              url: 'https://chenpoyu.github.io/games-kids-playground/',
+              image: 'https://poyu-chen.pyvot.uk/games-kids-playground/og-image.png',
+              url: 'https://poyu-chen.pyvot.uk/games-kids-playground/',
               status: 'live',
             },
             {
@@ -236,8 +236,8 @@ export default {
               description:
                 'A cognitive training platform for older adults featuring 16 games, voice support, and accessibility-conscious interaction patterns.',
               tags: ['React 19', 'Vite', 'SCSS', 'Web Speech API', 'Web Audio API', 'WCAG 2.1 AA'],
-              image: 'https://chenpoyu.github.io/games-sliver-vibe/og-banner.svg',
-              url: 'https://chenpoyu.github.io/games-sliver-vibe/',
+              image: 'https://poyu-chen.pyvot.uk/games-sliver-vibe/og-banner.svg',
+              url: 'https://poyu-chen.pyvot.uk/games-sliver-vibe/',
               status: 'live',
             },
           ],
@@ -250,8 +250,8 @@ export default {
               description:
                 'An interactive lucky draw experience blending numerology, temple fair aesthetics, card flipping, and animated visual atmosphere.',
               tags: ['React 19', 'Vite', 'Framer Motion', 'SASS'],
-              image: 'https://chenpoyu.github.io/games-lottery/og-image.png',
-              url: 'https://chenpoyu.github.io/games-lottery/',
+              image: 'https://poyu-chen.pyvot.uk/games-lottery/og-image.png',
+              url: 'https://poyu-chen.pyvot.uk/games-lottery/',
               status: 'live',
             },
             {
@@ -259,8 +259,8 @@ export default {
               description:
                 'A browser remake of a classic tank game with keyboard and touch controls, AI enemies, levels, and 8-bit feedback.',
               tags: ['React 19', 'Vite', 'Canvas', 'Web Audio API', 'RWD'],
-              image: 'https://chenpoyu.github.io/games-tank-battle/og-image.png',
-              url: 'https://chenpoyu.github.io/games-tank-battle/',
+              image: 'https://poyu-chen.pyvot.uk/games-tank-battle/og-image.png',
+              url: 'https://poyu-chen.pyvot.uk/games-tank-battle/',
               status: 'live',
             },
           ],
@@ -275,7 +275,7 @@ export default {
               aiRole:
                 'Started from a SPEC and PLAN; a coding agent built it in 7 phases, each reviewed independently by a different model, with 80 automated check combinations as the gate.',
               tags: ['Vue 3', 'Quasar', 'i18n', 'SEO', 'Playwright'],
-              image: 'https://chenpoyu.github.io/images/og-site.png',
+              image: 'https://poyu-chen.pyvot.uk/images/og-site.png',
               url: '/',
               status: 'live',
             },

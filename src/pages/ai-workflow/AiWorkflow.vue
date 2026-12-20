@@ -346,12 +346,12 @@ export default {
         name: this.$t('aiWorkflowPage.seo.collectionName'),
         description: this.$t('aiWorkflowPage.seo.description'),
         url: pageUrl,
-        image: 'https://chenpoyu.github.io/images/portfolio/og-portfolio.png',
+        image: 'https://poyu-chen.pyvot.uk/images/portfolio/og-portfolio.png',
         author: {
           '@type': 'Person',
           name: 'Poyu Chen',
           alternateName: '陳柏妤',
-          url: 'https://chenpoyu.github.io/'
+          url: 'https://poyu-chen.pyvot.uk/'
         },
         mainEntity: {
           '@type': 'ItemList',
@@ -408,7 +408,7 @@ export default {
 
     frameUrl(url) {
       if (!url) return ''
-      if (url === '/') return 'chenpoyu.github.io'
+      if (url === '/') return 'poyu-chen.pyvot.uk'
       return url.replace(/^https?:\/\//, '').replace(/\/$/, '')
     },
 

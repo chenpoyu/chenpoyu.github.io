@@ -13,7 +13,7 @@ export const personSchema = {
     alternateName: '奇雲國際股份有限公司'
   },
   description: 'R&D Manager and technical advisor with 13+ years in software engineering and technical leadership, specializing in IoT and connected-vehicle systems, SSO membership platforms and high-traffic e-commerce architecture',
-  url: 'https://chenpoyu.github.io/',
+  url: 'https://poyu-chen.pyvot.uk/',
   sameAs: [
     'https://github.com/chenpoyu',
     'https://www.cakeresume.com/s--fkE0VpVyvPEpE4luBEqmjw--/poyu.chen'
@@ -62,7 +62,7 @@ export const professionalServiceSchema = {
     'E-commerce Development',
     'AI Development Workflow'
   ],
-  url: 'https://chenpoyu.github.io/work'
+  url: 'https://poyu-chen.pyvot.uk/work'
 }
 
 export const websiteSchema = {
@@ -70,7 +70,7 @@ export const websiteSchema = {
   '@type': 'WebSite',
   name: 'Poyu Chen',
   alternateName: '陳柏妤',
-  url: 'https://chenpoyu.github.io/',
+  url: 'https://poyu-chen.pyvot.uk/',
   description: 'Poyu Chen (陳柏妤): R&D Manager and technical advisor sharing systems architecture case studies, consulting services and an AI-assisted development workflow',
   author: {
     '@type': 'Person',
