@@ -66,7 +66,7 @@ This is a modern, responsive web application built to demonstrate professional t
 
 Before you begin, ensure you have the following installed:
 
-- **Node.js**: >= 18.18.0
+- **Node.js**: >= 22.22.0 (24 recommended)
 - **npm**: >= 9.0.0 or **Yarn**: >= 1.22.0
 - **Quasar CLI**: `npm install -g @quasar/cli`
 

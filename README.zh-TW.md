@@ -67,7 +67,7 @@
 
 開始之前，請確認已安裝：
 
-- **Node.js**: >= 18.18.0
+- **Node.js**: >= 22.22.0（建議 24）
 - **npm**: >= 9.0.0 或 **Yarn**: >= 1.22.0
 - **Quasar CLI**: `npm install -g @quasar/cli`
 
