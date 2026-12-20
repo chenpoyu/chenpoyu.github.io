@@ -31,9 +31,7 @@ jobs:
           node-version: '24'
 
       - name: Install dependencies
-        run: |
-          rm -rf node_modules package-lock.json
-          npm install
+        run: npm ci
 
       - name: Build Quasar app
         run: npm run build
