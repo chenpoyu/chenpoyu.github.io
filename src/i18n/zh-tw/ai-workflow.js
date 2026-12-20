@@ -214,8 +214,6 @@ export default {
               title: '2-6歲兒童遊樂園',
               description:
                 '針對幼兒設計的 9 款互動學習遊戲，包含顏色配對、動物翻翻樂、數字氣球與成就系統。',
-              aiRole:
-                'AI 協助拆規則、展開關卡文案與語音互動方向，再把節奏、導覽和學習流程收成一致。',
               tags: ['React 19', 'Vite', 'Canvas', 'Web Audio API', 'Web Speech API'],
               image: 'https://chenpoyu.github.io/games-kids-playground/og-image.png',
               url: 'https://chenpoyu.github.io/games-kids-playground/',
@@ -225,8 +223,6 @@ export default {
               title: 'SilverVibe — 銀髮族益智護照平台',
               description:
                 '專為 70 歲以上長輩打造的認知訓練平台，涵蓋 16 款益智遊戲、語音朗讀與無障礙細節。',
-              aiRole:
-                'AI 協助展開遊戲方向、提示語與文案草稿，再根據高齡使用者的閱讀節奏與無障礙需求一輪輪修。',
               tags: ['React 19', 'Vite', 'SCSS', 'Web Speech API', 'Web Audio API', 'WCAG 2.1 AA'],
               image: 'https://chenpoyu.github.io/games-sliver-vibe/og-banner.svg',
               url: 'https://chenpoyu.github.io/games-sliver-vibe/',
@@ -241,7 +237,6 @@ export default {
               title: '丙午年媽祖開壇抽獎',
               description:
                 '融合五行命理與廟會風格的互動抽獎系統，包含四輪抽獎流程、卡牌翻轉與火焰粒子背景。',
-              aiRole: '先讓 AI 展開敘事語氣、抽獎橋段與視覺氛圍，再把儀式感、動線與畫面節奏對齊。',
               tags: ['React 19', 'Vite', 'Framer Motion', 'SASS'],
               image: 'https://chenpoyu.github.io/games-lottery/og-image.png',
               url: 'https://chenpoyu.github.io/games-lottery/',
@@ -251,8 +246,6 @@ export default {
               title: '坦克大戰',
               description:
                 '經典坦克遊戲的網頁重製版，支援桌機鍵盤與手機觸控，具備 AI 敵軍、關卡與 8-bit 音效。',
-              aiRole:
-                'AI 協助推演關卡節奏、操作提示與技術方向，再回頭處理碰撞、控制與整體遊玩手感。',
               tags: ['React 19', 'Vite', 'Canvas', 'Web Audio API', 'RWD'],
               image: 'https://chenpoyu.github.io/games-tank-battle/og-image.png',
               url: 'https://chenpoyu.github.io/games-tank-battle/',

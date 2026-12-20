@@ -141,7 +141,7 @@
             <h3 class="project__title">{{ item.title }}</h3>
             <p class="project__desc">{{ item.description }}</p>
 
-            <dl class="project__facts">
+            <dl v-if="item.aiRole" class="project__facts">
               <dt>{{ $t('aiWorkflowPage.labels.aiRole') }}</dt>
               <dd>{{ item.aiRole }}</dd>
             </dl>

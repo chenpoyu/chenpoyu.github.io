@@ -226,8 +226,6 @@ export default {
               title: 'Kids Playground (Age 2-6)',
               description:
                 'A suite of 9 interactive learning games for young children, including color matching, animal cards, number balloons, and achievement mechanics.',
-              aiRole:
-                'AI helped break down rules, expand level copy, explore voice interaction ideas, and widen UI directions, then the flow, pacing, and guidance were pulled back into one learning experience.',
               tags: ['React 19', 'Vite', 'Canvas', 'Web Audio API', 'Web Speech API'],
               image: 'https://chenpoyu.github.io/games-kids-playground/og-image.png',
               url: 'https://chenpoyu.github.io/games-kids-playground/',
@@ -237,8 +235,6 @@ export default {
               title: 'SilverVibe — Senior Cognitive Training Platform',
               description:
                 'A cognitive training platform for older adults featuring 16 games, voice support, and accessibility-conscious interaction patterns.',
-              aiRole:
-                'AI helped expand game directions, prompt language, and draft copy, then readability, pacing, and accessibility were tuned back around senior users.',
               tags: ['React 19', 'Vite', 'SCSS', 'Web Speech API', 'Web Audio API', 'WCAG 2.1 AA'],
               image: 'https://chenpoyu.github.io/games-sliver-vibe/og-banner.svg',
               url: 'https://chenpoyu.github.io/games-sliver-vibe/',
@@ -253,8 +249,6 @@ export default {
               title: 'Mazu Festival Lucky Draw',
               description:
                 'An interactive lucky draw experience blending numerology, temple fair aesthetics, card flipping, and animated visual atmosphere.',
-              aiRole:
-                'AI helped explore narrative tone, draw copy, and visual mood directions quickly, then the ritual feel, pacing, and interaction flow were aligned by hand.',
               tags: ['React 19', 'Vite', 'Framer Motion', 'SASS'],
               image: 'https://chenpoyu.github.io/games-lottery/og-image.png',
               url: 'https://chenpoyu.github.io/games-lottery/',
@@ -264,8 +258,6 @@ export default {
               title: 'Tank Battle',
               description:
                 'A browser remake of a classic tank game with keyboard and touch controls, AI enemies, levels, and 8-bit feedback.',
-              aiRole:
-                'AI helped with level rhythm ideation, control hints, and technical direction, then collisions, responsiveness, controls, and game feel were handled directly.',
               tags: ['React 19', 'Vite', 'Canvas', 'Web Audio API', 'RWD'],
               image: 'https://chenpoyu.github.io/games-tank-battle/og-image.png',
               url: 'https://chenpoyu.github.io/games-tank-battle/',
