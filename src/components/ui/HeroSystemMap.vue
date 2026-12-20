@@ -15,6 +15,7 @@
     <g class="sysmap__nodes">
       <g v-for="node in nodes" :key="node.id" :transform="`translate(${node.x} ${node.y})`" class="sysmap__node">
         <circle r="22" fill="url(#sysmap-node)" />
+        <circle r="5" class="sysmap__ripple" :style="{ animationDelay: `${node.delay}s` }" />
         <circle r="5" class="sysmap__dot" />
         <text :x="node.lx || 12" :y="node.ly || -12" :text-anchor="node.anchor || 'start'" class="sysmap__label">{{ node.label }}</text>
       </g>
@@ -35,12 +36,12 @@
 const HUB = { x: 1057, y: 250 }
 
 const nodes = [
-  { id: 'edge', x: 770, y: 60, label: 'EDGE' },
-  { id: 'gateway', x: 735, y: 300, label: 'GATEWAY', anchor: 'middle', lx: 0, ly: 30 },
-  { id: 'data', x: 820, y: 520, label: 'DATA' },
-  { id: 'cloud', x: 1345, y: 70, label: 'CLOUD', anchor: 'end', lx: -12 },
-  { id: 'team', x: 1370, y: 380, label: 'TEAM', anchor: 'end', lx: -12 },
-  { id: 'cicd', x: 1150, y: 540, label: 'CI/CD', anchor: 'middle', lx: 0, ly: 30 }
+  { id: 'edge', delay: 0, x: 770, y: 60, label: 'EDGE' },
+  { id: 'gateway', delay: 0.7, x: 735, y: 300, label: 'GATEWAY', anchor: 'middle', lx: 0, ly: 30 },
+  { id: 'data', delay: 1.4, x: 820, y: 520, label: 'DATA' },
+  { id: 'cloud', delay: 2.1, x: 1345, y: 70, label: 'CLOUD', anchor: 'end', lx: -12 },
+  { id: 'team', delay: 2.8, x: 1370, y: 380, label: 'TEAM', anchor: 'end', lx: -12 },
+  { id: 'cicd', delay: 3.5, x: 1150, y: 540, label: 'CI/CD', anchor: 'middle', lx: 0, ly: 30 }
 ]
 
 const curve = (a, b, bend = 0.18) => {
@@ -109,6 +110,21 @@ const pulses = [
   stroke-width: 1.5;
 }
 
+.sysmap__ripple {
+  fill: none;
+  stroke: var(--brand-emerald);
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: sysmap-ripple 4.2s ease-out infinite;
+}
+
+@keyframes sysmap-ripple {
+  0% { transform: scale(1); opacity: 0.7; }
+  60%, 100% { transform: scale(4.5); opacity: 0; }
+}
+
 .sysmap__node {
   opacity: 0;
   animation: sysmap-fade 0.6s ease-out 0.6s forwards;
@@ -150,6 +166,7 @@ const pulses = [
     opacity: 1;
   }
 
-  .sysmap__pulses { display: none; }
+  .sysmap__pulses,
+  .sysmap__ripple { display: none; }
 }
 </style>

@@ -12,7 +12,15 @@
         </div>
 
         <div class="hero__portrait">
-          <img src="~/assets/poyu.jpg" alt="Poyu Chen" class="hero__img" />
+          <picture>
+            <source media="(max-width: 767px)" srcset="~/assets/poyu-avatar.jpg" />
+            <img src="~/assets/poyu.jpg" alt="Poyu Chen" class="hero__img" />
+          </picture>
+          <!-- 手機版：頭像外圈的軌道光點（桌機版是背景的系統圖） -->
+          <span class="hero__orbit" aria-hidden="true">
+            <span class="hero__orbit-dot" />
+            <span class="hero__orbit-dot hero__orbit-dot--gold" />
+          </span>
         </div>
 
         <div class="hero__body">
@@ -186,6 +194,32 @@ const approach = computed(() =>
 .hero__actions,
 .hero__portrait { position: relative; z-index: 1; }
 
+/* 開頭文字依序淡入 */
+.hero__head,
+.hero__body,
+.hero__actions,
+.stats {
+  animation: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero__body { animation-delay: 0.12s; }
+.hero__actions { animation-delay: 0.24s; }
+.stats { animation-delay: 0.36s; }
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero__orbit { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__head,
+  .hero__body,
+  .hero__actions,
+  .stats { animation: none; }
+}
+
 .hero__title {
   margin: var(--space-2) 0 0;
   font-size: clamp(40px, 6vw, 72px);
@@ -221,6 +255,8 @@ const approach = computed(() =>
   color: var(--text-secondary);
 }
 
+.hero__portrait picture { display: contents; }
+
 .hero__portrait {
   position: relative;
   grid-area: portrait;
@@ -235,7 +271,7 @@ const approach = computed(() =>
   min-height: 420px;
   max-height: 520px;
   object-fit: cover;
-  object-position: center top;
+  object-position: 50% 12%;
   border-radius: var(--radius);
   -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 42%, #000 55%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 75% at 50% 42%, #000 55%, transparent 100%);
@@ -458,6 +494,44 @@ const approach = computed(() =>
     border: 1px solid var(--border-accent);
     -webkit-mask-image: none;
     mask-image: none;
+    animation: avatar-glow 3.2s ease-in-out infinite;
+  }
+
+  .hero__orbit {
+    position: absolute;
+    inset: -9px;
+    display: block;
+    border: 1px dashed var(--border-accent);
+    border-radius: 50%;
+    animation: orbit-spin 9s linear infinite;
+  }
+
+  .hero__orbit-dot {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    background: var(--brand-emerald);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--brand-emerald);
+  }
+
+  .hero__orbit-dot--gold {
+    top: auto;
+    bottom: -4px;
+    background: var(--brand-gold);
+    box-shadow: 0 0 8px var(--brand-gold);
+  }
+
+  @keyframes orbit-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes avatar-glow {
+    0%, 100% { box-shadow: 0 0 0 0 var(--brand-emerald-soft); }
+    50% { box-shadow: 0 0 18px 2px var(--brand-emerald-soft); }
   }
 
   .hero__actions { flex-direction: column; }
@@ -473,5 +547,10 @@ const approach = computed(() =>
   .highlight__title { padding-right: 0; }
 
   .closing { flex-direction: column; align-items: stretch; padding: var(--space-3); }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .hero__img,
+  .hero__orbit { animation: none; }
 }
 </style>

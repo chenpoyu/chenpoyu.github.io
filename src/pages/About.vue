@@ -2,7 +2,10 @@
   <q-page ref="pageRef" class="about-page">
     <section class="page-head">
       <div class="container intro">
-        <img src="~assets/poyu.jpg" alt="Poyu Chen" class="intro__avatar" />
+        <picture>
+          <source media="(max-width: 767px)" srcset="~assets/poyu-avatar.jpg" />
+          <img src="~assets/poyu.jpg" alt="Poyu Chen" class="intro__avatar" />
+        </picture>
         <div>
           <p class="section-eyebrow">{{ $t('aboutPage.head.eyebrow') }}</p>
           <h1 class="page-head__title">{{ $t('myname') }}</h1>
@@ -114,7 +117,7 @@ const experienceSteps = computed(() =>
   width: 240px;
   height: 300px;
   object-fit: cover;
-  object-position: center top;
+  object-position: 50% 12%;
   border: 1px solid var(--border-accent);
   border-radius: var(--radius);
 }

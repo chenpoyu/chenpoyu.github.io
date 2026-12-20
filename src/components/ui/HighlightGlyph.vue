@@ -101,17 +101,35 @@ defineProps({
   stroke-width: 1.6;
 }
 
-/* 卡片 hover 或鍵盤聚焦時，虛線往前流動 */
+/* 虛線一直緩慢流動；卡片 hover 或鍵盤聚焦時加快 */
+.glyph__flow {
+  animation: glyph-flow 2.6s linear infinite;
+}
+
 :global(.highlight:hover) .glyph__flow,
 :global(.highlight:focus-visible) .glyph__flow {
-  animation: glyph-flow 0.9s linear infinite;
+  animation-duration: 0.8s;
+}
+
+.glyph__hub,
+.glyph__gate {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glyph-breathe 2.6s ease-in-out infinite;
 }
 
 @keyframes glyph-flow {
   to { stroke-dashoffset: -14; }
 }
 
+@keyframes glyph-breathe {
+  50% { transform: scale(1.12); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .glyph__flow,
+  .glyph__hub,
+  .glyph__gate,
   :global(.highlight:hover) .glyph__flow,
   :global(.highlight:focus-visible) .glyph__flow { animation: none; }
 }

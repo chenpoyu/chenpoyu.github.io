@@ -18,7 +18,7 @@
             </p>
             <h2 class="case__title">{{ item.title }}</h2>
             <p class="case__metric">
-              <span class="case__metric-value">{{ item.metric.value }}</span>
+              <span class="case__metric-value"><CountUp :text="item.metric.value" /></span>
               <span class="case__metric-label">{{ item.metric.label }}</span>
             </p>
             <button v-if="item.diagram" type="button" class="case__diagram-btn" @click="openDiagram(item)">
@@ -120,6 +120,7 @@ import { computed, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import NodePipeline from 'components/ui/NodePipeline.vue'
 import BrowserFrame from 'components/ui/BrowserFrame.vue'
+import CountUp from 'components/ui/CountUp.vue'
 import { useReveal } from 'src/composables/useReveal'
 import { useJsonLd } from 'src/composables/useJsonLd'
 import { renderDiagram } from 'src/utils/caseDiagrams'
@@ -257,6 +258,7 @@ useJsonLd(() => {
 
 .case__metric-value {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: clamp(28px, 3.4vw, 36px);
   font-weight: 700;
   line-height: 1.15;
