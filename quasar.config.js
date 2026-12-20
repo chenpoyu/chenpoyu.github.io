@@ -1,5 +1,3 @@
-/* eslint-env node */
-
 /*
  * This file runs in a Node context (it's NOT transpiled by Babel), so use only
  * the ES6 features that are supported by your Node version. https://node.green/
@@ -8,9 +6,12 @@
 // Configuration for your app
 // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js
 
-const { configure } = require('quasar/wrappers')
+import { defineConfig } from '#q-app'
+import { fileURLToPath } from 'node:url'
 
-module.exports = configure(function (/* ctx */) {
+const r = (p) => fileURLToPath(new URL(p, import.meta.url))
+
+export default defineConfig(function (/* ctx */) {
   return {
     eslint: {
       // fix: true,
@@ -42,13 +43,11 @@ module.exports = configure(function (/* ctx */) {
     extras: [
       // 'ionicons-v4',
       // 'mdi-v5',
-      'fontawesome-v6',
       // 'eva-icons',
       // 'themify',
       // 'line-awesome',
       // 'roboto-font-latin-ext', // this or either 'roboto-font', NEVER both!
 
-      'roboto-font', // optional, you are not bound to it
       'material-icons', // optional, you are not bound to it
     ],
 
@@ -59,10 +58,19 @@ module.exports = configure(function (/* ctx */) {
         node: 'node16'
       },
 
+      alias: {
+        src: r('./src'),
+        components: r('./src/components'),
+        layouts: r('./src/layouts'),
+        pages: r('./src/pages'),
+        stores: r('./src/stores'),
+        assets: r('./src/assets')
+      },
+
       vueRouterMode: 'hash', // available values: 'hash', 'history'
       // vueRouterBase,
       // vueDevtools,
-      // vueOptionsAPI: false,
+      vueOptionsAPI: true, // AiWorkflow.vue 使用 Options API
 
       // rebuildCache: true, // rebuilds Vite/linter/etc cache on startup
 

@@ -269,7 +269,7 @@ export default defineComponent({
         } else {
           throw new Error('Form submission failed')
         }
-      } catch (error) {
+      } catch {
         submitError.value = t('contact_form.error_message')
 
         $q.notify({

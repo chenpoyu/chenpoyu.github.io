@@ -7,7 +7,7 @@ function readStored () {
   try {
     const v = localStorage.getItem(STORAGE_KEY)
     return v === 'light' || v === 'dark' ? v : 'dark'
-  } catch (e) {
+  } catch {
     return 'dark'
   }
 }
@@ -20,7 +20,7 @@ function apply (t) {
   Dark.set(t === 'dark')
   try {
     localStorage.setItem(STORAGE_KEY, t)
-  } catch (e) {
+  } catch {
     // localStorage 不可用時忽略
   }
 }

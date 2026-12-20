@@ -344,7 +344,7 @@ export default defineComponent({
         // 先載入等寬字體，避免節點依 fallback 字體量測後被裁切
         await document.fonts.load('400 16px "JetBrains Mono"')
         await document.fonts.ready
-      } catch (e) {
+      } catch {
         // 字體載入失敗不阻擋渲染
       }
 
@@ -357,7 +357,6 @@ export default defineComponent({
         )
         renderedDiagrams.value = Object.fromEntries(results)
       } catch (error) {
-        // eslint-disable-next-line no-console
         console.error('Failed to render architecture diagrams', error)
       }
     }
