@@ -57,13 +57,13 @@ export const PAGES = [
     'zh-tw': {
       title: '技術顧問服務｜系統架構・關鍵開發・團隊培訓｜陳柏妤',
       description:
-        '提供系統架構設計與諮詢、關鍵程式開發、團隊管理與培訓。實際案例包含納智捷車聯網、康是美電商、統一集團會員 SSO 整合。',
+        '提供系統架構設計與諮詢、關鍵程式開發、團隊管理與培訓。實際案例包含車聯網平台、零售電商與多品牌會員 SSO 整合。',
       keywords: '技術顧問,系統架構諮詢,程式開發,團隊培訓,技術管理,車聯網,電商,SSO'
     },
     'en-us': {
       title: 'Technical Advisory | Architecture, Critical Delivery & Team Coaching | Poyu Chen',
       description:
-        'System architecture design and review, hands-on delivery for critical builds, and engineering team management and coaching. Case work includes Luxgen connected vehicles, Cosmed e-commerce and Uni-President group SSO.',
+        'System architecture design and review, hands-on delivery for critical builds, and engineering team management and coaching. Case work includes connected vehicles, retail e-commerce and multi-brand membership SSO.',
       keywords: 'technical advisory,architecture consulting,software delivery,team coaching,connected vehicles,e-commerce,SSO'
     }
   },

@@ -189,7 +189,7 @@ export default {
     title: 'Key Project Experience',
     subtitle: 'Deep involvement in large-scale system development and architecture design',
     luxgen: {
-      name: 'LUXGEN Vehicle Networking Platform',
+      name: 'Automaker Connected-Vehicle Platform',
       description: 'Designed and developed a large-scale IoV system integrating real-time vehicle data, user management, and cloud services, supporting tens of thousands of concurrent vehicle connections.',
       tags: 'IoV / IoT',
       highlights: [
@@ -211,7 +211,7 @@ export default {
       ]
     },
     nitori: {
-      name: 'NITORI E-commerce System',
+      name: 'Home Furnishing Retail E-commerce System',
       description: 'Large-scale retail e-commerce platform supporting high-traffic order processing and inventory management.',
       tags: 'E-commerce',
       highlights: [
@@ -233,7 +233,7 @@ export default {
       ]
     },
     seven: {
-      name: '7-ELEVEN Logistics Distribution System',
+      name: 'Convenience Store Logistics System',
       description: 'Large-scale convenience store logistics management system integrating orders, warehousing, and route optimization.',
       tags: 'Logistics',
       highlights: [
@@ -244,7 +244,7 @@ export default {
       ]
     },
     unimember: {
-      name: 'Uni-President Group Member Integration Platform',
+      name: 'Multi-brand Member Integration Platform',
       description: 'Cross-brand member system integration enabling single account access to multiple sub-brand services.',
       tags: 'Member System',
       highlights: [
@@ -256,21 +256,21 @@ export default {
     },
     government: {
       name: 'Government System Projects',
-      description: 'Government system development and maintenance for Ministry of National Defense, Highway Bureau, ensuring system stability and security compliance',
+      description: 'Government system development and maintenance for central government agencies, ensuring system stability and security compliance',
       tags: 'Government • Security • Document System',
       highlights: [
-        'MND Military-Civilian Network Document Exchange System',
-        'Highway Bureau Slope & Tunnel Management System',
+        'Document exchange system',
+        'Slope and tunnel management system for transport infrastructure',
         'Compliance with Government Security Standards',
         'Stable Operation & Continuous Maintenance'
       ]
     },
     military: {
       name: 'Military Information Systems',
-      description: 'Electronic signature form system for Information & Electronic Warfare Command, handling military internal document processes and permission management',
+      description: 'Electronic signature form system for a defense organization, handling internal document processes and permission management',
       tags: 'Military • E-Signature • Access Control',
       highlights: [
-        'I&EW Command E-Signature Form System',
+        'E-signature form system',
         'Multi-Level Permission Management',
         'Military Security Compliance',
         'Offline & Online Dual Mode Support'
@@ -324,7 +324,7 @@ export default {
         company: 'Yesee Enterprise Co., Ltd.',
         description: 'Responsible for Java system architecture development and maintenance, participated in core projects like vehicle networking and e-commerce',
         achievements: [
-          'Led Luxgen vehicle networking system architecture development',
+          'Led the architecture of an automaker connected-vehicle system',
           'Optimized system performance for high-concurrency scenarios',
           'Utilized Spring, Hibernate, MyBatis and other technologies',
           'Accumulated system architecture design and technology selection experience'
@@ -334,11 +334,11 @@ export default {
         year: 'Apr 2013 - Mar 2016',
         title: 'Technical Consultant (Java Engineer)',
         company: 'Hongyang Technology Co., Ltd.',
-        description: 'Staff augmentation dispatched to Acer for system development and maintenance',
+        description: 'Contract engineer placed with a large systems integrator for development and maintenance',
         achievements: [
-          'Participated in National Taxation Bureau local tax system reconstruction - land value increment tax services',
-          '55688 Life Butler system construction',
-          'Taiwan External Trade Development Council internal system maintenance',
+          'Rebuilt a local tax system (land value increment tax services)',
+          'Built a consumer lifestyle services platform',
+          'Maintained internal systems for a public-sector agency',
           'Used Java, Struts2, Spring, Oracle and other technologies'
         ]
       }

@@ -172,7 +172,7 @@ export default {
     title: 'Featured Projects',
     subtitle: 'Vehicle Network/IoT Systems • E-commerce Platforms • SSO Member Integration',
     luxgen: {
-      name: 'Luxgen Vehicle Networking Platform',
+      name: 'Automaker Connected-Vehicle Platform',
       description: 'High-concurrency vehicle networking system, processing millions of data points daily, providing real-time vehicle monitoring and remote control',
       tags: 'Vehicle Network • High Concurrency • Real-time Data',
       highlights: [
@@ -194,8 +194,8 @@ export default {
       ]
     },
     nitori: {
-      name: 'Nitori E-commerce Platform',
-      description: 'E-commerce system for Japanese home furnishing brand, integrating online and offline services',
+      name: 'Home Furnishing Retail E-commerce Platform',
+      description: 'E-commerce system for a home furnishing retailer, integrating online and offline services',
       tags: 'E-commerce • O2O • Payment Integration',
       highlights: [
         'Complete shopping cart and checkout flow',
@@ -205,7 +205,7 @@ export default {
       ]
     },
     charging: {
-      name: 'Luxgen EV Charging System',
+      name: 'EV Charging System',
       description: 'Electric vehicle charging station management platform with plug & charge, enterprise management, and charging map',
       tags: 'EV Charging • Electric Vehicle • Smart Charging',
       highlights: [
@@ -216,8 +216,8 @@ export default {
       ]
     },
     seven: {
-      name: 'Cosmed EC3.0',
-      description: 'Third-generation e-commerce platform for beauty and healthcare, fully upgraded shopping experience and membership services',
+      name: 'Beauty and Health E-commerce Platform',
+      description: 'Rebuilt e-commerce platform for beauty and healthcare, with an upgraded shopping experience and membership services',
       tags: 'E-commerce • Membership • O2O',
       highlights: [
         'Optimized shopping cart and checkout flow',
@@ -227,8 +227,8 @@ export default {
       ]
     },
     unimember: {
-      name: 'Uni-President Group Membership System',
-      description: 'Integrated membership system across multiple Uni-President brands, providing cross-brand points accumulation and redemption services',
+      name: 'Multi-brand Membership System',
+      description: 'Integrated membership system across the brands of a retail group, providing cross-brand points accumulation and redemption services',
       tags: 'Member Integration • SSO • Cross-Brand Service',
       highlights: [
         'Multi-brand member data integration',
@@ -239,21 +239,21 @@ export default {
     },
     government: {
       name: 'Government System Projects',
-      description: 'Government system development and maintenance for Ministry of National Defense, Highway Bureau, ensuring system stability and security compliance',
+      description: 'Government system development and maintenance for central government agencies, ensuring system stability and security compliance',
       tags: 'Government • Security • Document System',
       highlights: [
-        'MND Military-Civilian Network Document Exchange System',
-        'Highway Bureau Slope & Tunnel Management System',
+        'Document exchange system',
+        'Slope and tunnel management system for transport infrastructure',
         'Compliance with Government Security Standards',
         'Stable Operation & Continuous Maintenance'
       ]
     },
     military: {
       name: 'Military Information Systems',
-      description: 'Electronic signature form system for Information & Electronic Warfare Command, handling military internal document processes and permission management',
+      description: 'Electronic signature form system for a defense organization, handling internal document processes and permission management',
       tags: 'Military • E-Signature • Access Control',
       highlights: [
-        'I&EW Command E-Signature Form System',
+        'E-signature form system',
         'Multi-Level Permission Management',
         'Military Security Compliance',
         'Offline & Online Dual Mode Support'
@@ -306,7 +306,7 @@ export default {
         company: 'Yesee Enterprise Co., Ltd.',
         description: 'Responsible for Java system architecture development and maintenance, participated in core projects like vehicle networking and e-commerce',
         achievements: [
-          'Led Luxgen vehicle networking system architecture development',
+          'Led the architecture of an automaker connected-vehicle system',
           'Optimized system performance for high-concurrency scenarios',
           'Utilized Spring, Hibernate, MyBatis and other technologies',
           'Accumulated system architecture design and technology selection experience'
@@ -316,11 +316,11 @@ export default {
         year: 'Apr 2013 - Mar 2016',
         title: 'Technical Consultant (Java Engineer)',
         company: 'Hongyang Technology Co., Ltd.',
-        description: 'Staff augmentation dispatched to Acer for system development and maintenance',
+        description: 'Contract engineer placed with a large systems integrator for development and maintenance',
         achievements: [
-          'Participated in National Taxation Bureau local tax system reconstruction - land value increment tax services',
-          '55688 Life Butler system construction',
-          'Taiwan External Trade Development Council internal system maintenance',
+          'Rebuilt a local tax system (land value increment tax services)',
+          'Built a consumer lifestyle services platform',
+          'Maintained internal systems for a public-sector agency',
           'Used Java, Struts2, Spring, Oracle and other technologies'
         ]
       }

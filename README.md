@@ -165,7 +165,7 @@ chenpoyu.github.io/
 ### About Page (`src/pages/profile/Profile.vue`)
 - Detailed career timeline
 - Technical skills breakdown
-- Major project showcase (LUXGEN, NITORI, 7-ELEVEN, etc.)
+- Major project showcase (connected vehicles, e-commerce, logistics; clients anonymized)
 - Professional achievements
 - Core competencies
 
@@ -268,14 +268,14 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ### Key Project Experience
 
 **Vehicle Network / IoT Systems:**
-- Luxgen Connected Car Platform (High-concurrency real-time communication)
-- Luxgen EV Charging Station System (Plug & Charge, OCPI protocol)
+- Automaker Connected Car Platform (High-concurrency real-time communication)
+- EV Charging Station System (Plug & Charge, OCPI protocol)
 - CPC IoT Energy Management System
 - Tainan Smart Parking System (20K+ sensors)
 
 **E-commerce Platforms:**
-- Nitori E-commerce Platform (Japanese home furnishing brand)
-- Cosmed EC 3.0 Platform (Beauty & healthcare e-commerce)
+- Home Furnishing Retail E-commerce Platform
+- Beauty & Health E-commerce Platform (Beauty & healthcare e-commerce)
 
 **SSO & Member Integration:**
 - President Chain Store Group Member Integration System (Multi-brand SSO)

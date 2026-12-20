@@ -181,7 +181,7 @@ export default {
     title: '重點專案經歷',
     subtitle: '深度參與的大型系統開發與架構設計',
     luxgen: {
-      name: 'LUXGEN 車聯網平台',
+      name: '車廠車聯網平台',
       description: '設計並開發大型車聯網系統，整合車輛即時數據、用戶管理與雲端服務，支援數萬台車輛同時連線。',
       tags: '車聯網 / IoT',
       highlights: [
@@ -203,7 +203,7 @@ export default {
       ]
     },
     nitori: {
-      name: 'NITORI 宜得利電商系統',
+      name: '家居零售電商系統',
       description: '大型零售電商平台開發，支援高流量訂單處理與庫存管理系統。',
       tags: '電商',
       highlights: [
@@ -225,7 +225,7 @@ export default {
       ]
     },
     seven: {
-      name: '7-ELEVEN 物流配送系統',
+      name: '連鎖超商物流配送系統',
       description: '大型連鎖超商物流管理系統，整合訂單、倉儲與配送路徑優化。',
       tags: '物流',
       highlights: [
@@ -236,7 +236,7 @@ export default {
       ]
     },
     unimember: {
-      name: '統一集團會員整合平台',
+      name: '多品牌會員整合平台',
       description: '跨品牌會員系統整合，實現單一會員帳號串接多個子品牌服務。',
       tags: '會員系統',
       highlights: [
@@ -248,21 +248,21 @@ export default {
     },
     government: {
       name: '政府系統標案',
-      description: '承接國防部、高公局等政府單位系統開發與維運專案，確保系統穩定與資安合規',
+      description: '承接中央政府機關系統開發與維運專案，確保系統穩定與資安合規',
       tags: '政府標案 • 資安合規 • 公文系統',
       highlights: [
-        '國防部軍民網公文交換系統',
-        '高公局邊坡與隧道管理系統',
+        '公文交換系統',
+        '交通設施邊坡與隧道管理系統',
         '符合政府資安規範與稽核',
         '系統穩定運行與持續維護'
       ]
     },
     military: {
       name: '軍方資電系統',
-      description: '為資電指揮部開發電子簽核表單系統，處理軍方內部文件流程與權限管理',
+      description: '為國防單位開發電子簽核表單系統，處理內部文件流程與權限管理',
       tags: '軍方專案 • 電子簽核 • 權限控管',
       highlights: [
-        '資電指揮部電子簽核表單系統',
+        '電子簽核表單系統',
         '多層級權限管理機制',
         '符合軍方資安要求',
         '支援離線與線上雙模式運作'
@@ -316,7 +316,7 @@ export default {
         company: '越世實業股份有限公司',
         description: '負責 Java 系統架構開發與維護，參與車聯網、電商等核心專案',
         achievements: [
-          '負責納智捷車聯網系統架構開發',
+          '負責車廠車聯網系統架構開發',
           '優化系統效能，處理高併發場景',
           '使用 Spring、Hibernate、MyBatis 等技術',
           '累積系統架構設計與技術選型經驗'
@@ -326,11 +326,11 @@ export default {
         year: '2013/4 - 2016/3',
         title: '技術顧問 (Java 工程師)',
         company: '鴻揚科技有限公司',
-        description: '擔任外包人力派遣至宏碁 Acer，進行系統的開發與維護',
+        description: '擔任外包工程師派駐大型系統整合商，進行系統的開發與維護',
         achievements: [
-          '參與財稅局地方稅系統再造-土地增值稅務服務',
-          '55688生活大管家系統建置',
-          '外貿協會內部系統維運',
+          '參與地方稅務系統再造（土地增值稅服務）',
+          '生活服務平台系統建置',
+          '公部門機構內部系統維運',
           '使用 Java、Struts2、Spring、Oracle 等技術'
         ]
       }
