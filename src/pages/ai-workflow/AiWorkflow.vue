@@ -6,7 +6,6 @@
           <p class="section-eyebrow">{{ $t('aiWorkflowPage.hero.eyebrow') }}</p>
           <h1 class="page-head__title">{{ $t('aiWorkflowPage.hero.title') }}</h1>
           <p class="head__subtitle">{{ $t('aiWorkflowPage.hero.subtitle') }}</p>
-          <p class="head__text">{{ $t('aiWorkflowPage.hero.description') }}</p>
           <div class="head__actions">
             <button type="button" class="btn-primary" @click="scrollToSection('workflow')">{{ $t('aiWorkflowPage.hero.primaryCta') }}</button>
             <button type="button" class="btn-ghost" @click="scrollToSection('portfolio')">{{ $t('aiWorkflowPage.hero.secondaryCta') }}</button>
@@ -28,6 +27,7 @@
               </div>
             </li>
           </ul>
+          <p class="signals__note">{{ $t('aiWorkflowPage.hero.rolesNote') }}</p>
         </aside>
       </div>
     </section>
@@ -39,7 +39,7 @@
           <h2 class="section-title">{{ $t('aiWorkflowPage.states.title') }}</h2>
           <p class="section-subtitle">{{ $t('aiWorkflowPage.states.subtitle') }}</p>
         </div>
-        <BentoGrid :items="stateCells" :columns="2" data-reveal="up" />
+        <BentoGrid :items="stateCells" :columns="4" class="states" data-reveal="up" />
       </div>
     </section>
 
@@ -55,48 +55,6 @@
           <p class="coda__label">{{ $t('aiWorkflowPage.pipeline.codaLabel') }}</p>
           <p class="coda__text">{{ $t('aiWorkflowPage.pipeline.codaText') }}</p>
         </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head" data-reveal="up">
-          <p class="section-eyebrow">{{ $t('aiWorkflowPage.tracks.eyebrow') }}</p>
-          <h2 class="section-title">{{ $t('aiWorkflowPage.tracks.title') }}</h2>
-          <p class="section-subtitle">{{ $t('aiWorkflowPage.tracks.subtitle') }}</p>
-        </div>
-
-        <div class="tracks">
-          <article v-for="track in tracks" :key="track.title" class="track" data-reveal="up">
-            <p class="section-eyebrow">{{ track.eyebrow }}</p>
-            <h3 class="track__title">{{ track.title }}</h3>
-            <ul class="track__list">
-              <li v-for="(bullet, bi) in track.bullets" :key="bi">{{ bullet }}</li>
-            </ul>
-            <div class="track__closing">
-              <p class="track__closing-label">{{ $t('aiWorkflowPage.tracks.closingLabel') }}</p>
-              <p class="track__closing-text">{{ track.closing }}</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head" data-reveal="up">
-          <p class="section-eyebrow">{{ $t('aiWorkflowPage.lessons.eyebrow') }}</p>
-          <h2 class="section-title">{{ $t('aiWorkflowPage.lessons.title') }}</h2>
-          <p class="section-subtitle">{{ $t('aiWorkflowPage.lessons.subtitle') }}</p>
-        </div>
-        <BentoGrid :items="lessonCells" :columns="2" data-reveal="up">
-          <template #cell="{ item }">
-            <div class="lesson__fix">
-              <p class="lesson__fix-label">{{ $t('aiWorkflowPage.lessons.fixLabel') }}</p>
-              <p class="lesson__fix-text">{{ item.fix }}</p>
-            </div>
-          </template>
-        </BentoGrid>
       </div>
     </section>
 
@@ -150,15 +108,7 @@
             <p class="block-label">{{ $t('aiWorkflowPage.adoption.stepsLabel') }}</p>
             <VerticalStepper :steps="adoptionSteps" />
           </div>
-          <div class="standards" data-reveal="up">
-            <p class="block-label">{{ $t('aiWorkflowPage.adoption.standardsLabel') }}</p>
-            <ul class="standards__list">
-              <li v-for="(item, si) in adoptionStandards" :key="si">
-                <q-icon name="check_circle" size="20px" aria-hidden="true" />
-                <span>{{ item }}</span>
-              </li>
-            </ul>
-          </div>
+          <AdvisoryBookingCard class="adoption__booking" data-reveal="up" />
         </div>
       </div>
     </section>
@@ -194,8 +144,6 @@
             <dl class="project__facts">
               <dt>{{ $t('aiWorkflowPage.labels.aiRole') }}</dt>
               <dd>{{ item.aiRole }}</dd>
-              <dt>{{ $t('aiWorkflowPage.labels.impact') }}</dt>
-              <dd>{{ item.impact }}</dd>
             </dl>
 
             <div class="project__tags">
@@ -218,40 +166,6 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="tools" data-reveal="up">
-          <div class="tools__head">
-            <div>
-              <p class="section-eyebrow">{{ $t('aiWorkflowPage.tools.eyebrow') }}</p>
-              <h2 class="tools__title">{{ $t('aiWorkflowPage.tools.title') }}</h2>
-            </div>
-            <span class="tools__date">{{ $t('aiWorkflowPage.tools.asOf') }}</span>
-          </div>
-          <table class="tools__table">
-            <thead>
-              <tr>
-                <th scope="col">{{ $t('aiWorkflowPage.tools.roleLabel') }}</th>
-                <th scope="col">{{ $t('aiWorkflowPage.tools.toolLabel') }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="row in toolRows" :key="row.role">
-                <td>{{ row.role }}</td>
-                <td class="tools__name">{{ row.tools }}</td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="tools__note">{{ $t('aiWorkflowPage.tools.note') }}</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <AdvisoryBookingCard data-reveal="up" />
-      </div>
-    </section>
   </q-page>
 </template>
 
@@ -289,8 +203,7 @@ export default {
 
     stateCells() {
       return this.normalizeArray(this.$tm('aiWorkflowPage.states.items')).map((item) => ({
-        title: this.toText(item.title),
-        description: this.toText(item.description)
+        title: this.toText(item.title)
       }))
     },
 
@@ -300,22 +213,6 @@ export default {
         title: this.toText(step.title),
         summary: this.toText(step.summary),
         gate: step.gate === true ? gate : ''
-      }))
-    },
-
-    tracks() {
-      return this.normalizeArray(this.$tm('aiWorkflowPage.tracks.items')).map((track) => ({
-        eyebrow: this.toText(track.eyebrow),
-        title: this.toText(track.title),
-        bullets: this.normalizeArray(track.bullets).map((bullet) => this.toText(bullet)),
-        closing: this.toText(track.closing)
-      }))
-    },
-
-    lessonCells() {
-      return this.normalizeArray(this.$tm('aiWorkflowPage.lessons.items')).map((item) => ({
-        title: this.toText(item.problem),
-        fix: this.toText(item.fix)
       }))
     },
 
@@ -347,17 +244,6 @@ export default {
       }))
     },
 
-    adoptionStandards() {
-      return this.normalizeArray(this.$tm('aiWorkflowPage.adoption.standards')).map((item) => this.toText(item))
-    },
-
-    toolRows() {
-      return this.normalizeArray(this.$tm('aiWorkflowPage.tools.rows')).map((row) => ({
-        role: this.toText(row.role),
-        tools: this.toText(row.tools)
-      }))
-    },
-
     // 分類只當作卡片上的小標，作品放在同一個格線裡
     portfolioItems() {
       return Object.entries(this.normalizeObject(this.$tm('aiWorkflowPage.portfolio.groups'))).flatMap(([key, group]) =>
@@ -368,7 +254,6 @@ export default {
           title: this.toText(item.title),
           description: this.toText(item.description),
           aiRole: this.toText(item.aiRole),
-          impact: this.toText(item.impact),
           tags: this.normalizeArray(item.tags).map((tag) => String(tag)),
           image: this.toText(item.image),
           url: this.toText(item.url),
@@ -572,12 +457,6 @@ export default {
   color: var(--text-primary);
 }
 
-.head__text {
-  max-width: 640px;
-  margin: 0;
-  color: var(--text-secondary);
-}
-
 .head__actions {
   display: flex;
   flex-wrap: wrap;
@@ -627,6 +506,9 @@ export default {
 
 .signals__label { margin: 0; font-weight: 600; color: var(--text-primary); }
 .signals__caption { margin: 0; font-size: 14px; color: var(--text-secondary); }
+.signals__note { margin: var(--space-2) 0 0; font-size: 13px; color: var(--text-secondary); }
+
+.states :deep(.bento__title) { margin: 0; font-size: 18px; }
 
 .section-head { margin-bottom: var(--space-6); }
 .section-head .section-title { margin: var(--space-1) 0; }
@@ -644,49 +526,6 @@ export default {
 .coda__label { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-emerald); }
 .coda__text { margin-top: 4px; color: var(--text-primary); }
 
-.tracks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6);
-}
-
-.track {
-  padding: var(--space-4);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius);
-}
-
-.track__title { margin: var(--space-1) 0; font-size: 24px; }
-
-.track__closing {
-  margin-top: var(--space-4);
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--border-subtle);
-}
-
-.track__closing p { margin: 0; }
-.track__closing-label { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-gold); }
-.track__closing-text { margin-top: 4px; color: var(--text-secondary); }
-
-.track__list {
-  display: grid;
-  gap: var(--space-1);
-  margin: var(--space-2) 0 0;
-  padding-left: var(--space-3);
-  color: var(--text-secondary);
-}
-
-/* ---------- Lessons ---------- */
-.lesson__fix {
-  margin-top: var(--space-2);
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--border-subtle);
-}
-
-.lesson__fix p { margin: 0; }
-.lesson__fix-label { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-emerald); }
-.lesson__fix-text { margin-top: 4px; color: var(--text-secondary); }
 
 /* ---------- Cases ---------- */
 .cases {
@@ -781,81 +620,15 @@ export default {
 
 .adoption__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-6);
   align-items: start;
 }
 
-.standards {
-  padding: var(--space-4);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius);
+.adoption__booking {
+  position: sticky;
+  top: 96px;
 }
-
-.standards__list {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.standards__list li {
-  display: flex;
-  gap: var(--space-1);
-  align-items: flex-start;
-  color: var(--text-secondary);
-}
-
-.standards__list .q-icon { flex: none; margin-top: 2px; color: var(--brand-emerald); }
-
-/* ---------- Tools ---------- */
-.tools {
-  padding: var(--space-4);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius);
-}
-
-.tools__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-2);
-  margin-bottom: var(--space-3);
-}
-
-.tools__title { margin: var(--space-1) 0 0; font-size: 24px; }
-.tools__date { font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); }
-
-.tools__table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 15px;
-}
-
-.tools__table th,
-.tools__table td {
-  padding: var(--space-1) var(--space-2);
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.tools__table th {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-secondary);
-}
-
-.tools__table td { color: var(--text-secondary); }
-.tools__table .tools__name { font-weight: 600; color: var(--text-primary); }
-.tools__note { margin: var(--space-2) 0 0; font-size: 14px; color: var(--text-secondary); }
 
 /* ---------- Portfolio ---------- */
 
@@ -949,7 +722,6 @@ export default {
 
 @media (max-width: 1023px) {
   .head__grid,
-  .tracks,
   .cases,
   .adoption__grid { grid-template-columns: 1fr; gap: var(--space-4); }
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -959,12 +731,8 @@ export default {
   .page-head { padding-block: var(--space-6) var(--space-3); }
   .projects,
   .types { grid-template-columns: minmax(0, 1fr); }
-  .track,
-  .case,
-  .standards,
-  .tools { padding: var(--space-3); }
-  .tools__table th,
-  .tools__table td { padding-inline: var(--space-1); }
+  .case { padding: var(--space-3); }
+  .adoption__booking { position: static; }
   .head__actions .btn-primary,
   .head__actions .btn-ghost { width: 100%; }
 }

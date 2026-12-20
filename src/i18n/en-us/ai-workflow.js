@@ -5,14 +5,14 @@ export default {
       title: 'AI inside the engineering process, not just a code generator',
       subtitle:
         'AI takes part in every stage, from requirements and architecture to implementation, testing and production delivery. Each stage has a clear scope, permissions and acceptance criteria.',
-      description:
-        'I split the work across several AI tools: one designs and reviews, another implements and tests, and they check each other. No single AI designs, writes and signs off on its own work. Whether a requirement is right, which trade-off to take and whether something ships stay human decisions.',
       panelLabel: 'Core principle',
       panelTitle: 'AI can act on its own, inside clear boundaries',
       panelBody:
         'The goal is not to hold AI back. It is to focus human judgment where it matters: design direction, high-risk operations and final acceptance.',
       primaryCta: 'See the workflow',
       secondaryCta: 'See shipped work',
+      rolesNote:
+        'Tools shift with the task and usage limits (December 2026). The principle stays: design, implementation and review are never all done by the same AI.',
     },
     roles: [
       {
@@ -22,18 +22,18 @@ export default {
       },
       {
         value: 'Design AI',
-        label: 'Discusses and reviews',
-        caption: 'Options, specs and cross-review findings',
+        label: 'ChatGPT, Claude Opus',
+        caption: 'Options, SPEC / PLAN and cross-review',
       },
       {
         value: 'Coding agent',
-        label: 'Builds and tests',
+        label: 'Claude Code, Codex',
         caption: 'Implements the plan, runs tests, reports evidence',
       },
       {
         value: 'Toolchain',
-        label: 'Verifiable record',
-        caption: 'Git, tests, CI/CD, logs and deployments',
+        label: 'Git, CI/CD, tests',
+        caption: 'Every step leaves a verifiable record',
       },
     ],
     states: {
@@ -44,20 +44,15 @@ export default {
       items: [
         {
           title: 'Code complete ≠ release ready',
-          description: 'Scope of change, docs, configuration and open items still need checking.',
         },
         {
           title: 'Tests pass ≠ production works',
-          description: 'Passing locally and in CI only proves it holds under test conditions.',
         },
         {
           title: 'Build succeeds ≠ deployment succeeds',
-          description: 'Deployment also involves environments, permissions, backups and rollback.',
         },
         {
           title: 'Service running ≠ business working',
-          description:
-            'A running service does not mean the data, transactions and reports are right.',
         },
       ],
     },
@@ -110,65 +105,6 @@ export default {
         },
       ],
     },
-    tracks: {
-      eyebrow: 'Two Contexts',
-      title: 'New products and live systems need different approaches',
-      subtitle:
-        'With a new product the risk is doing too much at once. With a live system it is breaking what people already use.',
-      closingLabel: 'Key point',
-      items: [
-        {
-          eyebrow: 'New Product',
-          title: 'New product: define the scope first',
-          bullets: [
-            'Spend time on system boundaries, product positioning and future growth',
-            'Plan the MVP, later phases and release criteria separately',
-            'Design CI/CD, permissions, deployment and operations from day one',
-          ],
-          closing:
-            'The biggest risk is building too much at once. Decide what to do now, what to defer and what not to build at all.',
-        },
-        {
-          eyebrow: 'Live System',
-          title: 'Live system: understand before changing',
-          bullets: [
-            'Map the existing code, data, dependencies and production constraints instead of asking AI to rewrite everything',
-            'Prioritize backward compatibility, data consistency, cutover strategy and rollback',
-            'Make AI separate pre-existing problems from regressions introduced by this change',
-            'Investigate production read-only first, then decide whether to change anything',
-          ],
-          closing:
-            'For a system real customers depend on, passing local tests is not a successful release.',
-        },
-      ],
-    },
-    lessons: {
-      eyebrow: 'Lessons',
-      title: 'This process came from real problems',
-      subtitle:
-        'Each card shows a situation I actually ran into, and how the process changed afterwards.',
-      fixLabel: 'What changed',
-      items: [
-        {
-          problem: 'AI started changing code while we were still discussing',
-          fix: 'Discussion, spec, plan and implementation became separate stages with human gates; before approval the AI only analyzes and writes documents.',
-        },
-        {
-          problem: 'AI reported "done" while tests were failing or blocked',
-          fix: 'Every item is marked PASS / FAIL / BLOCKED instead of a completion percentage, and offline fixes are tracked separately from live verification.',
-        },
-        {
-          problem:
-            'Conclusions drawn without evidence, such as blaming slow disks for a stuck CI runner',
-          fix: 'Collect raw data read-only first, write a root-cause analysis, then decide whether to change the environment.',
-        },
-        {
-          problem:
-            'Technically possible but wrong for the product, such as using an external API for 24/7 real-time recognition',
-          fix: 'Beyond whether the demo works, weigh operating hours, latency, external dependencies and long-term cost.',
-        },
-      ],
-    },
     cases: {
       eyebrow: 'Evidence',
       title: 'Engineering evidence, not productivity slogans',
@@ -180,9 +116,8 @@ export default {
           title: 'This website redesign',
           status: 'Live',
           bullets: [
-            'Started from a SPEC and PLAN, built in 7 phases; after each phase a different model reviewed the work before fixes',
-            'Reviews caught real issues: invisible headings in light mode, a mobile menu trapped by the header, clipped diagram labels, a booking form scrolled off screen and SEO tags that were never shipped',
-            'Upgraded every dependency to its latest version and moved to per-page URLs with static SEO tags',
+            'Built in 7 phases, each reviewed independently by a different model',
+            'Reviews caught real issues such as invisible headings in light mode and SEO tags that never shipped',
           ],
           stats: [
             {
@@ -200,9 +135,8 @@ export default {
           title: 'Cloud + edge IoT platform',
           status: 'MVP in progress',
           bullets: [
-            'Designed requirements, cloud/edge responsibilities, CI/CD and SIT/UAT environments together',
-            'Automatic deployment to SIT, human approval for UAT, plus code quality checks',
-            'When CI got stuck, evidence was gathered read-only and a root-cause analysis written before touching the environment',
+            'Requirements, cloud/edge responsibilities, CI/CD and SIT/UAT environments designed together',
+            'Automatic deployment to SIT, human approval for UAT',
           ],
           stats: [
             {
@@ -216,9 +150,8 @@ export default {
           title: 'IoT system modernization and cutover',
           status: 'Phase 1 live',
           bullets: [
-            'Mapped the existing system, database, MQTT, edge software and differences between customer sites',
-            'Cut over in batches instead of running two systems long term; delayed the release when data import showed problems',
-            'With no vehicles on site to test, checked services, cameras and logs first, then waited for real events to verify business behavior',
+            'Mapped the existing system and site differences first, then cut over in batches',
+            'Delayed the release when data import showed problems instead of forcing the date',
           ],
           stats: [
             {
@@ -279,43 +212,6 @@ export default {
           description: 'Expand through real cases, tracking quality, cost and delivery speed.',
         },
       ],
-      standardsLabel: 'Engineering standards I care about',
-      standards: [
-        'AI-written code still goes through tests, review and CI gates',
-        'Least privilege, no secrets pasted into chats, read-only first in production',
-        'Match the model to the task to control tokens and cost',
-        'Adoption should not become extra administrative overhead',
-      ],
-    },
-    tools: {
-      eyebrow: 'Current Stack',
-      title: 'Tools I use today',
-      asOf: 'December 2026',
-      roleLabel: 'Role',
-      toolLabel: 'Tools',
-      note: 'This shifts with the task and usage limits. The principle stays: design, implementation and review are never all done by the same AI.',
-      rows: [
-        {
-          role: 'Requirements, option analysis, result review',
-          tools: 'ChatGPT',
-        },
-        {
-          role: 'Architecture, SPEC / PLAN',
-          tools: 'Claude Opus',
-        },
-        {
-          role: 'Implementation and testing',
-          tools: 'Claude Code (Sonnet), Codex',
-        },
-        {
-          role: 'Independent review',
-          tools: 'Codex, a second Claude model',
-        },
-        {
-          role: 'Phased development framework',
-          tools: 'Superpowers, Skills',
-        },
-      ],
     },
     portfolio: {
       eyebrow: 'Shipped Work',
@@ -332,8 +228,6 @@ export default {
                 'A suite of 9 interactive learning games for young children, including color matching, animal cards, number balloons, and achievement mechanics.',
               aiRole:
                 'AI helped break down rules, expand level copy, explore voice interaction ideas, and widen UI directions, then the flow, pacing, and guidance were pulled back into one learning experience.',
-              impact:
-                'A few isolated game ideas became a more complete educational product with clearer progression and repeatable use.',
               tags: ['React 19', 'Vite', 'Canvas', 'Web Audio API', 'Web Speech API'],
               image: 'https://chenpoyu.github.io/games-kids-playground/og-image.png',
               url: 'https://chenpoyu.github.io/games-kids-playground/',
@@ -345,8 +239,6 @@ export default {
                 'A cognitive training platform for older adults featuring 16 games, voice support, and accessibility-conscious interaction patterns.',
               aiRole:
                 'AI helped expand game directions, prompt language, and draft copy, then readability, pacing, and accessibility were tuned back around senior users.',
-              impact:
-                'The project could move faster without sacrificing usability in a space where interaction burden matters a lot.',
               tags: ['React 19', 'Vite', 'SCSS', 'Web Speech API', 'Web Audio API', 'WCAG 2.1 AA'],
               image: 'https://chenpoyu.github.io/games-sliver-vibe/og-banner.svg',
               url: 'https://chenpoyu.github.io/games-sliver-vibe/',
@@ -363,8 +255,6 @@ export default {
                 'An interactive lucky draw experience blending numerology, temple fair aesthetics, card flipping, and animated visual atmosphere.',
               aiRole:
                 'AI helped explore narrative tone, draw copy, and visual mood directions quickly, then the ritual feel, pacing, and interaction flow were aligned by hand.',
-              impact:
-                'The result became a more memorable themed experience instead of a standard lucky draw page.',
               tags: ['React 19', 'Vite', 'Framer Motion', 'SASS'],
               image: 'https://chenpoyu.github.io/games-lottery/og-image.png',
               url: 'https://chenpoyu.github.io/games-lottery/',
@@ -376,8 +266,6 @@ export default {
                 'A browser remake of a classic tank game with keyboard and touch controls, AI enemies, levels, and 8-bit feedback.',
               aiRole:
                 'AI helped with level rhythm ideation, control hints, and technical direction, then collisions, responsiveness, controls, and game feel were handled directly.',
-              impact:
-                'It moved from concept to replayable browser game faster without giving up the parts that make it feel right.',
               tags: ['React 19', 'Vite', 'Canvas', 'Web Audio API', 'RWD'],
               image: 'https://chenpoyu.github.io/games-tank-battle/og-image.png',
               url: 'https://chenpoyu.github.io/games-tank-battle/',
@@ -394,7 +282,6 @@ export default {
                 'My personal site built with Quasar + Vue 3: bilingual, light and dark themes, per-page URLs and SEO.',
               aiRole:
                 'Started from a SPEC and PLAN; a coding agent built it in 7 phases, each reviewed independently by a different model, with 80 automated check combinations as the gate.',
-              impact: 'More than a resume page: the site itself demonstrates the workflow.',
               tags: ['Vue 3', 'Quasar', 'i18n', 'SEO', 'Playwright'],
               image: 'https://chenpoyu.github.io/images/og-site.png',
               url: '/',
@@ -412,7 +299,6 @@ export default {
     },
     labels: {
       aiRole: 'How AI was used',
-      impact: 'Delivery value',
     },
     status: {
       live: 'Live',
