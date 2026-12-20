@@ -125,52 +125,27 @@ quasar build -m capacitor -T android
 
 ```
 chenpoyu.github.io/
-├── public/              # Static assets
-│   ├── icons/          # App icons and favicons
-│   ├── robots.txt      # Search engine crawler rules
-│   └── sitemap.xml     # Site structure for SEO
+├── public/              # Static assets (favicon, share images, robots.txt)
+├── scripts/
+│   └── prerender.js    # After build: static HTML per page, 404.html and sitemap.xml
 ├── src/
-│   ├── assets/         # Images, fonts, and other assets
-│   ├── boot/           # Boot files (app initialization)
-│   │   ├── axios.js    # Axios configuration
-│   │   └── i18n.js     # Internationalization setup
-│   ├── components/     # Reusable Vue components
-│   │   ├── AjaxBar.vue
-│   │   └── Language.vue
-│   ├── css/            # Global styles
-│   │   ├── app.scss    # Main stylesheet
-│   │   └── quasar.variables.scss
-│   ├── i18n/           # Translation files
-│   │   ├── index.js
-│   │   ├── en-us/      # English translations
-│   │   └── zh-tw/      # Traditional Chinese translations
-│   ├── layouts/        # Page layouts
-│   │   ├── Header.vue
-│   │   └── MainLayout.vue
-│   ├── pages/          # Page components
-│   │   ├── Home.vue    # Landing page
-│   │   ├── TechArchitecture.vue  # Technical experience showcase
-│   │   ├── Error404.vue
-│   │   ├── portfolio/  # Portfolio page
-│   │   │   └── Portfolio.vue
-│   │   ├── profile/    # About/profile page
-│   │   │   ├── Index.vue
-│   │   │   └── Profile.vue
-│   │   └── work/       # Services page
-│   │       ├── Index.vue
-│   │       └── Services.vue
-│   ├── router/         # Vue Router configuration
-│   │   ├── index.js
-│   │   └── routes.js
-│   ├── stores/         # Pinia stores (state management)
-│   │   ├── index.js
-│   │   ├── params.js   # Global parameters
-│   │   └── store-flag.d.ts
-│   ├── utils/          # Utility functions
-│   │   └── structuredData.js  # SEO structured data
-│   ├── App.vue         # Root component
-│   └── index.template.html
-├── index.html          # Entry HTML file
+│   ├── assets/         # Images
+│   ├── boot/           # Boot files (i18n, theme)
+│   ├── components/     # Shared components
+│   │   ├── ContactForm.vue
+│   │   ├── CounterAnimation.vue
+│   │   └── ui/         # Layout components (BentoGrid, StatsMatrix, VerticalStepper…)
+│   ├── composables/    # useTheme, useLocalePath
+│   ├── css/            # Design tokens and global styles
+│   ├── i18n/           # Translations (zh-tw, en-us)
+│   ├── layouts/        # Header, MainLayout
+│   ├── pages/          # Home, Profile, Services, Architecture, AI Workflow, 404
+│   ├── router/         # Routes (Chinese at /, English under /en/)
+│   ├── seo/            # Per-page title, description, share image, hreflang (runtime + build)
+│   ├── stores/         # Pinia (navigation menu)
+│   ├── utils/          # Structured data, scroll reveal
+│   └── App.vue
+├── index.html          # Entry HTML
 ├── jsconfig.json       # JavaScript/TypeScript config
 ├── package.json        # Project dependencies
 ├── quasar.config.js    # Quasar framework configuration

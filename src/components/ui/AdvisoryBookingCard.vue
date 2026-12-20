@@ -26,9 +26,10 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { localePath } from 'src/seo/pages.js'
 import { useRoute, useRouter } from 'vue-router'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const router = useRouter()
 const route = useRoute()
 
@@ -60,7 +61,7 @@ const book = () => {
     window.dispatchEvent(new CustomEvent('poyu:prefill-contact', { detail: { scopes: labels } }))
     form.scrollIntoView({ behavior: 'smooth', block: 'center' })
   } else {
-    router.push({ path: '/work', hash: '#contact-form', query: labels.length ? { scope: labels.join('|') } : {} })
+    router.push({ path: localePath('/work', locale.value), hash: '#contact-form', query: labels.length ? { scope: labels.join('|') } : {} })
   }
 }
 </script>

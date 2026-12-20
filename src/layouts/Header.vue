@@ -30,13 +30,13 @@
           :key="menu.title"
           class="hdr__link"
           :class="{ 'hdr__link--active': isActive(menu) }"
-          :href="menu.to"
+          :href="menuHref(menu)"
           @click.prevent="to(menu.to, menu.open)"
         >{{ $t(menu.title) }}</a>
       </nav>
 
       <div class="hdr__right">
-        <a class="hdr__contact" href="#/work#contact" @click.prevent="goContact">{{ $t('header.contact') }}</a>
+        <a class="hdr__contact" :href="$lp('/work') + '#contact'" @click.prevent="goContact">{{ $t('header.contact') }}</a>
 
         <div class="hdr__lang" role="group" :aria-label="$t('header.language')">
           <button
@@ -92,13 +92,13 @@
           :key="menu.title"
           class="hdr-drawer__link"
           :class="{ 'hdr-drawer__link--active': isActive(menu) }"
-          :href="menu.to"
+          :href="menuHref(menu)"
           @click.prevent="navigateFromDrawer(menu.to, menu.open)"
         >
           <q-icon :name="menu.icon" size="20px" />
           <span>{{ $t(menu.title) }}</span>
         </a>
-        <a class="hdr-drawer__link" href="#/work#contact" @click.prevent="goContact">
+        <a class="hdr-drawer__link" :href="$lp('/work') + '#contact'" @click.prevent="goContact">
           <q-icon name="mail" size="20px" />
           <span>{{ $t('header.contact') }}</span>
         </a>
@@ -134,6 +134,8 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useParamsStore } from 'stores/params'
 import { useTheme } from 'src/composables/useTheme'
+import { useLocalePath } from 'src/composables/useLocalePath'
+import { localePath, splitLocale } from 'src/seo/pages.js'
 
 export default {
   name: 'AppHeader',
@@ -143,6 +145,7 @@ export default {
     const paramsStore = useParamsStore()
     const { locale } = useI18n()
     const { isDark, toggleTheme } = useTheme()
+    const lp = useLocalePath()
 
     const leftDrawerOpen = ref(false)
     const isScrolled = ref(false)
@@ -163,11 +166,17 @@ export default {
 
     const isActive = (menu) => {
       if (menu.to.startsWith('http')) return false
-      return menu.to === '/' ? route.path === '/' : route.path.startsWith(menu.to)
+      const { path } = splitLocale(route.path)
+      return menu.to === '/' ? path === '/' : path.startsWith(menu.to)
     }
 
+    const menuHref = (menu) => (menu.to.startsWith('http') ? menu.to : lp(menu.to))
+
+    // 切換語言就是換到另一個語系的同一頁，保留 query 與 hash
     const setLocale = (value) => {
-      locale.value = value
+      if (value === locale.value) return
+      const { path } = splitLocale(route.path)
+      router.push({ path: localePath(path, value), query: route.query, hash: route.hash })
     }
 
     const to = (link, open) => {
@@ -178,7 +187,7 @@ export default {
           window.open(link, open)
         }
       } else {
-        router.push(link)
+        router.push(lp(link))
       }
     }
 
@@ -189,7 +198,7 @@ export default {
 
     const goContact = () => {
       leftDrawerOpen.value = false
-      router.push({ path: '/work', hash: '#contact' })
+      router.push({ path: lp('/work'), hash: '#contact' })
     }
 
     return {
@@ -198,6 +207,7 @@ export default {
       leftDrawerOpen,
       locale,
       menus,
+      menuHref,
       isActive,
       navigateFromDrawer,
       goContact,

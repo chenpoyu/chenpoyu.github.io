@@ -155,7 +155,7 @@ export default defineComponent({
   },
 
   setup(props) {
-    const { t } = useI18n()
+    const { t, locale } = useI18n()
     const $q = useQuasar()
     const route = useRoute()
     const formRef = ref(null)
@@ -187,7 +187,7 @@ export default defineComponent({
       const prefix = t('advisory.prefixLabel')
       // 切換語言後再次預約，兩種語系的舊行都要清掉
       const prefixes = ['zh-tw', 'en-us'].map((loc) => t('advisory.prefixLabel', {}, { locale: loc }))
-      const line = `${prefix}${scopes.join('、')}`
+      const line = `${prefix}${scopes.join(locale.value === 'en-us' ? ', ' : '、')}`
       // 重複預約時取代舊的「諮詢範圍」行，而不是一直疊加
       const rest = (formData.value.message || '')
         .split('\n')

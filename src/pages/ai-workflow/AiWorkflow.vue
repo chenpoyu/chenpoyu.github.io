@@ -178,6 +178,7 @@
 
 <script>
 import { createRevealObserver } from 'src/utils/revealOnScroll'
+import { absoluteUrl } from 'src/seo/pages.js'
 import BentoGrid from 'components/ui/BentoGrid.vue'
 import VerticalStepper from 'components/ui/VerticalStepper.vue'
 import NodePipeline from 'components/ui/NodePipeline.vue'
@@ -365,13 +366,14 @@ export default {
 
     injectStructuredData() {
       this.removeStructuredData()
+      const pageUrl = absoluteUrl('/ai-workflow', this.getCurrentLocale())
 
       const workflowSchema = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: this.$t('aiWorkflowPage.seo.collectionName'),
         description: this.$t('aiWorkflowPage.seo.description'),
-        url: 'https://chenpoyu.github.io/#/ai-workflow',
+        url: pageUrl,
         image: 'https://chenpoyu.github.io/images/portfolio/og-portfolio.png',
         author: {
           '@type': 'Person',
@@ -385,7 +387,7 @@ export default {
             '@type': 'ListItem',
             position: index + 1,
             name: item.title,
-            url: item.url || 'https://chenpoyu.github.io/#/ai-workflow'
+            url: item.url || pageUrl
           }))
         },
         breadcrumb: {
@@ -395,13 +397,13 @@ export default {
               '@type': 'ListItem',
               position: 1,
               name: 'Home',
-              item: 'https://chenpoyu.github.io/'
+              item: absoluteUrl('/', this.getCurrentLocale())
             },
             {
               '@type': 'ListItem',
               position: 2,
               name: this.$t('aiWorkflowPage.seo.breadcrumbName'),
-              item: 'https://chenpoyu.github.io/#/ai-workflow'
+              item: pageUrl
             }
           ]
         },

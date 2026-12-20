@@ -36,7 +36,7 @@
 
         <div class="hero__actions">
           <button type="button" class="btn-primary" @click="scrollToContact">{{ $t('hero.cta_primary') }}</button>
-          <router-link to="/profile" class="btn-ghost">{{ $t('hero.cta_secondary') }}</router-link>
+          <router-link :to="$lp('/profile')" class="btn-ghost">{{ $t('hero.cta_secondary') }}</router-link>
         </div>
       </div>
     </section>
@@ -90,7 +90,7 @@
         </div>
         <BentoGrid :items="pathwayItems" data-reveal="up">
           <template #cell="{ item }">
-            <router-link :to="item.to" class="pathway-link">{{ item.button }} <span aria-hidden="true">→</span></router-link>
+            <router-link :to="$lp(item.to)" class="pathway-link">{{ item.button }} <span aria-hidden="true">→</span></router-link>
           </template>
         </BentoGrid>
       </div>

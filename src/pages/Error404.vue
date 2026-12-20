@@ -3,7 +3,7 @@
     <div class="e404__inner">
       <div class="e404__code">404</div>
       <p class="e404__text">{{ $t('error404.title') }}</p>
-      <router-link to="/" class="btn-ghost">{{ $t('error404.home') }}</router-link>
+      <router-link :to="$lp('/')" class="btn-ghost">{{ $t('error404.home') }}</router-link>
     </div>
   </div>
 </template>

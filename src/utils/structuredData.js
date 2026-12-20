@@ -6,9 +6,13 @@ export const personSchema = {
   '@type': 'Person',
   name: 'Poyu Chen',
   alternateName: '陳柏妤',
-  jobTitle: 'Senior Full-Stack Architect / Technical Team Leader',
-  description: '13+ years of development experience, specializing in Vehicle Networking/IoT, E-commerce Platforms, and SSO architecture',
-  email: 'chenpoyu1123@gmail.com',
+  jobTitle: 'R&D Manager',
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Keywin',
+    alternateName: '奇雲國際股份有限公司'
+  },
+  description: 'R&D Manager and technical advisor with 13+ years in software engineering and technical leadership, specializing in IoT and connected-vehicle systems, SSO membership platforms and high-traffic e-commerce architecture',
   url: 'https://chenpoyu.github.io/',
   sameAs: [
     'https://github.com/chenpoyu',
@@ -28,7 +32,9 @@ export const personSchema = {
     'Vehicle Networking',
     'E-commerce',
     'SSO',
-    'Team Leadership'
+    'Team Leadership',
+    'R&D Management',
+    'AI-assisted Development'
   ],
   alumniOf: {
     '@type': 'EducationalOrganization',
@@ -53,8 +59,10 @@ export const professionalServiceSchema = {
     'Technical Consulting',
     'Team Management',
     'IoT Solutions',
-    'E-commerce Development'
-  ]
+    'E-commerce Development',
+    'AI Development Workflow'
+  ],
+  url: 'https://chenpoyu.github.io/work'
 }
 
 export const websiteSchema = {
@@ -63,12 +71,12 @@ export const websiteSchema = {
   name: 'Poyu Chen',
   alternateName: '陳柏妤',
   url: 'https://chenpoyu.github.io/',
-  description: 'AI-driven full-stack architect sharing engineering workflow, system design, and shipped product work',
+  description: 'Poyu Chen (陳柏妤): R&D Manager and technical advisor sharing systems architecture case studies, consulting services and an AI-assisted development workflow',
   author: {
     '@type': 'Person',
     name: 'Poyu Chen'
   },
-  inLanguage: ['zh-TW', 'en-US']
+  inLanguage: ['zh-TW', 'en']
 }
 
 export const breadcrumbSchema = (items) => ({

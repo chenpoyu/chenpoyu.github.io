@@ -126,52 +126,27 @@ quasar build -m capacitor -T android
 
 ```
 chenpoyu.github.io/
-├── public/              # 靜態資源
-│   ├── icons/          # 應用程式圖示與 favicon
-│   ├── robots.txt      # 搜尋引擎爬蟲規則
-│   └── sitemap.xml     # 網站結構（SEO）
+├── public/              # 靜態資源（favicon、分享圖、robots.txt）
+├── scripts/
+│   └── prerender.js    # 打包後替每頁產生靜態 HTML、404.html 與 sitemap.xml
 ├── src/
-│   ├── assets/         # 圖片、字型等資源
-│   ├── boot/           # 啟動檔案 (應用程式初始化)
-│   │   ├── axios.js    # Axios 設定
-│   │   └── i18n.js     # 國際化設定
-│   ├── components/     # 可重用的 Vue 元件
-│   │   ├── AjaxBar.vue
-│   │   └── Language.vue
-│   ├── css/            # 全域樣式
-│   │   ├── app.scss    # 主樣式表
-│   │   └── quasar.variables.scss
-│   ├── i18n/           # 翻譯檔案
-│   │   ├── index.js
-│   │   ├── en-us/      # 英文翻譯
-│   │   └── zh-tw/      # 繁體中文翻譯
-│   ├── layouts/        # 頁面佈局
-│   │   ├── Header.vue
-│   │   └── MainLayout.vue
-│   ├── pages/          # 頁面元件
-│   │   ├── Home.vue    # 首頁
-│   │   ├── TechArchitecture.vue  # 技術經驗
-│   │   ├── Error404.vue
-│   │   ├── portfolio/  # 作品集頁面
-│   │   │   └── Portfolio.vue
-│   │   ├── profile/    # 關於我頁面
-│   │   │   ├── Index.vue
-│   │   │   └── Profile.vue
-│   │   └── work/       # 服務項目頁面
-│   │       ├── Index.vue
-│   │       └── Services.vue
-│   ├── router/         # Vue Router 設定
-│   │   ├── index.js
-│   │   └── routes.js
-│   ├── stores/         # Pinia stores (狀態管理)
-│   │   ├── index.js
-│   │   ├── params.js    # 全域參數
-│   │   └── store-flag.d.ts
-│   ├── utils/          # 工具函式
-│   │   └── structuredData.js  # SEO 結構化資料
-│   ├── App.vue         # 根元件
-│   └── index.template.html
-├── index.html          # 入口 HTML 檔案
+│   ├── assets/         # 圖片
+│   ├── boot/           # 啟動檔案（i18n、主題）
+│   ├── components/     # 共用元件
+│   │   ├── ContactForm.vue
+│   │   ├── CounterAnimation.vue
+│   │   └── ui/         # 版面元件（BentoGrid、StatsMatrix、VerticalStepper…）
+│   ├── composables/    # useTheme、useLocalePath
+│   ├── css/            # 設計 token 與全域樣式
+│   ├── i18n/           # 翻譯檔（zh-tw、en-us）
+│   ├── layouts/        # Header、MainLayout
+│   ├── pages/          # 首頁、關於我、服務項目、架構案例、AI 開發工作流、404
+│   ├── router/         # 路由（中文在 /，英文在 /en/）
+│   ├── seo/            # 每頁標題、描述、分享圖與 hreflang（執行時與打包時共用）
+│   ├── stores/         # Pinia（導覽選單）
+│   ├── utils/          # 結構化資料、捲動動畫
+│   └── App.vue
+├── index.html          # 入口 HTML
 ├── jsconfig.json       # JavaScript/TypeScript 設定
 ├── package.json        # 專案相依性
 ├── quasar.config.js    # Quasar 框架設定

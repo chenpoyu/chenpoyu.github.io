@@ -67,7 +67,7 @@ export default defineConfig(function (/* ctx */) {
         assets: r('./src/assets')
       },
 
-      vueRouterMode: 'hash', // available values: 'hash', 'history'
+      vueRouterMode: 'history', // 每頁獨立網址，利於搜尋引擎收錄
       // vueRouterBase,
       // vueDevtools,
       vueOptionsAPI: true, // AiWorkflow.vue 使用 Options API

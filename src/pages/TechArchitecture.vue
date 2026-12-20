@@ -14,8 +14,8 @@
           <p class="head__text">{{ $t('techarch.hero.description') }}</p>
           <p class="head__note">{{ $t('techarch.hero.note') }}</p>
           <div class="head__actions">
-            <router-link to="/work" class="btn-primary">{{ $t('techarch.hero.primaryCta') }}</router-link>
-            <router-link to="/ai-workflow" class="btn-ghost">{{ $t('techarch.hero.secondaryCta') }}</router-link>
+            <router-link :to="$lp('/work')" class="btn-primary">{{ $t('techarch.hero.primaryCta') }}</router-link>
+            <router-link :to="$lp('/ai-workflow')" class="btn-ghost">{{ $t('techarch.hero.secondaryCta') }}</router-link>
           </div>
         </div>
 
@@ -170,7 +170,7 @@
           <p class="section-subtitle">{{ $t('techarch.closing.description') }}</p>
         </div>
         <div class="closing__actions">
-          <router-link to="/work" class="btn-primary">{{ $t('techarch.closing.primaryCta') }}</router-link>
+          <router-link :to="$lp('/work')" class="btn-primary">{{ $t('techarch.closing.primaryCta') }}</router-link>
           <button type="button" class="btn-ghost" @click="sendEmail">{{ $t('techarch.closing.secondaryCta') }}</button>
         </div>
       </div>
