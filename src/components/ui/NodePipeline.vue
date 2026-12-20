@@ -4,11 +4,24 @@
       v-for="(node, i) in nodes"
       :key="i"
       class="pipeline__node"
-      :class="{ 'pipeline__node--row-end': (i + 1) % cols === 0, 'pipeline__node--gate': node.gate }"
+      :class="{ 'pipeline__node--row-end': (i + 1) % cols === 0, 'pipeline__node--gate': node.gate, 'is-open': openIndex === i }"
     >
       <span class="pipeline__index">{{ String(i + 1).padStart(2, '0') }}</span>
       <h3 class="pipeline__title">{{ node.title }}</h3>
-      <p v-if="node.summary" class="pipeline__summary">{{ node.summary }}</p>
+      <!-- 手機版：只顯示步驟名稱，點開才看說明 -->
+      <button
+        v-if="node.summary"
+        type="button"
+        class="pipeline__toggle"
+        :aria-expanded="openIndex === i"
+        :aria-controls="`${uid}-summary-${i}`"
+        @click="toggle(i)"
+      >
+        <span class="pipeline__index">{{ String(i + 1).padStart(2, '0') }}</span>
+        <span class="pipeline__toggle-title">{{ node.title }}</span>
+        <q-icon name="expand_more" size="20px" class="pipeline__chevron" aria-hidden="true" />
+      </button>
+      <p v-if="node.summary" :id="`${uid}-summary-${i}`" class="pipeline__summary">{{ node.summary }}</p>
       <p v-if="node.gate" class="pipeline__gate">
         <q-icon name="verified_user" size="16px" aria-hidden="true" />
         <span>{{ node.gate }}</span>
@@ -25,7 +38,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, useId } from 'vue'
 
 const props = defineProps({
   // [{ title, summary?, gate?: string（人工關卡說明）, meta?: [{ label, value }] }]（文字已翻譯）
@@ -38,6 +51,12 @@ const cols = computed(() => {
   if (n <= 4) return n
   return n % 4 === 0 || n % 4 === 3 ? 4 : 3
 })
+
+const uid = useId()
+const openIndex = ref(-1)
+const toggle = (i) => {
+  openIndex.value = openIndex.value === i ? -1 : i
+}
 </script>
 
 <style scoped>
@@ -93,6 +112,12 @@ const cols = computed(() => {
   font-size: 18px;
   line-height: 1.3;
   color: var(--text-primary);
+}
+
+.pipeline__toggle {
+  display: none;
+  background: none;
+  border: 0;
 }
 
 .pipeline__summary {
@@ -157,13 +182,66 @@ const cols = computed(() => {
 @media (max-width: 767px) {
   .pipeline {
     grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .pipeline__node {
+    padding: 0;
+  }
+
+  .pipeline__node > .pipeline__index,
+  .pipeline__title {
+    display: none;
+  }
+
+  .pipeline__toggle {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    width: 100%;
+    min-height: 56px;
+    padding: var(--space-1) var(--space-2);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    color: var(--text-primary);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .pipeline__toggle-title {
+    flex: 1;
+  }
+
+  .pipeline__chevron {
+    color: var(--text-secondary);
+    transition: transform 0.2s ease;
+  }
+
+  .is-open .pipeline__chevron {
+    transform: rotate(180deg);
+  }
+
+  .pipeline__summary {
+    display: none;
+    padding: 0 var(--space-2) var(--space-2);
+  }
+
+  .is-open .pipeline__summary {
+    display: block;
+  }
+
+  .pipeline__gate {
+    margin: 0 var(--space-2) var(--space-2);
   }
 
   .pipeline__arrow {
     top: 100%;
     left: 24px;
     width: 1px;
-    height: var(--space-4);
+    height: var(--space-2);
     background: linear-gradient(to bottom, var(--brand-emerald), var(--brand-gold));
   }
 

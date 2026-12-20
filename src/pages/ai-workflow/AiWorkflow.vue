@@ -729,9 +729,32 @@ export default {
 
 @media (max-width: 767px) {
   .page-head { padding-block: var(--space-6) var(--space-3); }
-  .projects,
   .types { grid-template-columns: minmax(0, 1fr); }
+
+  /* 手機版作品改成橫向滑動，一次看一張半 */
+  .projects {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: var(--space-2);
+    overflow-x: auto;
+    padding-bottom: var(--space-2);
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+  .project { scroll-snap-align: start; }
   .case { padding: var(--space-3); }
+
+  /* 手機版作品卡只留名稱、簡介與連結 */
+  .project__facts,
+  .project__tags { display: none; }
+  .project__desc {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .project__actions { padding-top: var(--space-1); }
   .adoption__booking { position: static; }
   .head__actions .btn-primary,
   .head__actions .btn-ghost { width: 100%; }
