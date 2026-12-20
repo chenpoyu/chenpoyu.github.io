@@ -2,6 +2,7 @@
   <q-page ref="pageRef" class="home-page">
     <section class="hero">
       <div class="container hero__grid">
+        <HeroSystemMap class="hero__map" />
         <div class="hero__head">
           <p class="section-eyebrow">{{ $t('homePage.hero.eyebrow') }}</p>
           <h1 class="hero__title">
@@ -28,7 +29,7 @@
       <div class="container">
         <dl class="stats">
           <div v-for="stat in stats" :key="stat.label" class="stats__item">
-            <dt class="stats__value">{{ stat.value }}</dt>
+            <dt class="stats__value"><CountUp :text="stat.value" /></dt>
             <dd class="stats__label">{{ stat.label }}</dd>
           </div>
         </dl>
@@ -51,6 +52,7 @@
             class="highlight"
             data-reveal="up"
           >
+            <HighlightGlyph :kind="item.id" class="highlight__glyph" />
             <p class="highlight__kicker">{{ item.kicker }}</p>
             <h3 class="highlight__title">{{ item.title }}</h3>
             <p class="highlight__metric">{{ item.metric }}</p>
@@ -120,6 +122,9 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import BentoGrid from 'components/ui/BentoGrid.vue'
+import HeroSystemMap from 'components/ui/HeroSystemMap.vue'
+import HighlightGlyph from 'components/ui/HighlightGlyph.vue'
+import CountUp from 'components/ui/CountUp.vue'
 import { useReveal } from 'src/composables/useReveal'
 import { useBlogPosts, BLOG_URL } from 'src/composables/useBlogPosts'
 
@@ -176,6 +181,10 @@ const approach = computed(() =>
 .hero__head { grid-area: head; }
 .hero__body { grid-area: body; }
 .hero__actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.hero__head,
+.hero__body,
+.hero__actions,
+.hero__portrait { position: relative; z-index: 1; }
 
 .hero__title {
   margin: var(--space-2) 0 0;
@@ -251,6 +260,7 @@ const approach = computed(() =>
 
 .stats__value {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: clamp(24px, 3vw, 32px);
   font-weight: 700;
   line-height: 1.2;
@@ -274,6 +284,7 @@ const approach = computed(() =>
 }
 
 .highlight {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: var(--space-4);
@@ -282,13 +293,25 @@ const approach = computed(() =>
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .highlight:hover,
 .highlight:focus-visible {
   border-color: var(--border-accent);
-  box-shadow: 0 0 24px var(--brand-emerald-soft);
+  box-shadow: 0 12px 32px -12px var(--brand-emerald-soft), 0 0 24px var(--brand-emerald-soft);
+  transform: translateY(-3px);
+}
+
+.highlight__glyph {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight:hover,
+  .highlight:focus-visible { transform: none; }
 }
 
 .highlight__kicker {
@@ -299,7 +322,7 @@ const approach = computed(() =>
   color: var(--brand-gold);
 }
 
-.highlight__title { margin: var(--space-1) 0; font-size: 22px; line-height: 1.35; }
+.highlight__title { margin: var(--space-1) 0; padding-right: 128px; font-size: 22px; line-height: 1.35; }
 
 .highlight__metric {
   margin: 0 0 var(--space-2);
@@ -398,6 +421,7 @@ const approach = computed(() =>
 
   .hero__portrait { min-height: 0; }
   .hero__img { min-height: 0; height: 340px; }
+  .hero__map { display: none; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .writing { grid-template-columns: 1fr; gap: var(--space-4); }
 }
@@ -445,6 +469,8 @@ const approach = computed(() =>
 
   .highlights { grid-template-columns: 1fr; gap: var(--space-2); }
   .highlight { padding: var(--space-3); }
+  .highlight__glyph { position: static; width: 96px; height: 44px; margin-bottom: var(--space-1); }
+  .highlight__title { padding-right: 0; }
 
   .closing { flex-direction: column; align-items: stretch; padding: var(--space-3); }
 }
