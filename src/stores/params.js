@@ -2,19 +2,6 @@ import { defineStore } from 'pinia'
 
 export const useParamsStore = defineStore('params', {
   state: () => ({
-    isLoading: false,
-    languages: [
-      {
-        title: '中文',
-        short: 'zh-tw',
-        icon: 'img:/icons/flag_zh-tw.svg'
-      },
-      {
-        title: 'English',
-        short: 'en-us',
-        icon: 'img:/icons/flag_en-us.svg'
-      }
-    ],
     menus: [
       {
         title: 'menu.home',
@@ -62,14 +49,6 @@ export const useParamsStore = defineStore('params', {
   }),
 
   getters: {
-    getLoading: (state) => state.isLoading,
-    getLanguages: (state) => state.languages,
     getMenus: (state) => state.menus
-  },
-
-  actions: {
-    setLoading(val) {
-      this.isLoading = val
-    }
   }
 })
