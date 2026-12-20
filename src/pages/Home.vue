@@ -1,278 +1,152 @@
 <template>
-  <q-page ref="homePageRef" class="home-page">
+  <q-page ref="pageRef" class="home-page">
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__head">
-          <p class="section-eyebrow">{{ $t('hero.eyebrow') }}</p>
+          <p class="section-eyebrow">{{ $t('homePage.hero.eyebrow') }}</p>
           <h1 class="hero__title">
-            <span class="hero__title-zh">{{ $t('hero.titleZh') }}</span>
-            <span class="hero__title-en">{{ $t('hero.titleEn') }}</span>
+            <span class="hero__title-zh">陳柏妤</span>
+            <span class="hero__title-en">Poyu Chen</span>
           </h1>
         </div>
 
         <div class="hero__portrait">
           <img src="~/assets/poyu.jpg" alt="Poyu Chen" class="hero__img" />
-          <div class="hero__glass">
-            <div class="hero__glass-item" aria-hidden="true">
-              <span class="hero__glass-value">13+</span>
-              <span class="hero__glass-label">{{ $t('stats.years') }}</span>
-            </div>
-            <div class="hero__glass-item" aria-hidden="true">
-              <span class="hero__glass-value">40+</span>
-              <span class="hero__glass-label">{{ $t('stats.team') }}</span>
-            </div>
-          </div>
         </div>
 
         <div class="hero__body">
-          <h2 class="hero__subtitle">{{ $t('hero.subtitle') }}</h2>
-          <p class="hero__text">{{ $t('hero.description') }}</p>
-          <p class="hero__note">{{ $t('hero.note') }}</p>
-        </div>
-
-        <div class="hero__stats">
-          <StatsMatrix :items="statItems" />
+          <p class="hero__lead">{{ $t('homePage.hero.lead') }}</p>
+          <p class="hero__note">{{ $t('homePage.hero.note') }}</p>
         </div>
 
         <div class="hero__actions">
-          <button type="button" class="btn-primary" @click="scrollToContact">{{ $t('hero.cta_primary') }}</button>
-          <router-link :to="$lp('/profile')" class="btn-ghost">{{ $t('hero.cta_secondary') }}</router-link>
+          <router-link :to="$lp('/cases')" class="btn-primary">{{ $t('homePage.hero.ctaCases') }}</router-link>
+          <a :href="BLOG_URL" class="btn-ghost">{{ $t('homePage.hero.ctaBlog') }}</a>
         </div>
       </div>
-    </section>
 
-    <section class="section">
-      <div class="container editorial">
-        <div class="editorial__intro" data-reveal="up">
-          <p class="section-eyebrow">{{ $t('curation.badge') }}</p>
-          <h2 class="section-title">{{ $t('curation.title') }}</h2>
-          <p class="section-subtitle">{{ $t('curation.subtitle') }}</p>
-          <p class="editorial__note">{{ $t('curation.note') }}</p>
-        </div>
-        <BentoGrid :items="curationItems" :columns="1" data-reveal="up" />
-      </div>
-    </section>
-
-    <section class="section">
       <div class="container">
-        <div class="section-head" data-reveal="up">
-          <p class="section-eyebrow">{{ $t('domains.badge') }}</p>
-          <h2 class="section-title">
-            <span v-for="line in getTitleLines('domainsTitle', 'domains.title')" :key="line" class="title-line">{{ line }}</span>
-          </h2>
-          <p class="section-subtitle">{{ $t('domains.subtitle') }}</p>
-        </div>
-        <BentoGrid :items="domainItems" data-reveal="up" />
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head" data-reveal="up">
-          <p class="section-eyebrow">{{ $t('services.badge') }}</p>
-          <h2 class="section-title">
-            <span v-for="line in getTitleLines('servicesTitle', 'services.title')" :key="line" class="title-line">{{ line }}</span>
-          </h2>
-          <p class="section-subtitle">{{ $t('services.subtitle') }}</p>
-        </div>
-        <BentoGrid :items="serviceItems" data-reveal="up" />
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head" data-reveal="up">
-          <p class="section-eyebrow">{{ $t('pathways.badge') }}</p>
-          <h2 class="section-title">
-            <span v-for="line in getTitleLines('pathwaysTitle', 'pathways.title')" :key="line" class="title-line">{{ line }}</span>
-          </h2>
-          <p class="section-subtitle">{{ $t('pathways.subtitle') }}</p>
-        </div>
-        <BentoGrid :items="pathwayItems" data-reveal="up">
-          <template #cell="{ item }">
-            <router-link :to="$lp(item.to)" class="pathway-link">{{ item.button }} <span aria-hidden="true">→</span></router-link>
-          </template>
-        </BentoGrid>
-      </div>
-    </section>
-
-    <section id="contact" class="section contact">
-      <div class="container contact__grid">
-        <div class="contact__copy" data-reveal="up">
-          <p class="section-eyebrow">{{ $t('contact.title') }}</p>
-          <h2 class="section-title">{{ $t('contact.subtitle') }}</h2>
-          <p class="section-subtitle">{{ $t('contact_form.subtitle') }}</p>
-          <div class="contact__actions">
-            <button type="button" class="btn-primary" @click="sendEmail">
-              <q-icon name="email" size="20px" />{{ $t('contact.email') }}
-            </button>
-            <button type="button" class="btn-ghost" @click="openGitHub">
-              <q-icon name="fab fa-github" size="20px" />{{ $t('contact.github') }}
-            </button>
+        <dl class="stats">
+          <div v-for="stat in stats" :key="stat.label" class="stats__item">
+            <dt class="stats__value">{{ stat.value }}</dt>
+            <dd class="stats__label">{{ stat.label }}</dd>
           </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <p class="section-eyebrow">{{ $t('homePage.highlights.eyebrow') }}</p>
+          <h2 class="section-title">{{ $t('homePage.highlights.title') }}</h2>
+          <p class="section-subtitle">{{ $t('homePage.highlights.subtitle') }}</p>
         </div>
-        <div class="contact__form" data-reveal="up">
-          <ContactForm formspree-id="xnjbapdg" />
+
+        <div class="highlights">
+          <router-link
+            v-for="item in highlights"
+            :key="item.id"
+            :to="{ path: $lp('/cases'), hash: `#${item.id}` }"
+            class="highlight"
+            data-reveal="up"
+          >
+            <p class="highlight__kicker">{{ item.kicker }}</p>
+            <h3 class="highlight__title">{{ item.title }}</h3>
+            <p class="highlight__metric">{{ item.metric }}</p>
+            <p class="highlight__desc">{{ item.description }}</p>
+            <span class="highlight__more">{{ $t('homePage.highlights.more') }} <span aria-hidden="true">→</span></span>
+          </router-link>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <p class="section-eyebrow">{{ $t('homePage.approach.eyebrow') }}</p>
+          <h2 class="section-title">{{ $t('homePage.approach.title') }}</h2>
+        </div>
+        <BentoGrid :items="approach" data-reveal="up" />
+        <router-link :to="{ path: $lp('/cases'), hash: '#workflow' }" class="text-link" data-reveal="up">
+          {{ $t('homePage.approach.more') }} <span aria-hidden="true">→</span>
+        </router-link>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container writing">
+        <div data-reveal="up">
+          <p class="section-eyebrow">{{ $t('homePage.writing.eyebrow') }}</p>
+          <h2 class="section-title">{{ $t('homePage.writing.title') }}</h2>
+          <p class="section-subtitle">{{ $t('homePage.writing.subtitle') }}</p>
+          <a :href="BLOG_URL" class="btn-ghost writing__more">{{ $t('homePage.writing.more') }}</a>
+        </div>
+
+        <div data-reveal="up">
+          <ul v-if="postStatus !== 'error'" class="posts" :aria-busy="postStatus === 'loading'">
+            <template v-if="postStatus === 'ready'">
+              <li v-for="post in posts" :key="post.url">
+                <a :href="post.url" class="post">
+                  <time class="post__date" :datetime="post.date">{{ post.date.replaceAll('-', '/') }}</time>
+                  <span class="post__title">{{ post.title }}</span>
+                </a>
+              </li>
+            </template>
+            <template v-else>
+              <li v-for="n in 3" :key="n" class="post post--skeleton" aria-hidden="true" />
+            </template>
+          </ul>
+          <p v-else class="writing__fallback">{{ $t('homePage.writing.unavailable') }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="closing" data-reveal="up">
+          <div>
+            <h2 class="closing__title">{{ $t('homePage.closing.title') }}</h2>
+            <p class="closing__text">{{ $t('homePage.closing.text') }}</p>
+          </div>
+          <router-link :to="{ path: $lp('/about'), hash: '#contact' }" class="btn-primary">{{ $t('homePage.closing.cta') }}</router-link>
         </div>
       </div>
     </section>
   </q-page>
 </template>
 
-<script>
-import { computed, defineComponent, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+<script setup>
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { personSchema, professionalServiceSchema, websiteSchema } from 'src/utils/structuredData'
-import ContactForm from 'components/ContactForm.vue'
-import StatsMatrix from 'components/ui/StatsMatrix.vue'
 import BentoGrid from 'components/ui/BentoGrid.vue'
-import { createRevealObserver } from 'src/utils/revealOnScroll'
+import { useReveal } from 'src/composables/useReveal'
+import { useBlogPosts, BLOG_URL } from 'src/composables/useBlogPosts'
 
-export default defineComponent({
-  name: 'HomePage',
-  components: {
-    ContactForm,
-    StatsMatrix,
-    BentoGrid
-  },
+const { tm } = useI18n()
+const pageRef = ref(null)
 
-  setup() {
-    const { locale, t } = useI18n()
-    const structuredDataScripts = []
-    const homePageRef = ref(null)
-    let revealObserver = null
+useReveal(pageRef)
+const { posts, status: postStatus } = useBlogPosts(3)
 
-    const titleLineMap = {
-      'zh-tw': {
-        domainsTitle: ['我最能發揮價值的', '三種場景'],
-        servicesTitle: ['我提供的合作方式'],
-        pathwaysTitle: ['從三個角度快速判斷，', '我能如何幫上忙']
-      },
-      'en-us': {
-        domainsTitle: ['Three environments where', 'I create the most leverage'],
-        servicesTitle: ['How I usually engage'],
-        pathwaysTitle: ['Three quick ways to understand', 'how I can help']
-      }
-    }
+const list = (key) => (Array.isArray(tm(key)) ? tm(key) : [])
 
-    const currentTitleLines = computed(() => titleLineMap[locale.value] || titleLineMap['en-us'])
-
-    const getTitleLines = (key, fallbackKey) => {
-      const lines = currentTitleLines.value[key]
-      return Array.isArray(lines) && lines.length ? lines : [t(fallbackKey)]
-    }
-
-    onMounted(async () => {
-      ;[personSchema, professionalServiceSchema, websiteSchema].forEach((schema, index) => {
-        const script = document.createElement('script')
-        script.type = 'application/ld+json'
-        script.id = `home-structured-data-${index}`
-        script.text = JSON.stringify(schema)
-        document.head.appendChild(script)
-        structuredDataScripts.push(script)
-      })
-
-      await nextTick()
-      revealObserver = createRevealObserver()
-      const root = homePageRef.value?.$el || homePageRef.value
-      revealObserver.observe(root?.querySelectorAll('[data-reveal]'))
-    })
-
-    onBeforeUnmount(() => {
-      revealObserver?.disconnect()
-      structuredDataScripts.forEach((script) => {
-        if (script.parentNode) {
-          script.parentNode.removeChild(script)
-        }
-      })
-    })
-
-    const statItems = computed(() => [
-      { value: 13, suffix: '+', label: t('stats.years') },
-      { value: 100, suffix: '+', label: t('stats.projects') },
-      { value: 40, suffix: '+', label: t('stats.team') },
-      { value: 20, suffix: '+', label: t('stats.technologies') }
-    ])
-
-    const curationItems = computed(() => [
-      { icon: 'diamond', title: t('curation.items.positioning.title'), description: t('curation.items.positioning.description') },
-      { icon: 'account_tree', title: t('curation.items.systems.title'), description: t('curation.items.systems.description') },
-      { icon: 'workspace_premium', title: t('curation.items.leadership.title'), description: t('curation.items.leadership.description') }
-    ])
-
-    const domainItems = computed(() => [
-      { icon: 'sensors', title: t('domains.items.iot.title'), description: t('domains.items.iot.description') },
-      { icon: 'shopping_bag', title: t('domains.items.commerce.title'), description: t('domains.items.commerce.description') },
-      { icon: 'manage_accounts', title: t('domains.items.integration.title'), description: t('domains.items.integration.description') }
-    ])
-
-    const serviceItems = computed(() =>
-      [
-        ['architecture', 'architecture'],
-        ['code', 'consulting'],
-        ['groups_3', 'team_building']
-      ].map(([icon, key]) => ({
-        icon,
-        title: t(`services.items.${key}.title`),
-        description: t(`services.items.${key}.description`),
-        bullets: [0, 1, 2, 3].map((i) => t(`services.items.${key}.features.${i}`))
-      }))
-    )
-
-    const pathwayItems = computed(() =>
-      [
-        ['person_outline', 'about', '/profile'],
-        ['work_outline', 'services', '/work'],
-        ['auto_awesome', 'workflow', '/ai-workflow']
-      ].map(([icon, key, to]) => ({
-        icon,
-        to,
-        title: t(`pathways.items.${key}.title`),
-        description: t(`pathways.items.${key}.description`),
-        meta: [t(`pathways.items.${key}.tag`)],
-        button: t(`pathways.items.${key}.button`)
-      }))
-    )
-
-    const scrollToContact = () => {
-      const element = document.getElementById('contact')
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' })
-      }
-    }
-
-    const sendEmail = () => {
-      window.location.href = 'mailto:chenpoyu1123@gmail.com'
-    }
-
-    const openGitHub = () => {
-      window.open('https://github.com/chenpoyu', '_blank', 'noopener,noreferrer')
-    }
-
-    return {
-      getTitleLines,
-      homePageRef,
-      statItems,
-      curationItems,
-      domainItems,
-      serviceItems,
-      pathwayItems,
-      scrollToContact,
-      sendEmail,
-      openGitHub
-    }
-  }
-})
+const stats = computed(() => list('homePage.stats'))
+const highlights = computed(() => list('homePage.highlights.items'))
+const approach = computed(() =>
+  list('homePage.approach.items').map((item, i) => ({
+    icon: ['manage_search', 'account_tree', 'fact_check'][i],
+    title: item.title,
+    description: item.description
+  }))
+)
 </script>
-<style lang="scss" scoped>
-.home-page {
-  position: relative;
-}
 
+<style lang="scss" scoped>
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  padding-block: var(--space-12) var(--space-8);
+  padding-block: var(--space-12) var(--space-6);
   overflow: hidden;
 }
 
@@ -289,12 +163,11 @@ export default defineComponent({
 .hero__grid {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   grid-template-areas:
     'head portrait'
     'body portrait'
-    'actions portrait'
-    'stats stats';
+    'actions portrait';
   column-gap: var(--space-8);
   row-gap: var(--space-3);
   align-items: start;
@@ -302,8 +175,7 @@ export default defineComponent({
 
 .hero__head { grid-area: head; }
 .hero__body { grid-area: body; }
-.hero__actions { grid-area: actions; }
-.hero__stats { grid-area: stats; margin-top: var(--space-6); }
+.hero__actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: var(--space-2); }
 
 .hero__title {
   margin: var(--space-2) 0 0;
@@ -325,42 +197,34 @@ export default defineComponent({
   color: transparent;
 }
 
-.hero__subtitle {
+.hero__lead {
+  max-width: 600px;
   margin: 0 0 var(--space-2);
-  font-size: clamp(20px, 2.4vw, 28px);
-  line-height: 1.4;
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 600;
+  line-height: 1.5;
   color: var(--text-primary);
 }
 
-.hero__text,
 .hero__note {
   max-width: 560px;
-  margin: 0 0 var(--space-2);
+  margin: 0;
   color: var(--text-secondary);
-}
-
-.hero__note { color: var(--text-secondary); }
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-1);
 }
 
 .hero__portrait {
   position: relative;
   grid-area: portrait;
   align-self: stretch;
-  min-height: 480px;
+  min-height: 420px;
 }
 
 .hero__img {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 480px;
-  max-height: 560px;
+  min-height: 420px;
+  max-height: 520px;
   object-fit: cover;
   object-position: center top;
   border-radius: var(--radius);
@@ -368,119 +232,185 @@ export default defineComponent({
   mask-image: radial-gradient(ellipse 80% 75% at 50% 42%, #000 55%, transparent 100%);
 }
 
-.hero__glass {
-  position: absolute;
-  right: var(--space-2);
-  bottom: var(--space-3);
-  display: flex;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  background: var(--bg-glass);
+.stats {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: var(--space-6) 0 0;
+  overflow: hidden;
+  background: var(--border-subtle);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
-.hero__glass-item {
-  display: flex;
-  flex-direction: column;
+.stats__item {
+  padding: var(--space-3);
+  background: var(--bg-surface);
 }
 
-.hero__glass-value {
+.stats__value {
   font-family: var(--font-mono);
-  font-size: 28px;
+  font-size: clamp(24px, 3vw, 32px);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.2;
   color: var(--brand-emerald);
 }
 
-.hero__glass-label {
-  font-size: 12px;
+.stats__label {
+  margin: 4px 0 0;
+  font-size: 14px;
   color: var(--text-secondary);
 }
 
 /* ---------- Sections ---------- */
-.section-head {
-  margin-bottom: var(--space-6);
-}
+.section-head { margin-bottom: var(--space-6); }
+.section-head .section-title { margin: var(--space-1) 0; }
 
-.section-head .section-title,
-.editorial__intro .section-title {
-  margin: var(--space-1) 0 var(--space-2);
-}
-
-.title-line {
-  display: block;
-}
-
-.editorial {
+.highlights {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: var(--space-8);
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
 }
 
-.editorial__note {
-  margin-top: var(--space-3);
-  max-width: 520px;
-  color: var(--text-secondary);
+.highlight {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+  color: inherit;
+  text-decoration: none;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.pathway-link {
-  display: inline-block;
-  margin-top: var(--space-2);
+.highlight:hover,
+.highlight:focus-visible {
+  border-color: var(--border-accent);
+  box-shadow: 0 0 24px var(--brand-emerald-soft);
+}
+
+.highlight__kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--brand-gold);
+}
+
+.highlight__title { margin: var(--space-1) 0; font-size: 22px; line-height: 1.35; }
+
+.highlight__metric {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--brand-emerald);
+}
+
+.highlight__desc { margin: 0; color: var(--text-secondary); }
+
+.highlight__more {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-size: 14px;
   font-weight: 600;
   color: var(--brand-emerald);
 }
 
-.pathway-link:hover { text-decoration: underline; }
+.text-link {
+  display: inline-block;
+  margin-top: var(--space-3);
+  font-weight: 600;
+  color: var(--brand-emerald);
+}
 
-.contact__grid {
+.text-link:hover { text-decoration: underline; }
+
+/* ---------- Writing ---------- */
+.writing {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   gap: var(--space-8);
   align-items: start;
 }
 
-.contact__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
+.writing .section-title { margin: var(--space-1) 0; }
+.writing__more { margin-top: var(--space-3); }
+.writing__fallback { margin: 0; color: var(--text-secondary); }
+
+.posts {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
 }
 
-.contact .section-title { margin: var(--space-1) 0 var(--space-2); }
+.post {
+  display: grid;
+  gap: 4px;
+  padding: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+  background: var(--bg-surface);
+  transition: background 0.2s ease;
+}
+
+.post:hover,
+.post:focus-visible { background: var(--bg-surface-elevated); }
+
+.post__date { font-family: var(--font-mono); font-size: 13px; color: var(--text-tertiary); }
+.post__title { font-size: 17px; font-weight: 600; line-height: 1.5; color: var(--text-primary); }
+
+.post--skeleton { min-height: 84px; }
+
+/* ---------- Closing ---------- */
+.closing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+}
+
+.closing__title { margin: 0 0 var(--space-1); font-size: clamp(22px, 3vw, 28px); }
+.closing__text { margin: 0; color: var(--text-secondary); }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1023px) {
   .hero__grid {
-    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-columns: minmax(0, 1fr) 260px;
     grid-template-areas:
       'head portrait'
       'body portrait'
-      'actions actions'
-      'stats stats';
+      'actions actions';
     column-gap: var(--space-4);
   }
 
   .hero__portrait { min-height: 0; }
-  .hero__img { min-height: 0; height: 360px; }
-  .hero__glass { right: var(--space-1); bottom: var(--space-1); gap: var(--space-2); padding: var(--space-1) var(--space-2); }
-  .editorial,
-  .contact__grid { grid-template-columns: 1fr; gap: var(--space-4); }
+  .hero__img { min-height: 0; height: 340px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .writing { grid-template-columns: 1fr; gap: var(--space-4); }
 }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 767px) {
-  .hero { padding-block: var(--space-4) var(--space-4); }
+  .hero { padding-block: var(--space-4); }
 
   .hero__grid {
     grid-template-columns: minmax(0, 1fr) 88px;
     grid-template-areas:
       'head portrait'
       'body body'
-      'stats stats'
       'actions actions';
     column-gap: var(--space-2);
     row-gap: var(--space-2);
@@ -493,7 +423,6 @@ export default defineComponent({
     width: 88px;
     height: 88px;
     min-height: 0;
-    align-self: center;
   }
 
   .hero__img {
@@ -507,10 +436,16 @@ export default defineComponent({
     mask-image: none;
   }
 
-  .hero__glass { display: none; }
-  .hero__stats { margin-top: 0; }
-  .hero__actions { flex-direction: column; margin-top: 0; }
+  .hero__actions { flex-direction: column; }
   .hero__actions .btn-primary,
   .hero__actions .btn-ghost { width: 100%; }
+
+  .stats { margin-top: var(--space-4); }
+  .stats__item { padding: var(--space-2); }
+
+  .highlights { grid-template-columns: 1fr; gap: var(--space-2); }
+  .highlight { padding: var(--space-3); }
+
+  .closing { flex-direction: column; align-items: stretch; padding: var(--space-3); }
 }
 </style>

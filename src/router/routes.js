@@ -1,14 +1,12 @@
-import { LOCALES } from 'src/seo/pages.js'
+import { LOCALES, REDIRECTS } from 'src/seo/pages.js'
 
 const pages = [
   { key: 'home', path: '', component: () => import('pages/Home.vue') },
-  { key: 'profile', path: 'profile', component: () => import('pages/profile/Profile.vue') },
-  { key: 'work', path: 'work', component: () => import('pages/work/Services.vue') },
-  { key: 'tech-architecture', path: 'tech-architecture', component: () => import('pages/TechArchitecture.vue') },
-  { key: 'ai-workflow', path: 'ai-workflow', component: () => import('pages/ai-workflow/AiWorkflow.vue') }
+  { key: 'cases', path: 'cases', component: () => import('pages/Cases.vue') },
+  { key: 'about', path: 'about', component: () => import('pages/About.vue') }
 ]
 
-// 中文在根目錄（/profile），英文在 /en 底下（/en/profile）
+// 中文在根目錄（/about），英文在 /en 底下（/en/about）
 const localeRoutes = Object.entries(LOCALES).map(([locale, { prefix }]) => ({
   path: prefix || '/',
   component: () => import('layouts/MainLayout.vue'),
@@ -19,8 +17,11 @@ const localeRoutes = Object.entries(LOCALES).map(([locale, { prefix }]) => ({
       component: page.component,
       meta: { pageKey: page.key, locale }
     })),
-    // 舊網址：作品集已併入 AI 開發工作流
-    { path: 'portfolio', redirect: `${prefix}/ai-workflow` }
+    // 改版前的網址轉到新頁面（直接開啟時由 scripts/prerender.js 產生的轉址頁處理）
+    ...REDIRECTS.map(({ from, to, hash }) => ({
+      path: from.slice(1),
+      redirect: { path: `${prefix}${to}`, hash: hash || '' }
+    }))
   ]
 }))
 

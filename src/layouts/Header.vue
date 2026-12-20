@@ -36,7 +36,7 @@
       </nav>
 
       <div class="hdr__right">
-        <a class="hdr__contact" :href="$lp('/work') + '#contact'" @click.prevent="goContact">{{ $t('header.contact') }}</a>
+        <a class="hdr__contact" :href="$lp('/about') + '#contact'" @click.prevent="goContact">{{ $t('nav.contact') }}</a>
 
         <div class="hdr__lang" role="group" :aria-label="$t('header.language')">
           <button
@@ -64,10 +64,6 @@
           <q-icon :name="isDark ? 'dark_mode' : 'light_mode'" size="20px" />
         </button>
 
-        <span class="hdr__status">
-          <span class="hdr__status-dot" aria-hidden="true" />
-          {{ $t('header.status') }}
-        </span>
       </div>
     </div>
 
@@ -83,7 +79,7 @@
     <div class="hdr-drawer__inner">
       <div class="hdr-drawer__head">
         <div class="hdr-drawer__name">{{ $t('myname') }}</div>
-        <div class="hdr-drawer__role">{{ $t('header.brand_role') }}</div>
+        <div class="hdr-drawer__role">{{ $t('role') }}</div>
       </div>
 
       <nav class="hdr-drawer__nav" aria-label="Drawer">
@@ -98,9 +94,9 @@
           <q-icon :name="menu.icon" size="20px" />
           <span>{{ $t(menu.title) }}</span>
         </a>
-        <a class="hdr-drawer__link" :href="$lp('/work') + '#contact'" @click.prevent="goContact">
+        <a class="hdr-drawer__link" :href="$lp('/about') + '#contact'" @click.prevent="goContact">
           <q-icon name="mail" size="20px" />
-          <span>{{ $t('header.contact') }}</span>
+          <span>{{ $t('nav.contact') }}</span>
         </a>
       </nav>
 
@@ -119,10 +115,6 @@
             @click="setLocale('en-us')"
           >EN</button>
         </div>
-        <span class="hdr__status">
-          <span class="hdr__status-dot" aria-hidden="true" />
-          {{ $t('header.status') }}
-        </span>
       </div>
     </div>
   </q-drawer>
@@ -198,7 +190,7 @@ export default {
 
     const goContact = () => {
       leftDrawerOpen.value = false
-      router.push({ path: lp('/work'), hash: '#contact' })
+      router.push({ path: lp('/about'), hash: '#contact' })
     }
 
     return {
@@ -390,37 +382,6 @@ export default {
   border-color: var(--border-accent);
 }
 
-.hdr__status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: 4px 12px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  white-space: nowrap;
-  color: var(--brand-emerald);
-  background: var(--brand-emerald-soft);
-  border: 1px solid var(--border-accent);
-  border-radius: var(--radius-pill);
-}
-
-.hdr__status-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--brand-emerald);
-  border-radius: 50%;
-  box-shadow: 0 0 8px var(--brand-emerald);
-  animation: hdr-pulse 2s ease-in-out infinite;
-}
-
-@keyframes hdr-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hdr__status-dot { animation: none; }
-}
 
 /* 平板：收掉語言切換旁多餘元素，縮小連結間距避免擠壓 */
 @media (max-width: 1023px) {
@@ -431,19 +392,12 @@ export default {
   .hdr__right { gap: var(--space-1); }
 }
 
-/* 中等寬度：先收掉狀態徽章與聯絡連結避免擠壓 */
-@media (max-width: 1199px) {
-  .hdr__right > .hdr__status,
-  .hdr__contact { display: none; }
-}
-
 /* Mobile：漢堡 + 精簡標題 + 主題切換 */
 @media (max-width: 767px) {
   .hdr__bar { height: 56px; gap: var(--space-1); }
   .hdr__menu-btn { display: inline-flex; }
   .hdr__nav,
   .hdr__right > .hdr__lang,
-  .hdr__right > .hdr__status,
   .hdr__contact,
   .hdr__brand-copy--desktop { display: none; }
   .hdr__brand-copy--mobile { display: inline; font-size: 15px; }
@@ -527,27 +481,5 @@ export default {
 .hdr-drawer .hdr__lang-opt--active {
   color: var(--brand-emerald);
   background: var(--brand-emerald-soft);
-}
-
-.hdr-drawer .hdr__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 12px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--brand-emerald);
-  background: var(--brand-emerald-soft);
-  border: 1px solid var(--border-accent);
-  border-radius: var(--radius-pill);
-}
-
-.hdr-drawer .hdr__status-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--brand-emerald);
-  border-radius: 50%;
-  box-shadow: 0 0 8px var(--brand-emerald);
-  animation: hdr-pulse 2s ease-in-out infinite;
 }
 </style>

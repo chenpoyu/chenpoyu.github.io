@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { PAGES, LOCALES, localePath, absoluteUrl } from '../src/seo/pages.js'
+import { PAGES, LOCALES, REDIRECTS, localePath, absoluteUrl } from '../src/seo/pages.js'
 import { buildHead } from '../src/seo/tags.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -41,7 +41,7 @@ function write(relPath, html) {
   writeFileSync(file, html)
 }
 
-// GitHub Pages 會把 /profile 對應到 profile.html，不會多一次轉址
+// GitHub Pages 會把 /about 對應到 about.html，不會多一次轉址
 function outputFile(path, locale) {
   const url = localePath(path, locale)
   return url.endsWith('/') ? `${url.slice(1)}index.html` : `${url.slice(1)}.html`
@@ -52,6 +52,22 @@ for (const page of PAGES) {
   for (const locale of Object.keys(LOCALES)) {
     write(outputFile(page.path, locale), render(page, locale))
     count++
+  }
+}
+
+// 改版前的網址：產生轉址頁，舊連結與搜尋結果會被帶到新頁面
+for (const { from, to, hash = '' } of REDIRECTS) {
+  for (const [locale, { htmlLang }] of Object.entries(LOCALES)) {
+    // 用相對路徑，本機測試與正式網域都能轉址
+    const target = `${localePath(to, locale)}${hash}`
+    const href = escapeAttr(target)
+    write(
+      outputFile(from, locale),
+      `<!DOCTYPE html>\n<html lang="${htmlLang}"><head><meta charset="utf-8"><title>Poyu Chen</title>` +
+        `<link rel="canonical" href="${escapeAttr(absoluteUrl(to, locale))}"><meta name="robots" content="noindex">` +
+        `<meta http-equiv="refresh" content="0; url=${href}"><script>location.replace(${JSON.stringify(target)})</script>` +
+        `</head><body><a href="${href}">${escapeText(target)}</a></body></html>\n`
+    )
   }
 }
 
@@ -73,4 +89,4 @@ write(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`
 )
 
-console.log(`prerender: ${count} pages, 404.html, sitemap.xml (${urls.length} URLs)`)
+console.log(`prerender: ${count} pages, ${REDIRECTS.length * Object.keys(LOCALES).length} redirects, 404.html, sitemap.xml (${urls.length} URLs)`)

@@ -10,7 +10,6 @@ export const LOCALES = {
 }
 
 const OG_SITE = `${SITE_URL}/images/og-site.png`
-const OG_AI_WORKFLOW = `${SITE_URL}/images/og-ai-workflow.png`
 
 export const PAGES = [
   {
@@ -19,90 +18,63 @@ export const PAGES = [
     image: OG_SITE,
     priority: '1.0',
     'zh-tw': {
-      title: '陳柏妤 Poyu Chen｜研發經理・技術顧問・系統架構',
+      title: '陳柏妤 Poyu Chen｜研發經理',
       description:
-        '13 年以上軟體開發與技術管理經驗，現任奇雲國際研發經理。專注車聯網／物聯網、SSO 會員整合與高流量電商平台的系統架構，並提供技術顧問與 AI 開發工作流導入。',
-      keywords: '陳柏妤,Poyu Chen,研發經理,技術顧問,系統架構,車聯網,物聯網,SSO,電商平台,AI 開發工作流'
+        '陳柏妤，奇雲國際研發經理。13 年軟體開發與技術管理經驗，做過車聯網、多品牌會員 SSO、零售電商與 IoT 系統現代化，近年專注把 AI 放進工程流程。',
+      keywords: '陳柏妤,Poyu Chen,研發經理,系統架構,車聯網,物聯網,SSO,電商平台,AI 工程流程,技術管理'
     },
     'en-us': {
-      title: 'Poyu Chen 陳柏妤 | R&D Manager, Technical Advisor & Systems Architect',
+      title: 'Poyu Chen 陳柏妤 | R&D Manager',
       description:
-        'R&D Manager at Keywin with 13+ years in software engineering and technical leadership. Systems architecture for IoT and connected vehicles, SSO membership platforms and high-traffic commerce, plus technical advisory and AI-assisted development workflows.',
-      keywords: 'Poyu Chen,R&D Manager,technical advisor,systems architecture,IoT,connected vehicles,SSO,e-commerce,AI development workflow'
+        'Poyu Chen, R&D Manager at Keywin. Thirteen years in software engineering and leadership across connected vehicles, multi-brand SSO, retail e-commerce and IoT modernization, now focused on bringing AI into the engineering process.',
+      keywords: 'Poyu Chen,R&D Manager,systems architecture,connected vehicles,IoT,SSO,e-commerce,AI engineering,engineering leadership'
     }
   },
   {
-    key: 'profile',
-    path: '/profile',
-    image: OG_SITE,
-    priority: '0.8',
-    'zh-tw': {
-      title: '關於我｜陳柏妤 Poyu Chen',
-      description:
-        '從工程師到研發管理者的 13 年歷程：Java / Spring Boot、.NET Core、Vue.js、React 技術棧，帶領 32 至 40 人團隊，現任奇雲國際研發經理。',
-      keywords: '陳柏妤,Poyu Chen,經歷,研發經理,技術管理,Java,Spring Boot,.NET Core,Vue.js,React'
-    },
-    'en-us': {
-      title: 'About | Poyu Chen 陳柏妤',
-      description:
-        '13 years from engineer to R&D leader: Java / Spring Boot, .NET Core, Vue.js and React, leading teams of 32 to 40 engineers. Currently R&D Manager at Keywin.',
-      keywords: 'Poyu Chen,about,R&D Manager,engineering leadership,Java,Spring Boot,.NET Core,Vue.js,React'
-    }
-  },
-  {
-    key: 'work',
-    path: '/work',
+    key: 'cases',
+    path: '/cases',
     image: OG_SITE,
     priority: '0.9',
     'zh-tw': {
-      title: '技術顧問服務｜系統架構・關鍵開發・團隊培訓｜陳柏妤',
+      title: '代表案例｜車聯網・會員 SSO・IoT 現代化・AI 工程流程｜陳柏妤',
       description:
-        '提供系統架構設計與諮詢、關鍵程式開發、團隊管理與培訓。實際案例包含車聯網平台、零售電商與多品牌會員 SSO 整合。',
-      keywords: '技術顧問,系統架構諮詢,程式開發,團隊培訓,技術管理,車聯網,電商,SSO'
+        '車廠車聯網平台、多品牌會員 SSO、零售電商、營運中 IoT 系統現代化與雲邊 IoT 平台的實際做法與結果，以及我用 AI 開發的七段流程和上線作品。',
+      keywords: '代表案例,系統架構,車聯網,會員整合,SSO,電商,IoT 現代化,AI 開發工作流,上線作品'
     },
     'en-us': {
-      title: 'Technical Advisory | Architecture, Critical Delivery & Team Coaching | Poyu Chen',
+      title: 'Selected Work | Connected Vehicles, SSO, IoT & AI Engineering | Poyu Chen',
       description:
-        'System architecture design and review, hands-on delivery for critical builds, and engineering team management and coaching. Case work includes connected vehicles, retail e-commerce and multi-brand membership SSO.',
-      keywords: 'technical advisory,architecture consulting,software delivery,team coaching,connected vehicles,e-commerce,SSO'
+        'How I approached an automaker connected-vehicle platform, multi-brand SSO, retail e-commerce, live IoT modernization and a cloud/edge IoT platform, plus my seven-stage AI development workflow and shipped projects.',
+      keywords: 'case studies,systems architecture,connected vehicles,SSO,e-commerce,IoT modernization,AI development workflow,shipped projects'
     }
   },
   {
-    key: 'tech-architecture',
-    path: '/tech-architecture',
+    key: 'about',
+    path: '/about',
     image: OG_SITE,
     priority: '0.8',
     'zh-tw': {
-      title: '架構案例｜跨系統整合・SSO・高流量平台｜陳柏妤',
+      title: '關於與聯絡｜陳柏妤 Poyu Chen',
       description:
-        '聚焦跨系統整合、會員身分治理、車聯網／物聯網事件流與高流量平台等架構案例，說明我如何做技術判斷與設計收斂。',
-      keywords: '架構案例,系統架構,跨系統整合,SSO,會員整合,物聯網,車聯網,高流量平台'
+        '從 Java 工程師到研發經理的 13 年經歷、擅長領域與聯絡方式。歡迎技術交流與合作討論。',
+      keywords: '陳柏妤,Poyu Chen,經歷,研發經理,技術管理,聯絡'
     },
     'en-us': {
-      title: 'Architecture Case Studies | Integration, SSO & High-Traffic Platforms | Poyu Chen',
+      title: 'About & Contact | Poyu Chen 陳柏妤',
       description:
-        'Case studies in cross-system integration, membership identity, IoT and connected-vehicle event pipelines and high-traffic platforms, and the technical judgment behind each design.',
-      keywords: 'architecture case studies,system integration,SSO,identity,IoT,connected vehicles,high traffic'
-    }
-  },
-  {
-    key: 'ai-workflow',
-    path: '/ai-workflow',
-    image: OG_AI_WORKFLOW,
-    priority: '0.8',
-    'zh-tw': {
-      title: 'AI 開發工作流｜多模型分工・交叉審查・人工關卡｜陳柏妤',
-      description:
-        '我如何把 AI 放進工程流程：設計、實作、審查由不同 AI 分工，關鍵階段由人確認，並用測試與部署證據把關。附企業導入方式與上線作品。',
-      keywords: 'AI 開發工作流,AI 工程流程導入,Claude Code,Codex,交叉審查,Human Gate,AI 導入顧問,上線作品'
-    },
-    'en-us': {
-      title: 'AI Development Workflow | Multi-Model Roles, Cross-Review & Human Gates | Poyu Chen',
-      description:
-        'How I bring AI into the engineering process: separate AIs design, build and review, people approve the key stages, and tests and deployment evidence decide what ships. Includes team adoption and shipped projects.',
-      keywords: 'AI development workflow,AI engineering adoption,Claude Code,Codex,cross-review,human gate,AI consulting,shipped projects'
+        'Thirteen years from Java engineer to R&D Manager, my strengths and how to reach me. Happy to exchange ideas and discuss collaboration.',
+      keywords: 'Poyu Chen,about,experience,R&D Manager,engineering leadership,contact'
     }
   }
+]
+
+// 改版前的網址：轉到新頁面
+export const REDIRECTS = [
+  { from: '/profile', to: '/about' },
+  { from: '/work', to: '/about', hash: '#contact' },
+  { from: '/tech-architecture', to: '/cases' },
+  { from: '/ai-workflow', to: '/cases', hash: '#workflow' },
+  { from: '/portfolio', to: '/cases', hash: '#shipped' }
 ]
 
 export const NOT_FOUND = {

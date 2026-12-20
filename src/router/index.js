@@ -10,7 +10,16 @@ export default route(function () {
     scrollBehavior: (to, from, savedPosition) => {
       if (savedPosition) return savedPosition
       if (to.hash) {
-        return { el: to.hash, top: 80, behavior: 'smooth' }
+        // 用 offsetTop 計算位置：進場動畫的 transform 會讓 getBoundingClientRect 偏移
+        return new Promise((resolve) => {
+          window.setTimeout(() => {
+            const el = document.getElementById(to.hash.slice(1))
+            if (!el) return resolve({ left: 0, top: 0 })
+            let top = 0
+            for (let node = el; node; node = node.offsetParent) top += node.offsetTop
+            resolve({ left: 0, top: Math.max(top - 80, 0), behavior: 'smooth' })
+          }, 50)
+        })
       }
       return { left: 0, top: 0 }
     },

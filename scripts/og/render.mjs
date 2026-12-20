@@ -6,10 +6,7 @@ import { dirname, resolve } from 'node:path'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const out = resolve(here, '../../public/images')
-const jobs = [
-  ['og-site.html', 'og-site.png'],
-  ['og-ai-workflow.html', 'og-ai-workflow.png']
-]
+const jobs = [['og-site.html', 'og-site.png']]
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 })

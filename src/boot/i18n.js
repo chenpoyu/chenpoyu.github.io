@@ -14,7 +14,7 @@ const i18n = createI18n({
 export default boot(({ app }) => {
   // Set i18n instance on app
   app.use(i18n)
-  // 樣板裡用 $lp('/work') 產生含語系前綴的站內網址
+  // 樣板裡用 $lp('/about') 產生含語系前綴的站內網址
   app.config.globalProperties.$lp = (path) => localePath(path, i18n.global.locale.value)
 })
 
