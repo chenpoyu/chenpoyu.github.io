@@ -1,0 +1,42 @@
+/* 分享預覽圖共用樣式，配色與網站深色主題一致（src/css/theme-tokens.css） */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+html, body { width: 1200px; height: 630px; }
+body {
+  position: relative;
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+  color: #F2F5F3;
+  background:
+    radial-gradient(900px 500px at 105% -10%, rgba(16, 185, 129, 0.22), transparent 60%),
+    radial-gradient(700px 420px at -10% 120%, rgba(212, 175, 55, 0.14), transparent 60%),
+    #0C0E0D;
+}
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+}
+.frame { position: relative; height: 100%; padding: 64px 72px 56px; display: flex; flex-direction: column; }
+.top { display: flex; align-items: center; gap: 16px; }
+.mark {
+  width: 52px; height: 52px; border-radius: 12px;
+  display: grid; place-items: center;
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 20px; color: #0C0E0D;
+  background: linear-gradient(135deg, #10B981 0%, #D4AF37 100%);
+}
+.who { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+.who small { margin-left: 10px; font-family: 'Noto Sans TC'; font-size: 20px; font-weight: 500; color: #A3ADA7; }
+.eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; color: #10B981; }
+.title { font-family: 'Noto Sans TC', sans-serif; font-weight: 700; letter-spacing: -0.01em; line-height: 1.18; }
+.grad { background: linear-gradient(135deg, #10B981 0%, #D4AF37 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { font-family: 'Noto Sans TC', sans-serif; font-size: 26px; line-height: 1.5; color: #A3ADA7; }
+.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #A3ADA7; }
+.foot .url { color: #D4AF37; }
+.chips { display: flex; gap: 12px; flex-wrap: wrap; }
+.chip { padding: 8px 16px; border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 999px; font-family: 'Noto Sans TC'; font-size: 20px; color: #DDE5E0; background: rgba(19, 23, 21, 0.7); }

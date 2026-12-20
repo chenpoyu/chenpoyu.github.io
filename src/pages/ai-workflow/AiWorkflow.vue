@@ -346,7 +346,7 @@ export default {
         name: this.$t('aiWorkflowPage.seo.collectionName'),
         description: this.$t('aiWorkflowPage.seo.description'),
         url: pageUrl,
-        image: 'https://poyu-chen.pyvot.uk/images/portfolio/og-portfolio.png',
+        image: 'https://poyu-chen.pyvot.uk/images/og-ai-workflow.png',
         author: {
           '@type': 'Person',
           name: 'Poyu Chen',

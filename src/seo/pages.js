@@ -10,7 +10,7 @@ export const LOCALES = {
 }
 
 const OG_SITE = `${SITE_URL}/images/og-site.png`
-const OG_PORTFOLIO = `${SITE_URL}/images/portfolio/og-portfolio.png`
+const OG_AI_WORKFLOW = `${SITE_URL}/images/og-ai-workflow.png`
 
 export const PAGES = [
   {
@@ -88,7 +88,7 @@ export const PAGES = [
   {
     key: 'ai-workflow',
     path: '/ai-workflow',
-    image: OG_PORTFOLIO,
+    image: OG_AI_WORKFLOW,
     priority: '0.8',
     'zh-tw': {
       title: 'AI 開發工作流｜多模型分工・交叉審查・人工關卡｜陳柏妤',
