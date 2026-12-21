@@ -70,7 +70,7 @@ import VerticalStepper from 'components/ui/VerticalStepper.vue'
 import ContactForm from 'components/ContactForm.vue'
 import { useReveal } from 'src/composables/useReveal'
 
-const EMAIL = 'chenpoyu1123@gmail.com'
+const EMAIL = 'contact@pyvot.uk'
 
 const { tm } = useI18n()
 const pageRef = ref(null)

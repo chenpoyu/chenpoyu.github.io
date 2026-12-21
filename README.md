@@ -65,5 +65,5 @@ npm run build   # build to dist/spa, plus static HTML per page, redirect pages, 
 ## Author
 
 Poyu Chen 陳柏妤, R&D Manager
-- Email: chenpoyu1123@gmail.com
+- Email: contact@pyvot.uk
 - GitHub: [@chenpoyu](https://github.com/chenpoyu)

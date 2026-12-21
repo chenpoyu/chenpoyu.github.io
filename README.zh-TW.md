@@ -65,5 +65,5 @@ npm run build   # 打包到 dist/spa，並產生每頁的靜態 HTML、轉址頁
 ## 作者
 
 陳柏妤 Poyu Chen，研發經理
-- Email：chenpoyu1123@gmail.com
+- Email：contact@pyvot.uk
 - GitHub：[@chenpoyu](https://github.com/chenpoyu)
