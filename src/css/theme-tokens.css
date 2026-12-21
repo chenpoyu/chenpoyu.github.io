@@ -24,11 +24,6 @@
   --gradient-prosperity: linear-gradient(135deg, #10B981 0%, #D4AF37 100%);
   --glow-hero: radial-gradient(circle at 75% 40%, rgba(16, 185, 129, 0.16) 0%, rgba(212, 175, 55, 0.08) 45%, transparent 70%);
 
-  /* 架構圖：兩種主題皆固定深色 */
-  --diagram-bg: #0F1412;
-  --diagram-node: #10B981;
-  --diagram-flow: #D4AF37;
-
   --radius: 8px;
   --radius-pill: 9999px;
   --space-1: 8px;

@@ -11,7 +11,7 @@ The personal website of Poyu Chen, R&D Manager: who I am, selected work, how I b
 | Page | URL | Content |
 | --- | --- | --- |
 | Home | `/` | Introduction, four key numbers, highlights, how I work, the three latest blog posts |
-| Selected work | `/cases` | Five system case studies (situation / what I did / result, with optional diagrams), the seven-stage AI workflow, shipped projects |
+| Selected work | `/cases` | Five system case studies (situation / what I did / result), the seven-stage AI workflow, shipped projects |
 | About | `/about` | Introduction, experience, strengths, contact (email and form) |
 
 - English pages live under `/en/`, for example `/en/cases`.
@@ -21,7 +21,6 @@ The personal website of Poyu Chen, R&D Manager: who I am, selected work, how I b
 ## Stack
 
 - Vue 3, Quasar 2 (`@quasar/app-vite` 3), Vue Router, Pinia, vue-i18n
-- Mermaid for architecture diagrams, loaded only when a visitor opens one
 - Formspree for the contact form
 - GitHub Pages: pushing to `master` builds and deploys through GitHub Actions
 
@@ -52,7 +51,7 @@ npm run build   # build to dist/spa, plus static HTML per page, redirect pages, 
 │   ├── router/          # routes (Chinese at /, English at /en/)
 │   ├── seo/             # titles, descriptions, share image, hreflang and old-URL mapping
 │   ├── stores/          # navigation menu
-│   └── utils/           # structured data, diagrams, scroll animation
+│   └── utils/           # structured data, scroll animation
 └── index.html
 ```
 

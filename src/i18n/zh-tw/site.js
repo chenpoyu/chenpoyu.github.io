@@ -113,8 +113,6 @@ export default {
       situation: '狀況',
       approach: '我做了什麼',
       result: '結果',
-      diagram: '看架構圖',
-      close: '關閉',
     },
     items: [
       {
@@ -129,8 +127,6 @@ export default {
         approach:
           '把裝置接入、API、流程編排與資料儲存拆成不同責任層；即時狀態、主資料與歷史資料分開存放。',
         result: '事件路徑清楚；新增裝置類型或通知規則時，不必重寫整個資料流程。',
-        diagram: 'iotPlatform',
-        diagramTitle: '系統結構',
       },
       {
         id: 'identity',
@@ -144,8 +140,6 @@ export default {
         approach:
           '在 Gateway 統一驗證 JWT，用 Redis 管理登入狀態，跨品牌登入建立在同一套驗證邏輯上。',
         result: '登入體驗一致；新品牌或新服務可以直接沿用同一套身分模型。',
-        diagram: 'memberIdentity',
-        diagramTitle: '登入與授權流程',
       },
       {
         id: 'commerce',
@@ -159,8 +153,6 @@ export default {
         approach:
           '用 CDN 與 Redis 快取分擔流量，訂單、庫存與批次作業拆開處理，即時同步庫存避免超賣。',
         result: '高峰期維持穩定，頁面載入時間減少 60%。',
-        diagram: 'commerceScale',
-        diagramTitle: '系統結構',
       },
       {
         id: 'modernization',

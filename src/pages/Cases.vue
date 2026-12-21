@@ -21,9 +21,6 @@
               <span class="case__metric-value"><CountUp :text="item.metric.value" /></span>
               <span class="case__metric-label">{{ item.metric.label }}</span>
             </p>
-            <button v-if="item.diagram" type="button" class="case__diagram-btn" @click="openDiagram(item)">
-              <q-icon name="schema" size="18px" aria-hidden="true" />{{ $t('casesPage.labels.diagram') }}
-            </button>
           </header>
 
           <dl class="case__story">
@@ -97,21 +94,6 @@
       </div>
     </section>
 
-    <q-dialog v-model="dialog.open" maximized>
-      <div class="dialog">
-        <div class="dialog__bar">
-          <span class="dialog__title">{{ dialog.title }}</span>
-          <button type="button" class="case__diagram-btn" @click="dialog.open = false">
-            <q-icon name="close" size="18px" aria-hidden="true" />{{ $t('casesPage.labels.close') }}
-          </button>
-        </div>
-        <div class="dialog__body">
-          <q-spinner v-if="!dialog.svg" color="positive" size="40px" class="dialog__spinner" />
-          <!-- eslint-disable-next-line vue/no-v-html -->
-          <div v-else class="dialog__canvas" v-html="dialog.svg"></div>
-        </div>
-      </div>
-    </q-dialog>
   </q-page>
 </template>
 
@@ -123,13 +105,11 @@ import BrowserFrame from 'components/ui/BrowserFrame.vue'
 import CountUp from 'components/ui/CountUp.vue'
 import { useReveal } from 'src/composables/useReveal'
 import { useJsonLd } from 'src/composables/useJsonLd'
-import { renderDiagram } from 'src/utils/caseDiagrams'
 import { SITE_URL, absoluteUrl } from 'src/seo/pages.js'
 
 const { t, tm, locale } = useI18n()
 const pageRef = ref(null)
 const failedImages = reactive({})
-const dialog = reactive({ open: false, title: '', svg: '' })
 
 useReveal(pageRef)
 
@@ -165,16 +145,6 @@ const projects = computed(() =>
 )
 
 const frameUrl = (url) => (url === '/' ? SITE_URL.replace(/^https?:\/\//, '') : url.replace(/^https?:\/\//, '').replace(/\/$/, ''))
-
-const openDiagram = async (item) => {
-  Object.assign(dialog, { open: true, title: `${item.title}・${item.diagramTitle}`, svg: '' })
-  try {
-    dialog.svg = await renderDiagram(item.diagram)
-  } catch (error) {
-    console.error('Failed to render diagram', error)
-    dialog.open = false
-  }
-}
 
 useJsonLd(() => {
   const pageUrl = absoluteUrl('/cases', locale.value)
@@ -266,23 +236,6 @@ useJsonLd(() => {
 }
 
 .case__metric-label { font-size: 14px; color: var(--text-secondary); }
-
-.case__diagram-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: var(--space-3);
-  padding: 6px 14px;
-  font: inherit;
-  font-size: 14px;
-  color: var(--brand-emerald);
-  background: transparent;
-  border: 1px solid var(--border-accent);
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-
-.case__diagram-btn:hover { background: var(--brand-emerald-soft); }
 
 .case__story { margin: 0; }
 
@@ -385,31 +338,6 @@ useJsonLd(() => {
 }
 
 .project__btn { height: 40px; padding: 0 var(--space-2); font-size: 14px; }
-
-/* ---------- Diagram dialog（深淺主題皆為固定深墨玉底） ---------- */
-.dialog {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  background: var(--diagram-bg);
-}
-
-.dialog__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border-bottom: 1px solid rgba(16, 185, 129, 0.25);
-}
-
-.dialog__bar .case__diagram-btn { margin-top: 0; color: #10b981; }
-.dialog__title { font-weight: 700; color: #f4f5f4; }
-.dialog__body { position: relative; flex: 1; padding: var(--space-3); overflow: auto; }
-.dialog__spinner { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
-.dialog__canvas { display: flex; }
-.dialog__canvas :deep(svg) { flex: none; width: max(900px, 100%); max-width: none; height: auto; margin-inline: auto; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1023px) {

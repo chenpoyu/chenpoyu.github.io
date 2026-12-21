@@ -120,8 +120,6 @@ export default {
       situation: 'Situation',
       approach: 'What I did',
       result: 'Result',
-      diagram: 'View diagram',
-      close: 'Close',
     },
     items: [
       {
@@ -138,8 +136,6 @@ export default {
           'Split device intake, APIs, workflow orchestration and storage into separate layers, and kept live state, master data and history in different stores.',
         result:
           'Clear event paths. New device types or notification rules no longer require rewriting the whole data flow.',
-        diagram: 'iotPlatform',
-        diagramTitle: 'System structure',
       },
       {
         id: 'identity',
@@ -155,8 +151,6 @@ export default {
           'Validated JWTs once at the gateway, kept sign-in state in Redis, and built cross-brand sign-in on a single validation model.',
         result:
           'A consistent sign-in experience. New brands and services reuse the same identity model.',
-        diagram: 'memberIdentity',
-        diagramTitle: 'Sign-in and authorization flow',
       },
       {
         id: 'commerce',
@@ -170,8 +164,6 @@ export default {
         approach:
           'Used a CDN and Redis caching to absorb traffic, separated orders, inventory and batch jobs, and synced inventory in real time to prevent overselling.',
         result: 'Stable at peak, with page load time cut by 60%.',
-        diagram: 'commerceScale',
-        diagramTitle: 'System structure',
       },
       {
         id: 'modernization',

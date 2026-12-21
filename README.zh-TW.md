@@ -11,7 +11,7 @@
 | 頁面 | 網址 | 內容 |
 | --- | --- | --- |
 | 首頁 | `/` | 簡介、4 個數字、代表成就、做事方式、最近 3 篇部落格文章 |
-| 代表案例 | `/cases` | 5 個系統案例（狀況／做法／結果，可開架構圖）、AI 開發七段流程、上線作品 |
+| 代表案例 | `/cases` | 5 個系統案例（狀況／做法／結果）、AI 開發七段流程、上線作品 |
 | 關於 | `/about` | 自我介紹、經歷、擅長領域、聯絡方式（Email 與表單） |
 
 - 英文版在 `/en/` 底下，例如 `/en/cases`。
@@ -21,7 +21,6 @@
 ## 技術
 
 - Vue 3、Quasar 2（`@quasar/app-vite` 3）、Vue Router、Pinia、vue-i18n
-- Mermaid：架構圖，使用者點「看架構圖」時才載入
 - Formspree：聯絡表單
 - GitHub Pages：推到 `master` 後由 GitHub Actions 建置並部署
 
@@ -52,7 +51,7 @@ npm run build   # 打包到 dist/spa，並產生每頁的靜態 HTML、轉址頁
 │   ├── router/          # 路由（中文在 /，英文在 /en/）
 │   ├── seo/             # 每頁標題、描述、分享圖、hreflang 與舊網址對照
 │   ├── stores/          # 導覽選單
-│   └── utils/           # 結構化資料、架構圖、捲動動畫
+│   └── utils/           # 結構化資料、捲動動畫
 └── index.html
 ```
 
