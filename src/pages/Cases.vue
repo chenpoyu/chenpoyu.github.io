@@ -54,7 +54,7 @@
 
         <div class="projects">
           <article v-for="item in projects" :key="item.id" class="project" data-reveal="up">
-            <BrowserFrame :url="item.url ? frameUrl(item.url) : 'offline · localhost'">
+            <BrowserFrame :url="frameUrl(item.url)">
               <img
                 v-if="item.image && !failedImages[item.id]"
                 :src="item.image"
@@ -65,7 +65,7 @@
               <div v-else class="project__placeholder">
                 <q-icon :name="groupIcons[item.group] || 'auto_awesome'" size="48px" />
               </div>
-              <span class="project__status">{{ $t(`casesPage.shipped.${item.status === 'offline' ? 'offline' : 'live'}`) }}</span>
+              <span class="project__status">{{ $t('casesPage.shipped.live') }}</span>
             </BrowserFrame>
 
             <p class="project__group">{{ item.groupTitle }}</p>
@@ -81,7 +81,7 @@
               <span v-for="tag in item.tags" :key="tag" class="project__tag">{{ tag }}</span>
             </div>
 
-            <div v-if="item.url" class="project__actions">
+            <div class="project__actions">
               <router-link v-if="item.url === '/'" :to="$lp('/')" class="btn-ghost project__btn">
                 <q-icon name="home" size="18px" />{{ $t('casesPage.shipped.visit') }}
               </router-link>
@@ -139,8 +139,7 @@ const projects = computed(() =>
       aiRole: item.aiRole || '',
       tags: list(item.tags),
       image: item.image || '',
-      url: item.url || '',
-      status: item.status || 'live'
+      url: item.url || ''
     }))
   )
 )

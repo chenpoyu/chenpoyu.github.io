@@ -250,7 +250,6 @@ export default {
       subtitle:
         'Education products, interactive games, event systems and this website.',
       live: 'Live',
-      offline: 'Offline app',
       visit: 'Open project',
       aiRole: 'How AI was used',
       groups: {
@@ -286,7 +285,8 @@ export default {
                 'An offline, host-run show system for a company Christmas lunch. The host drives the event from a control console while the projector screen stays in sync across nine scenes, from an animated opening, bingo draws and quiz games to lucky-bag reveals, with offline operation, refresh recovery and an emergency stop as on-site fallbacks.',
               tags: ['Vue 3', 'TypeScript', 'Vite', 'Pinia', 'GSAP', 'Canvas', 'Web Audio API', 'Playwright'],
               image: '/images/projects/christmas-2026.jpg',
-              status: 'offline',
+              url: 'https://poyu-chen.pyvot.uk/ChristmasParty/',
+              status: 'live',
             },
             {
               title: 'Mazu Festival Lucky Draw',
