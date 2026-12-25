@@ -260,6 +260,7 @@ export default {
               description:
                 '為企業聖誕午宴打造的離線互動節目系統。主持人在控制台掌握流程，投影端同步呈現動畫開場、Bingo 抽球、注音與搶答遊戲、福袋揭曉等九個場景，並具備斷網可用、重整恢復與緊急停止等現場備援。',
               tags: ['Vue 3', 'TypeScript', 'Vite', 'Pinia', 'GSAP', 'Canvas', 'Web Audio API', 'Playwright'],
+              image: '/images/projects/christmas-2026.jpg',
               status: 'offline',
             },
             {
