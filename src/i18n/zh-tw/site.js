@@ -223,8 +223,9 @@ export default {
     shipped: {
       eyebrow: 'Shipped Work',
       title: '上線作品',
-      subtitle: '教育產品、互動遊戲與這個網站，全部可以直接打開使用。',
+      subtitle: '教育產品、互動遊戲、活動系統與這個網站。',
       live: '已上線',
+      offline: '離線系統',
       visit: '查看作品',
       aiRole: 'AI 介入方式',
       groups: {
@@ -254,6 +255,13 @@ export default {
         games: {
           title: '互動遊戲與主題專案',
           items: [
+            {
+              title: '歡樂聖誕・好禮滿載 2026',
+              description:
+                '為企業聖誕午宴打造的離線互動節目系統。主持人在控制台掌握流程，投影端同步呈現動畫開場、Bingo 抽球、注音與搶答遊戲、福袋揭曉等九個場景，並具備斷網可用、重整恢復與緊急停止等現場備援。',
+              tags: ['Vue 3', 'TypeScript', 'Vite', 'Pinia', 'GSAP', 'Canvas', 'Web Audio API', 'Playwright'],
+              status: 'offline',
+            },
             {
               title: '丙午年媽祖開壇抽獎',
               description:

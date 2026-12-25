@@ -248,8 +248,9 @@ export default {
       eyebrow: 'Shipped Work',
       title: 'Shipped work',
       subtitle:
-        'Education products, interactive games and this website, all live and ready to open.',
+        'Education products, interactive games, event systems and this website.',
       live: 'Live',
+      offline: 'Offline app',
       visit: 'Open project',
       aiRole: 'How AI was used',
       groups: {
@@ -279,6 +280,13 @@ export default {
         games: {
           title: 'Interactive Games and Theme Projects',
           items: [
+            {
+              title: 'Merry Christmas Gift Party 2026',
+              description:
+                'An offline, host-run show system for a company Christmas lunch. The host drives the event from a control console while the projector screen stays in sync across nine scenes, from an animated opening, bingo draws and quiz games to lucky-bag reveals, with offline operation, refresh recovery and an emergency stop as on-site fallbacks.',
+              tags: ['Vue 3', 'TypeScript', 'Vite', 'Pinia', 'GSAP', 'Canvas', 'Web Audio API', 'Playwright'],
+              status: 'offline',
+            },
             {
               title: 'Mazu Festival Lucky Draw',
               description:
